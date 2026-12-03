@@ -169,10 +169,10 @@
       "updated_at": "2025-03-22T23:00:00+00:00"
     },
     "frontline0425": {
-      "category": "publog",
+      "category": "frontline",
       "date_iso": "2025-04-07T00:00:00+00:00",
       "id": "post_1db980b7-0dc0-4438-ada1-5abe5c4c9a44",
-      "tag": "special",
+      "tag": "frontline",
       "title": "#26 | Rat Trap is no joke",
       "updated_at": "2025-04-07T00:00:00+00:00"
     },
@@ -561,10 +561,10 @@
       "updated_at": "2025-06-01T01:00:00+00:00"
     },
     "showcase0526": {
-      "category": "publog",
+      "category": "archive",
       "date_iso": "2026-05-31T06:00:00+00:00",
       "id": "post_49f7cd24-fbd0-4316-84a1-491de08e03f8",
-      "tag": "publog",
+      "tag": "showcase",
       "title": "#77 | The Final Showcase (and where we go next)",
       "updated_at": "2026-05-31T06:00:00+00:00"
     },
