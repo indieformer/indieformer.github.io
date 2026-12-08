@@ -755,7 +755,10 @@ html{overflow-x:clip}
     } catch (e) {}
     var shown = Date.now();
     /* the gem flies into the nav logo rather than just vanishing: same mark,
-       so the loader resolves into the page it was covering */
+       so the loader resolves into the page it was covering. The nav logo is
+       held hidden for the flight -- otherwise you watch the gem land on top of
+       a logo that was already sitting there -- and the two cross over once the
+       gem has settled, so only one mark is ever on screen. */
     function flyToBrand() {
       var gem = document.getElementById('loader-gem');
       var mark = document.querySelector('a.brand img');
@@ -763,12 +766,22 @@ html{overflow-x:clip}
       if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
       var g = gem.getBoundingClientRect(), m = mark.getBoundingClientRect();
       if (!g.width || !m.width) return false;
+      var FLIGHT = 500, SWAP = 140;   /* ms: the move, then the cross-over */
+      mark.style.transition = 'none';
+      mark.style.opacity = '0';
       gem.style.transformOrigin = 'top left';
-      gem.style.transition = 'transform .5s cubic-bezier(.65,0,.35,1), opacity .18s ease .36s';
       void gem.offsetWidth;  /* a recalc between the two, or the transition can be skipped */
+      gem.style.transition = 'transform ' + FLIGHT + 'ms cubic-bezier(.65,0,.35,1), opacity ' +
+                             SWAP + 'ms linear ' + FLIGHT + 'ms';
+      mark.style.transition = 'opacity ' + SWAP + 'ms linear ' + FLIGHT + 'ms';
       gem.style.transform = 'translate(' + (m.left - g.left) + 'px,' + (m.top - g.top) +
                             'px) scale(' + (m.width / g.width) + ')';
       gem.style.opacity = '0';
+      mark.style.opacity = '1';
+      /* clear the inline styles afterwards: the logo must never be left hidden,
+         and .brand img has its own hover transition to get back. */
+      setTimeout(function () { mark.style.transition = ''; mark.style.opacity = ''; },
+                 FLIGHT + SWAP + 200);
       return true;
     }
     function hide() {
@@ -778,7 +791,7 @@ html{overflow-x:clip}
       setTimeout(function () {
         try { if (anim) anim.destroy(); } catch (e) {}
         if (o.parentNode) o.parentNode.removeChild(o);
-      }, 560);
+      }, 760);
     }
     function maybeHide() {
       setTimeout(hide, Math.max(0, 400 - (Date.now() - shown)));
@@ -957,7 +970,7 @@ html{overflow-x:clip}
 
             <p>
               But the slow burn... this gives us time to come to terms with such an "evil". Perhaps even
-              learn to love it. Once you realise how piercing that burn is, you definitely don't want to
+              learn to love it. Once you realize how piercing that burn is, you definitely don't want to
               be wasting your time on something that won't turn a profit.
             </p>
 
@@ -1042,7 +1055,7 @@ html{overflow-x:clip}
           <div class="body-inner">
 
             <p>
-              Game dev is about learning, all the time. And whilst we aren't exactly in that boat, we
+              Game dev is about learning, all the time. And while we aren't exactly in that boat, we
               wanna join in somehow.
             </p>
 

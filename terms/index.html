@@ -218,7 +218,10 @@ html{overflow-x:clip}
     } catch (e) {}
     var shown = Date.now();
     /* the gem flies into the nav logo rather than just vanishing: same mark,
-       so the loader resolves into the page it was covering */
+       so the loader resolves into the page it was covering. The nav logo is
+       held hidden for the flight -- otherwise you watch the gem land on top of
+       a logo that was already sitting there -- and the two cross over once the
+       gem has settled, so only one mark is ever on screen. */
     function flyToBrand() {
       var gem = document.getElementById('loader-gem');
       var mark = document.querySelector('a.brand img');
@@ -226,12 +229,22 @@ html{overflow-x:clip}
       if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
       var g = gem.getBoundingClientRect(), m = mark.getBoundingClientRect();
       if (!g.width || !m.width) return false;
+      var FLIGHT = 500, SWAP = 140;   /* ms: the move, then the cross-over */
+      mark.style.transition = 'none';
+      mark.style.opacity = '0';
       gem.style.transformOrigin = 'top left';
-      gem.style.transition = 'transform .5s cubic-bezier(.65,0,.35,1), opacity .18s ease .36s';
       void gem.offsetWidth;  /* a recalc between the two, or the transition can be skipped */
+      gem.style.transition = 'transform ' + FLIGHT + 'ms cubic-bezier(.65,0,.35,1), opacity ' +
+                             SWAP + 'ms linear ' + FLIGHT + 'ms';
+      mark.style.transition = 'opacity ' + SWAP + 'ms linear ' + FLIGHT + 'ms';
       gem.style.transform = 'translate(' + (m.left - g.left) + 'px,' + (m.top - g.top) +
                             'px) scale(' + (m.width / g.width) + ')';
       gem.style.opacity = '0';
+      mark.style.opacity = '1';
+      /* clear the inline styles afterwards: the logo must never be left hidden,
+         and .brand img has its own hover transition to get back. */
+      setTimeout(function () { mark.style.transition = ''; mark.style.opacity = ''; },
+                 FLIGHT + SWAP + 200);
       return true;
     }
     function hide() {
@@ -241,7 +254,7 @@ html{overflow-x:clip}
       setTimeout(function () {
         try { if (anim) anim.destroy(); } catch (e) {}
         if (o.parentNode) o.parentNode.removeChild(o);
-      }, 560);
+      }, 760);
     }
     function maybeHide() { setTimeout(hide, Math.max(0, 400 - (Date.now() - shown))); }
     if (document.readyState === 'complete') maybeHide();
@@ -293,7 +306,7 @@ html{overflow-x:clip}
       The newsletter and the Approach page are our opinions and our experience. They're written in good faith and we believe them. But marketing an indie game depends on the game, the developer, the market, the timing, and a hundred other things we can't see from here. <em>Nothing on this site is a guarantee that anything will work.</em>
     </p>
     <p>
-      Use the advice as one input, not as a contract. Make your own judgement calls.
+      Use the advice as one input, not as a contract. Make your own judgment calls.
     </p>
 
     <h2>Limitation of liability</h2>

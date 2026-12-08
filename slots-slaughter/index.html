@@ -32,6 +32,10 @@
   <style>
     @import url('/fonts/fonts.css');
     @font-face{font-family:'Oswald';font-style:normal;font-weight:200 700;font-display:swap;src:url('/fonts/oswald.woff2') format('woff2');}
+    /* Chelsea Market (Apache 2.0), self-hosted latin subset. One weight only, so
+       the display headings ask for 400 — 700 would have the browser fake it.
+       Oswald stays on the small tracked caps: buttons, eyebrows, captions, footer. */
+    @font-face{font-family:'Chelsea Market';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/chelsea-market.woff2') format('woff2');}
 :root{
   --void:#0C0E11; --void-mid:#14171C; --void-lite:#1D2127; --void-lighter:#282D35;
   --blood:#D5342A; --blood-bright:#F35A4B; --gold:#E3AE3F; --gold-bright:#FFC95E; --gold-dim:#A6802F;
@@ -45,7 +49,6 @@ body{font-family:'Sora',system-ui,sans-serif;background:var(--void);color:var(--
 a{color:inherit;text-decoration:none;}
 img{max-width:100%;display:block;}
 
-.disp{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.01em;}
 
 #grit{position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.08;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");background-size:200px 200px;}
@@ -73,7 +76,7 @@ img{max-width:100%;display:block;}
 
 .hero-inner{position:relative;z-index:4;width:100%;max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,48px) clamp(50px,6vw,80px);text-align:center;}
 .hero-logo{width:min(420px,66vw);height:auto;margin:0 auto 24px;filter:drop-shadow(0 8px 26px rgba(0,0,0,.7));}
-.hero-hook{font-family:'Oswald',sans-serif;text-transform:uppercase;font-weight:700;font-size:clamp(32px,6.4vw,70px);line-height:.96;letter-spacing:-.01em;color:var(--bone);margin:0 auto 20px;max-width:min(680px,92vw);text-wrap:balance;text-shadow:0 3px 22px rgba(0,0,0,.7);}
+.hero-hook{font-family:'Chelsea Market',cursive;text-transform:uppercase;font-weight:400;font-size:clamp(32px,6.4vw,70px);line-height:.96;letter-spacing:-.01em;color:var(--bone);margin:0 auto 20px;max-width:min(680px,92vw);text-wrap:balance;text-shadow:0 3px 22px rgba(0,0,0,.7);}
 .hero-hook .nowrap{white-space:nowrap;}
 .hero-hook em{font-style:normal;color:var(--blood-bright);text-shadow:0 0 26px rgba(243,90,75,.5);}
 .hero-sub{font-size:clamp(15px,1.9vw,19px);color:var(--text-2);max-width:520px;margin:0 auto 30px;line-height:1.7;}
@@ -103,7 +106,7 @@ img{max-width:100%;display:block;}
 .pitch .wrap,.band .wrap,.cta .wrap{text-align:center;}
 .pitch .lead,.band .lead,.cta .lead{margin-left:auto;margin-right:auto;}
 .cta .foot-links{justify-content:center;}
-h2.sec{position:relative;font-family:'Oswald',sans-serif;text-transform:uppercase;font-weight:700;font-size:clamp(30px,5.4vw,60px);line-height:1;letter-spacing:.005em;color:var(--bone);margin-bottom:24px;padding-top:20px;}
+h2.sec{position:relative;font-family:'Chelsea Market',cursive;text-transform:uppercase;font-weight:400;font-size:clamp(30px,5.4vw,60px);line-height:1;letter-spacing:.005em;color:var(--bone);margin-bottom:24px;padding-top:20px;}
 /* a hard red slash struck above each heading */
 h2.sec::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%) skewX(-24deg);width:52px;height:5px;background:var(--blood);box-shadow:0 0 18px rgba(213,52,42,.6);}
 h2.sec em{font-style:normal;color:var(--blood-bright);}
@@ -135,7 +138,7 @@ h2.sec em{font-style:normal;color:var(--blood-bright);}
 .card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:var(--c,var(--blood));clip-path:polygon(0 0,100% 0,100% 45%,0 100%);}
 .card .ico-slot{height:76px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:14px;}
 .card .ico{height:68px;width:auto;max-width:92px;object-fit:contain;display:block;filter:drop-shadow(0 4px 12px rgba(0,0,0,.6));}
-.card h3{font-family:'Oswald',sans-serif;text-transform:uppercase;font-weight:600;font-size:16px;letter-spacing:.02em;color:var(--bone);margin-bottom:9px;min-height:38px;}
+.card h3{font-family:'Chelsea Market',cursive;text-transform:uppercase;font-weight:400;font-size:16px;letter-spacing:.02em;color:var(--bone);margin-bottom:9px;min-height:54px;}
 .card p{font-size:13.5px;color:var(--text-2);line-height:1.6;min-height:64px;}
 
 /* trailer */
@@ -147,7 +150,7 @@ h2.sec em{font-style:normal;color:var(--blood-bright);}
 .cta{position:relative;overflow:hidden;border-top:3px solid var(--blood);background:radial-gradient(80% 90% at 50% 120%,rgba(213,52,42,.28),transparent 62%),var(--void);}
 .cta .knight{position:absolute;right:max(2%, calc((100% - var(--max)) / 2));bottom:0;width:min(300px,34vw);z-index:1;pointer-events:none;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6));-webkit-mask-image:linear-gradient(to left,#000 55%,transparent 96%);mask-image:linear-gradient(to left,#000 55%,transparent 96%);opacity:.9;}
 .cta .wrap{position:relative;z-index:2;}
-.cta h2{font-family:'Oswald',sans-serif;text-transform:uppercase;font-weight:700;font-size:clamp(32px,6vw,66px);line-height:.98;color:var(--bone);margin-bottom:16px;}
+.cta h2{font-family:'Chelsea Market',cursive;text-transform:uppercase;font-weight:400;font-size:clamp(32px,6vw,66px);line-height:.98;color:var(--bone);margin-bottom:16px;}
 .cta h2 em{font-style:normal;color:var(--gold-bright);}
 .foot-links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:40px;padding-top:24px;border-top:1px solid var(--void-lighter);}
 .foot-links a{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:12px;color:var(--text-3);transition:color .2s;}

@@ -32,8 +32,10 @@
 
   <style>
     @import url('/fonts/fonts.css');
-    @font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 700;font-display:swap;src:url('/fonts/playfair.woff2') format('woff2');}
-    @font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 600;font-display:swap;src:url('/fonts/playfair-italic.woff2') format('woff2');}
+    /* Yanone Tagesschrift (Yanone, Creative Commons BY 2.0 DE), self-hosted.
+       One weight, no true italic: the em in a heading is slanted by the browser
+       and carries its colour change, which is what the emphasis reads on. */
+    @font-face{font-family:'Yanone Tagesschrift';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/yanone-tagesschrift.woff2') format('woff2');}
 :root{
   --void:#0B0C15; --void-mid:#12131F; --void-lite:#1B1D2C; --void-lighter:#2A2E42;
   --phosphor:#5FE0A6; --phosphor-bright:#93FFC9; --phosphor-dim:#3FA67C;
@@ -128,7 +130,7 @@ img{max-width:100%;display:block;}
 
 .hero-inner{position:relative;z-index:4;width:100%;max-width:var(--max);margin:0 auto;padding:clamp(40px,6vw,72px) clamp(22px,4vw,48px);text-align:center;}
 .hero-logo{width:min(560px,80vw);height:auto;margin:0 auto 26px;filter:drop-shadow(0 6px 30px rgba(0,0,0,.6));}
-.hero-hook{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(21px,3vw,32px);font-style:italic;color:var(--bone);line-height:1.4;max-width:660px;margin:0 auto 18px;text-shadow:0 2px 20px rgba(0,0,0,.7);}
+.hero-hook{font-family:'Yanone Tagesschrift',serif;font-weight:400;font-size:clamp(21px,3vw,32px);font-style:italic;color:var(--bone);line-height:1.4;max-width:660px;margin:0 auto 18px;text-shadow:0 2px 20px rgba(0,0,0,.7);}
 .hero-sub{font-size:clamp(14px,1.7vw,17px);color:var(--text-2);max-width:540px;margin:0 auto 30px;line-height:1.7;}
 .hero-cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;margin-bottom:20px;}
 .btn{display:inline-flex;align-items:center;gap:9px;font-family:inherit;font-size:15px;font-weight:600;padding:14px 28px;border-radius:999px;cursor:pointer;border:1.5px solid transparent;transition:transform .2s,box-shadow .3s,background .25s,color .25s,border-color .25s;}
@@ -147,7 +149,7 @@ img{max-width:100%;display:block;}
 
 /* ═══════════════ SECTIONS ═══════════════ */
 .wrap{max-width:var(--max);margin:0 auto;padding:clamp(64px,9vw,120px) clamp(22px,4vw,48px);position:relative;}
-h2.sec{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(28px,4.6vw,48px);line-height:1.1;color:var(--bone);margin:10px 0 20px;letter-spacing:-.01em;}
+h2.sec{font-family:'Yanone Tagesschrift',serif;font-weight:400;font-size:clamp(28px,4.6vw,48px);line-height:1.1;color:var(--bone);margin:10px 0 20px;letter-spacing:-.01em;}
 h2.sec em{font-style:italic;color:var(--phosphor-bright);}
 .lead{font-size:clamp(16px,1.9vw,19px);line-height:1.85;color:var(--text-2);max-width:620px;}
 .lead b{color:var(--bone);font-weight:600;}
@@ -180,20 +182,27 @@ h2.sec em{font-style:italic;color:var(--phosphor-bright);}
 .maker-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:34px;}
 .maker{background:rgba(27,29,44,.5);border:1px solid rgba(236,232,218,.08);border-radius:18px;padding:28px 30px;backdrop-filter:blur(6px);}
 .maker .role{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-bright);margin-bottom:10px;}
-.maker h3{font-family:'Playfair Display',serif;font-weight:500;font-size:22px;color:var(--bone);margin-bottom:10px;}
+.maker h3{font-family:'Yanone Tagesschrift',serif;font-weight:400;font-size:22px;color:var(--bone);margin-bottom:10px;}
 .maker p{font-size:14.5px;color:var(--text-2);line-height:1.75;}
 
 /* closing / follow */
 .follow{position:relative;text-align:center;overflow:hidden;background:radial-gradient(95% 78% at 50% 82%,rgba(180,220,255,.13),transparent 62%),var(--void);}
-.follow h2{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(30px,5.4vw,58px);color:var(--bone);margin-bottom:16px;line-height:1.08;}
+.follow h2{font-family:'Yanone Tagesschrift',serif;font-weight:400;font-size:clamp(30px,5.4vw,58px);color:var(--bone);margin-bottom:16px;line-height:1.08;}
 .follow h2 em{font-style:italic;color:var(--phosphor-bright);}
 .follow .lead{margin:0 auto 30px;text-align:center;}
 .follow .hero-cta{justify-content:center;}
 .foot-links{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:center;margin-top:40px;padding-top:26px;border-top:1px solid rgba(236,232,218,.08);}
 .foot-links a{font-size:13px;color:var(--text-3);transition:color .2s;}
 .foot-links a:hover{color:var(--phosphor);}
+/* Yanone Tagesschrift is CC BY 2.0 DE, which wants a visible credit — the
+   other faces here are OFL and don't. */
+.type-credit{margin-top:18px;text-align:center;font-size:11.5px;color:var(--text-3);opacity:.75;}
+.type-credit a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(110,118,137,.5);}
+.type-credit a:hover{color:var(--phosphor);}
 
-.if-back{position:fixed;top:16px;left:20px;z-index:200;font-family:'Playfair Display',serif;font-size:21px;color:var(--phosphor);text-shadow:0 2px 12px rgba(0,0,0,.8);transition:transform .2s,color .2s;}
+.if-back{position:fixed;top:16px;left:20px;z-index:200;/* Yanone has no U+2190, so the arrow comes from the next family: name Sora
+   rather than let it fall to a system serif that matches nothing here. */
+  font-family:'Yanone Tagesschrift','Sora',system-ui,sans-serif;font-size:21px;color:var(--phosphor);text-shadow:0 2px 12px rgba(0,0,0,.8);transition:transform .2s,color .2s;}
 .if-back:hover{color:var(--bone);transform:translateX(-4px);}
 
 @media(max-width:800px){.world,.maker-grid{grid-template-columns:1fr;} .world-bird{max-width:360px;margin:0 auto;order:-1;}}
@@ -258,7 +267,7 @@ html{overflow-x:clip}
     <div>
       <span class="hand">A strange place to wake up.</span>
       <h2 class="sec">A hand-crafted <em>afterlife.</em></h2>
-      <p class="lead">Vasily died a while ago, and since then he's been trying to find happiness in the afterlife with a small settlement of others: people who tend gardens, carve masks, and struggle to understand what this place really is. <b>When a tragedy shakes up the relative peace,</b> Vasily starts to realise that Abelina may be the real end for him. Unless&hellip; the universe has a backdoor.</p>
+      <p class="lead">Vasily died a while ago, and since then he's been trying to find happiness in the afterlife with a small settlement of others: people who tend gardens, carve masks, and struggle to understand what this place really is. <b>When a tragedy shakes up the relative peace,</b> Vasily starts to realize that Abelina may be the real end for him. Unless&hellip; the universe has a backdoor.</p>
       <p class="lead" style="margin-top:16px;">With no combat, progress is all about exploration: climbing, jumping, finding secret paths and blowing open walls. Every part of the world was made by hand, and each area has its own ecology. An elusive fox leads into the shadows, pale apes called Komin build primitive structures, and airplane-sized moths glide overhead. There's a giant beetle to ride up a hill, and phosphorescent goats to chase between the trees.</p>
     </div>
     <div class="world-bird"><img src="/images/abelina/story.png" alt="A character Vasily meets in Abelina"></div>
@@ -329,6 +338,7 @@ html{overflow-x:clip}
     <a href="https://www.threads.net/@glabe_raskew" target="_blank">Threads</a>
     <a href="https://www.indieformer.com">Indieformer</a>
   </div>
+  <p class="type-credit">Headings set in Yanone Tagesschrift by <a href="https://yanone.de/" target="_blank" rel="noopener">Yanone</a>, licensed <a href="https://creativecommons.org/licenses/by/2.0/de/" target="_blank" rel="noopener">CC&nbsp;BY&nbsp;2.0&nbsp;DE</a>.</p>
 </div></section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Abelina", "description": "A surreal, hand-crafted adventure platformer. Vasily died and woke up in Abelina, a small settlement in the afterlife. No combat, a vast world to explore, and a mature story about carrying life's baggage into the afterlife.", "image": "https://indieformer.com/images/abelina/og.jpg", "url": "https://indieformer.com/abelina/", "genre": ["Platformer", "Adventure"], "gamePlatform": "PC", "operatingSystem": "Windows", "author": {"@type": "Organization", "name": "Gabe Askew"}, "publisher": {"@type": "Organization", "name": "Indieformer", "url": "https://indieformer.com/"}, "sameAs": "https://store.steampowered.com/app/3682900/Abelina/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://indieformer.com/"}, {"@type": "ListItem", "position": 2, "name": "Abelina", "item": "https://indieformer.com/abelina/"}]}</script>

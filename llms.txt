@@ -12,7 +12,7 @@ The first game on the Indieformer publishing slate is **Feed the Scorchpot**, a 
 - [The Approach](https://indieformer.com/how-we-make-a-game-popular/): How we make a game popular. Our publishing philosophy, including The Sauce (the pasta-sauce metaphor for what makes a game memorable), The Slow Burn, The Boring List, and Your Half.
 - [Notes: The Publog](https://indieformer.com/notes/): Writing from inside the publishing house. What we're trying, what's working, what isn't. Free. No paywall.
 - [Notes: Frontline](https://indieformer.com/notes/frontline/): Case studies of how indie games actually get made. Tactics, trade-offs, and the hard parts developers are willing to talk about.
-- [Notes: Curator Archive](https://indieformer.com/notes/archive/): The back catalogue from the curator years. Monthly showcases and indie development round-ups. Roughly 86 issues across all three tabs, rebuilt daily from the beehiiv API.
+- [Notes: Curator Archive](https://indieformer.com/notes/archive/): The back catalog from the curator years. Monthly showcases and indie development round-ups. Roughly 86 issues across all three tabs, rebuilt daily from the beehiiv API.
 - [Feed the Scorchpot](https://indieformer.com/scorchpot/): Page for the first game on our publishing slate, with live Steam figures.
 - [Abelina](https://indieformer.com/abelina/): Our second signed game. A surreal, hand-crafted afterlife game by solo developer Gabe Askew, in development for a Q1 2027 Steam release.
 - [Slots & Slaughter](https://indieformer.com/slots-slaughter/): Our third signed game. A roguelike deck-builder where your gear is your deck and a slot machine decides what you fight with, by Taiwan-based solo developer Laser Castle. In development.
