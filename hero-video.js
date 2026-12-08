@@ -1,10 +1,11 @@
-/* Fade each self-hosted hero background video in over its still (the wrapper's
-   key-art background, which is also the video's poster) once it is actually
-   playing, so there is no hard pop from the still to the first frame. If autoplay
-   is blocked or the file cannot decode, the video stays at opacity 0 and the
-   still shows through — same fallback as phones and reduced-motion.
+/* Show each self-hosted hero background video once it is actually playing. It
+   cuts straight in over the still (the wrapper's key-art background, which is
+   also the video's poster) — these loops read fine on a cut, and the .8s
+   crossfade this used to do only made the first second look like a mistake.
+   If autoplay is blocked or the file cannot decode, the video stays at opacity 0
+   and the still shows through — same fallback as phones and reduced-motion.
 
-   Pairs with the CSS:  .hero-video video, .hero-bg video { opacity:0; transition:opacity .8s ease }
+   Pairs with the CSS:  .hero-video video, .hero-bg video { opacity:0 }
                         .hero-video video.ready, .hero-bg video.ready { opacity:1 } */
 (function () {
   var vids = document.querySelectorAll('.hero-video video, .hero-bg video');
