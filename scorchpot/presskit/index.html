@@ -101,7 +101,8 @@
       display: inline-block; margin-bottom: 10px;
       text-shadow: 0 2px 12px rgba(0,0,0,0.7);
     }
-    .pk-hero-logo { width: 100%; max-width: 440px; height: auto; display: block; margin: 0 auto 2px;
+    .logo-h1{margin:0;padding:0;line-height:0;font-size:inherit;font-weight:inherit;letter-spacing:inherit;}
+.pk-hero-logo { width: 100%; max-width: 440px; height: auto; display: block; margin: 0 auto 2px;
       filter: drop-shadow(0 8px 30px rgba(0,0,0,0.6)); }
     .pk-ul { display: block; width: 300px; max-width: 70%; height: 15px; margin: 0 auto 18px; }
     .pk-hero-tag {
@@ -219,6 +220,11 @@
 
     /* gallery */
     .pk-gallery { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px; }
+    /* the shots open a lightbox, so they are buttons rather than divs: that is
+       what makes them reachable by Tab and operable with Enter or Space. The
+       click handler already on the gallery needs no change. */
+    .pk-shot { padding: 0; margin: 0; font: inherit; color: inherit; text-align: center;
+      -webkit-appearance: none; appearance: none; width: 100%; }
     .pk-shot {
       position: relative; aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; cursor: pointer;
       border: 1px solid var(--border); background:
@@ -369,7 +375,7 @@ html{overflow-x:clip}
     <div class="pk-hero-bg"></div>
     <div class="pk-hero-inner">
       <span class="pk-eyebrow">Press Kit</span>
-      <img class="pk-hero-logo" src="/images/scorchpot/logo.png" alt="Feed the Scorchpot">
+      <h1 class="logo-h1"><img class="pk-hero-logo" src="/images/scorchpot/logo.png" alt="Feed the Scorchpot"></h1>
       <svg class="pk-ul" viewBox="0 0 320 20" preserveAspectRatio="none" aria-hidden="true"><path d="M6 12 Q 30 4 54 12 T 102 12 T 150 13 T 198 11 T 246 13 T 294 11 T 314 12" fill="none" stroke="#D4AC0D" stroke-width="3.4" stroke-linecap="round"/></svg>
       <p class="pk-hero-tag">A tabletop roguelike about feeding a very opinionated dragon for twenty years. You manage a medieval farm and roll the dice to keep it fed without going bankrupt. One bad dish can undo a run.</p>
       <div class="pk-hero-actions">
@@ -418,7 +424,7 @@ html{overflow-x:clip}
     </aside>
 
     <!-- ── MAIN ── -->
-    <main class="pk-main">
+    <main id="main" class="pk-main">
 
       <section class="pk-section" id="description">
         <h2 class="pk-h2">Description</h2>
@@ -433,7 +439,7 @@ html{overflow-x:clip}
         <div class="pk-desc-block">
           <span class="k">Long</span>
           <p id="d-long">Feed the Scorchpot plays like a roguelike with the guts of a board game. You build out your farm board so the pieces feed each other and discover recipes that turn a handful of tiles into board-breaking numbers, then watch the odds tighten as the dragon gets pickier and hungrier each year. Every run plays out differently, and one bad dish can undo the whole thing. And yes, you can pet the dragon.</p>
-          <button class="btn-copy" data-copy="d-long">⧉ Copy long description</button>
+          <button class="btn-copy" aria-live="polite" data-copy="d-long">⧉ Copy long description</button>
         </div>
       </section>
 
@@ -460,15 +466,15 @@ html{overflow-x:clip}
         <h2 class="pk-h2">Screenshots</h2>
         <p>Click to enlarge. Full-resolution screenshots, key art and logos are in the <a href="https://drive.google.com/drive/folders/13hfH1I9sGzxhJgHxj5E1AXK_-O7eQ3Wv?usp=sharing" target="_blank" rel="noopener" style="color:var(--gold-bright);">downloadable asset pack →</a></p>
         <div class="pk-gallery" id="pk-gallery">
-          <div class="pk-shot"><span class="ph">Big hunger</span><img src="/images/scorchpot/presskit/big-hunger.jpg?v=2" alt="Feed the Scorchpot — big hunger, the Emperor" loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="pk-shot"><span class="ph">Dice &amp; recipes</span><img src="/images/scorchpot/presskit/dice-recipes.jpg?v=2" alt="Feed the Scorchpot — dice and recipes" loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="pk-shot"><span class="ph">The Duchess</span><img src="/images/scorchpot/presskit/duchess.jpg?v=2" alt="Feed the Scorchpot — the Duchess" loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="pk-shot"><span class="ph">Recipes</span><img src="/images/scorchpot/presskit/recipes.jpg?v=2" alt="Feed the Scorchpot — recipes" loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="pk-shot"><span class="ph">Harvest</span><img src="/images/scorchpot/presskit/harvest.jpg?v=2" alt="Feed the Scorchpot — in-game harvest" loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="pk-shot"><span class="ph">The shop</span><img src="/images/scorchpot/presskit/shop2.jpg?v=2" alt="Feed the Scorchpot — the shop" loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="pk-shot"><span class="ph">Snarky dragon</span><img src="https://media.beehiiv.com/cdn-cgi/image/format=auto,fit=scale-down,onerror=redirect/uploads/asset/file/b1874f87-4422-486e-9b2b-83c00adfa93f/Early_Game_-_Snarky_Dragon.png" alt="Feed the Scorchpot — early game, snarky dragon" loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="pk-shot"><span class="ph">Mid-game board</span><img src="https://media.beehiiv.com/cdn-cgi/image/format=auto,fit=scale-down,onerror=redirect/uploads/asset/file/05f57b14-9174-4959-928e-61770129cf5a/Mid-Game_Board.png" alt="Feed the Scorchpot — mid-game board" loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="pk-shot"><span class="ph">Late game</span><img src="https://media.beehiiv.com/cdn-cgi/image/format=auto,fit=scale-down,onerror=redirect/uploads/asset/file/9803f7a2-ca1b-480e-93bd-ab1096dc5a69/Very_Late_Game_Board.png" alt="Feed the Scorchpot — very late game board" loading="lazy" onerror="this.style.display='none'"></div>
+          <button type="button" class="pk-shot"><span class="ph">Big hunger</span><img src="/images/scorchpot/presskit/big-hunger.jpg?v=2" alt="Feed the Scorchpot — big hunger, the Emperor" loading="lazy" onerror="this.style.display='none'"></button>
+          <button type="button" class="pk-shot"><span class="ph">Dice &amp; recipes</span><img src="/images/scorchpot/presskit/dice-recipes.jpg?v=2" alt="Feed the Scorchpot — dice and recipes" loading="lazy" onerror="this.style.display='none'"></button>
+          <button type="button" class="pk-shot"><span class="ph">The Duchess</span><img src="/images/scorchpot/presskit/duchess.jpg?v=2" alt="Feed the Scorchpot — the Duchess" loading="lazy" onerror="this.style.display='none'"></button>
+          <button type="button" class="pk-shot"><span class="ph">Recipes</span><img src="/images/scorchpot/presskit/recipes.jpg?v=2" alt="Feed the Scorchpot — recipes" loading="lazy" onerror="this.style.display='none'"></button>
+          <button type="button" class="pk-shot"><span class="ph">Harvest</span><img src="/images/scorchpot/presskit/harvest.jpg?v=2" alt="Feed the Scorchpot — in-game harvest" loading="lazy" onerror="this.style.display='none'"></button>
+          <button type="button" class="pk-shot"><span class="ph">The shop</span><img src="/images/scorchpot/presskit/shop2.jpg?v=2" alt="Feed the Scorchpot — the shop" loading="lazy" onerror="this.style.display='none'"></button>
+          <button type="button" class="pk-shot"><span class="ph">Snarky dragon</span><img src="https://media.beehiiv.com/cdn-cgi/image/format=auto,fit=scale-down,onerror=redirect/uploads/asset/file/b1874f87-4422-486e-9b2b-83c00adfa93f/Early_Game_-_Snarky_Dragon.png" alt="Feed the Scorchpot — early game, snarky dragon" loading="lazy" onerror="this.style.display='none'"></button>
+          <button type="button" class="pk-shot"><span class="ph">Mid-game board</span><img src="https://media.beehiiv.com/cdn-cgi/image/format=auto,fit=scale-down,onerror=redirect/uploads/asset/file/05f57b14-9174-4959-928e-61770129cf5a/Mid-Game_Board.png" alt="Feed the Scorchpot — mid-game board" loading="lazy" onerror="this.style.display='none'"></button>
+          <button type="button" class="pk-shot"><span class="ph">Late game</span><img src="https://media.beehiiv.com/cdn-cgi/image/format=auto,fit=scale-down,onerror=redirect/uploads/asset/file/9803f7a2-ca1b-480e-93bd-ab1096dc5a69/Very_Late_Game_Board.png" alt="Feed the Scorchpot — very late game board" loading="lazy" onerror="this.style.display='none'"></button>
         </div>
       </section>
 

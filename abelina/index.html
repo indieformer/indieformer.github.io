@@ -46,7 +46,7 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
 body{font-family:'Sora',system-ui,sans-serif;background:var(--void);color:var(--text-1);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:clip;position:relative;}
-.hero,body>section{position:relative;z-index:1;}
+.hero,body>section,main>section{position:relative;z-index:1;}
 a{color:inherit;text-decoration:none;}
 img{max-width:100%;display:block;}
 
@@ -118,7 +118,14 @@ img{max-width:100%;display:block;}
 .hero-cover{position:absolute;inset:0;z-index:1;pointer-events:none;background:rgba(11,12,21,.42);}
 /* phones and reduced-motion drop back to the still .hero-bg above, breathe and all */
 @media(max-width:768px){.hero-video,.hero-cover{display:none;}}
-@media(prefers-reduced-motion:reduce){.hero-video,.hero-cover{display:none;}}
+@media(prefers-reduced-motion:reduce){
+  .hero-video{display:none;}
+  /* .hero-cover is a static 42% scrim, not motion. Hiding it only pushed the
+     hero text onto brighter art, so it stays; the animations stop instead. */
+  .hero-bg{animation:none;}
+  .moths{display:none;}
+  .rays::before,.rays::after{animation:none;}
+}
 @keyframes breathe{0%,100%{transform:scale(1.02)}50%{transform:scale(1.09)}}
 /* moon glow top + soft dark scrim for legibility */
 .hero-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
@@ -128,6 +135,7 @@ img{max-width:100%;display:block;}
     linear-gradient(180deg, rgba(11,12,21,.5) 0%, rgba(11,12,21,.05) 26%, rgba(11,12,21,.55) 62%, var(--void) 96%);}
 
 .hero-inner{position:relative;z-index:4;width:100%;max-width:var(--max);margin:0 auto;padding:clamp(40px,6vw,72px) clamp(22px,4vw,48px);text-align:center;}
+.logo-h1{margin:0;padding:0;line-height:0;font-size:inherit;font-weight:inherit;letter-spacing:inherit;}
 .hero-logo{width:min(560px,80vw);height:auto;margin:0 auto 26px;filter:drop-shadow(0 6px 30px rgba(0,0,0,.6));}
 .hero-hook{font-family:'Yanone Tagesschrift',serif;font-weight:400;font-size:clamp(21px,3vw,32px);font-style:italic;color:var(--bone);line-height:1.4;max-width:660px;margin:0 auto 18px;text-shadow:0 2px 20px rgba(0,0,0,.7);}
 .hero-sub{font-size:clamp(14px,1.7vw,17px);color:var(--text-2);max-width:540px;margin:0 auto 30px;line-height:1.7;}
@@ -234,6 +242,7 @@ html{overflow-x:clip}
 <!-- ═══════════════ HERO ═══════════════ -->
 <div class="rays"></div>
 
+<main id="main">
 <header class="hero">
   <div class="hero-bg"></div>
   <div class="hero-video">
@@ -246,7 +255,7 @@ html{overflow-x:clip}
   <div class="hero-scrim"></div>
   <div class="hero-fade"></div>
   <div class="hero-inner">
-    <img class="hero-logo" src="/images/abelina/logo.png" alt="Abelina">
+    <h1 class="logo-h1"><img class="hero-logo" src="/images/abelina/logo.png" alt="Abelina"></h1>
     <p class="hero-hook">Death was the easy part.</p>
     <p class="hero-sub">Vasily died and woke up in Abelina, a small settlement in the afterlife. A surreal, hand-crafted adventure platformer with no combat, a vast world to explore, and a mature story about letting go.</p>
     <div class="hero-cta">
@@ -255,7 +264,7 @@ html{overflow-x:clip}
       <a class="btn btn-ghost" href="https://discord.gg/xE9eTQNJT4" target="_blank">Join the Discord</a>
     </div>
     <p class="hero-stat"><b id="ab-wish">1,100+</b> wishlists on Steam<span class="upd" id="ab-upd" hidden></span></p>
-    <a class="link-arrow" href="/abelina/presskit/">Press Kit ↗</a>
+    <a class="link-arrow" href="/abelina/presskit/">Press Kit <span aria-hidden="true">↗</span></a>
     <p class="hero-meta">Developed by <b>Gabe Askew</b></p>
   </div>
 </header>
@@ -288,10 +297,10 @@ html{overflow-x:clip}
   <h2 class="sec">Still in progress, still moving.</h2>
   <div class="gallery">
     <div class="shots">
-      <figure><img src="/images/abelina/shot-1.jpg" alt=""></figure>
-      <figure><img src="/images/abelina/shot-2.jpg" alt=""></figure>
-      <figure><img src="/images/abelina/shot-3.jpg" alt=""></figure>
-      <figure><img src="/images/abelina/shot-4.jpg" alt=""></figure>
+      <figure><img src="/images/abelina/shot-1.jpg" alt="Vasily stands on a rock ridge under a night sky full of huge glowing pink orbs, with pale mushroom trees on the cliffs around him."></figure>
+      <figure><img src="/images/abelina/shot-2.jpg" alt="Vasily picks his way across a slope covered in large patterned red shells that spill down into dark water at the mouth of a cave."></figure>
+      <figure><img src="/images/abelina/shot-3.jpg" alt="A camp at night. Vasily stands at a tall red fire while four masked figures sit around it on logs and rocks, a thatched shelter off to the left."></figure>
+      <figure><img src="/images/abelina/shot-4.jpg" alt="Vasily rides a floating green pod over a waterfall in a dark jungle, with more pods drifting nearby and frilled pink fungus on the cliff at the right."></figure>
     </div>
     <button class="gnav gprev" type="button" aria-label="Previous screenshots">‹</button>
     <button class="gnav gnext" type="button" aria-label="Next screenshots">›</button>
@@ -339,6 +348,7 @@ html{overflow-x:clip}
   </div>
   <p class="type-credit">Headings set in Yanone Tagesschrift by <a href="https://yanone.de/" target="_blank" rel="noopener">Yanone</a>, licensed <a href="https://creativecommons.org/licenses/by/2.0/de/" target="_blank" rel="noopener">CC&nbsp;BY&nbsp;2.0&nbsp;DE</a>.</p>
 </div></section>
+</main>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Abelina", "description": "A surreal, hand-crafted adventure platformer. Vasily died and woke up in Abelina, a small settlement in the afterlife. No combat, a vast world to explore, and a mature story about carrying life's baggage into the afterlife.", "image": "https://indieformer.com/images/abelina/og.jpg", "url": "https://indieformer.com/abelina/", "genre": ["Platformer", "Adventure"], "gamePlatform": "PC", "operatingSystem": "Windows", "author": {"@type": "Organization", "name": "Gabe Askew"}, "publisher": {"@type": "Organization", "name": "Indieformer", "url": "https://indieformer.com/"}, "sameAs": "https://store.steampowered.com/app/3682900/Abelina/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://indieformer.com/"}, {"@type": "ListItem", "position": 2, "name": "Abelina", "item": "https://indieformer.com/abelina/"}]}</script>
 <script>

@@ -73,7 +73,14 @@ img{max-width:100%;display:block;}
    already carries as its own background. Hide the video, not the wrapper, or the
    hero loses its background entirely. It's also a big download on mobile data. */
 @media(max-width:768px){.hero-video video{display:none;}}
-@media(prefers-reduced-motion:reduce){.hero-video video{display:none;}}
+@media(prefers-reduced-motion:reduce){
+  .hero-video video{display:none;}
+  /* the drifting embers sit fixed over the whole page and never stop; the
+     firelight and the ember floor flicker forever. They all rest at opacity 0
+     or mid-fade, so the embers go entirely rather than freezing invisible. */
+  .embers{display:none;}
+  .fire-scrim,.pot .emberfloor{animation:none;}
+}
 
 /* firelight from below + violet cool rim from above — fully opaque at the base so it meets the next section seamlessly */
 .fire-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
@@ -90,6 +97,7 @@ img{max-width:100%;display:block;}
 
 .hero-inner{position:relative;z-index:4;width:100%;max-width:var(--max);margin:0 auto;padding:clamp(84px,12vh,132px) clamp(20px,4vw,44px) clamp(46px,6vw,74px);text-align:center;}
 .hero-greet{margin-bottom:20px;}
+.logo-h1{margin:0;padding:0;line-height:0;font-size:inherit;font-weight:inherit;letter-spacing:inherit;}
 .hero-logo{width:min(660px,82vw);height:auto;margin:0 auto 22px;filter:drop-shadow(0 10px 34px rgba(240,89,47,.45)) drop-shadow(0 2px 30px rgba(156,123,214,.3));}
 .hero-pitch{font-size:clamp(17px,2.2vw,23px);font-weight:500;color:var(--parchment-mid);max-width:640px;line-height:1.5;margin:0 auto 28px;text-shadow:0 2px 14px rgba(0,0,0,.7);}
 .hero-pitch b{color:var(--parchment);font-weight:700;}
@@ -235,6 +243,7 @@ html{overflow-x:clip}
 </div>
 
 <!-- ═══════════════ HERO ═══════════════ -->
+<main id="main">
 <header class="hero" id="top">
   <div class="hero-video">
     <!-- self-hosted textless loop for the ambient background so it doesn't compete with the title -->
@@ -248,7 +257,7 @@ html{overflow-x:clip}
 
   <div class="hero-inner">
     <p class="hero-greet dragon big">"You're late, little cook."</p>
-    <img class="hero-logo" src="assets/scorchpot-logo.png" alt="Feed the Scorchpot">
+    <h1 class="logo-h1"><img class="hero-logo" src="assets/scorchpot-logo.png" alt="Feed the Scorchpot"></h1>
     <p class="hero-pitch">A dice roguelike about feeding a dragon for twenty years. You build an island out of dice rolls and fuse ingredients into recipes that break the score wide open. <b>Miss a meal and you're next on the menu.</b></p>
 
     <div class="stores">
@@ -286,7 +295,7 @@ html{overflow-x:clip}
     <div class="hero-cta">
       <a class="btn btn-ghost btn-wide" href="https://discord.gg/KZgxrn3Kpv" target="_blank">Join the Discord</a>
     </div>
-    <a class="link-arrow" href="/scorchpot/presskit/">Press Kit ↗</a>
+    <a class="link-arrow" href="/scorchpot/presskit/">Press Kit <span aria-hidden="true">↗</span></a>
     <p class="hero-meta">Developed by <b>Moravian</b></p>
   </div>
 </header>
@@ -304,11 +313,11 @@ html{overflow-x:clip}
 
   <div class="gallery">
     <div class="shots">
-      <figure><img src="https://media.beehiiv.com/cdn-cgi/image/format=auto,fit=scale-down,onerror=redirect/uploads/asset/file/b1874f87-4422-486e-9b2b-83c00adfa93f/Early_Game_-_Snarky_Dragon.png" alt=""><figcaption>"Year one. You amuse me. Briefly."</figcaption></figure>
-      <figure><img src="https://media.beehiiv.com/cdn-cgi/image/format=auto,fit=scale-down,onerror=redirect/uploads/asset/file/42861017-8b1a-40d4-8748-4bc6d196af17/Cooking.png" alt=""><figcaption>"Tribute, as the contract demands."</figcaption></figure>
-      <figure><img src="https://media.beehiiv.com/cdn-cgi/image/format=auto,fit=scale-down,onerror=redirect/uploads/asset/file/e9fecc13-3d17-4e77-afbc-c66a9e2a1958/Late_Game_Board.png" alt=""><figcaption>"A stay of execution, well seasoned."</figcaption></figure>
-      <figure><img src="https://media.beehiiv.com/cdn-cgi/image/format=auto,fit=scale-down,onerror=redirect/uploads/asset/file/5c06691d-aa72-4499-81bb-8fa13f84ba6e/Shop.png" alt=""><figcaption>"Your gold is crunchy and flavorless. Spend it."</figcaption></figure>
-      <figure><img src="https://media.beehiiv.com/cdn-cgi/image/format=auto,fit=scale-down,onerror=redirect/uploads/asset/file/ff80847c-9b4e-4b63-b674-eb3f519bd676/Dragon_Waiting_Quip.png" alt=""><figcaption>"The furnace is patient. I am not."</figcaption></figure>
+      <figure><img src="https://media.beehiiv.com/cdn-cgi/image/format=auto,fit=scale-down,onerror=redirect/uploads/asset/file/b1874f87-4422-486e-9b2b-83c00adfa93f/Early_Game_-_Snarky_Dragon.png" alt="Year one of a run. A small island of fourteen hex tiles, the shop and dice tray down the left, and the dragon waiting on its plinth at the right with a hunger of 230."><figcaption>"Year one. You amuse me. Briefly."</figcaption></figure>
+      <figure><img src="https://media.beehiiv.com/cdn-cgi/image/format=auto,fit=scale-down,onerror=redirect/uploads/asset/file/42861017-8b1a-40d4-8748-4bc6d196af17/Cooking.png" alt="Cooking a tribute late in a run. Six recipe cards sit in the tray, the island is dense with buildings, and the cauldron burning under the dragon holds 67 million against a hunger of 780,000."><figcaption>"Tribute, as the contract demands."</figcaption></figure>
+      <figure><img src="https://media.beehiiv.com/cdn-cgi/image/format=auto,fit=scale-down,onerror=redirect/uploads/asset/file/e9fecc13-3d17-4e77-afbc-c66a9e2a1958/Late_Game_Board.png" alt="The board at year 38. Every hex is packed with buildings, the dragon says the legend has been awakened, and the hunger counter has run into the trillions."><figcaption>"A stay of execution, well seasoned."</figcaption></figure>
+      <figure><img src="https://media.beehiiv.com/cdn-cgi/image/format=auto,fit=scale-down,onerror=redirect/uploads/asset/file/5c06691d-aa72-4499-81bb-8fa13f84ba6e/Shop.png" alt="The shop, open over the board. Ingredient and building cards are laid out with their prices, with the dice roll, gold and hunger counters around the edges."><figcaption>"Your gold is crunchy and flavorless. Spend it."</figcaption></figure>
+      <figure><img src="https://media.beehiiv.com/cdn-cgi/image/format=auto,fit=scale-down,onerror=redirect/uploads/asset/file/ff80847c-9b4e-4b63-b674-eb3f519bd676/Dragon_Waiting_Quip.png" alt="A mid-run board of coloured hexes dotted with farms and houses, the dragon waiting at the right asking if it is talking to itself, hunger at two million."><figcaption>"The furnace is patient. I am not."</figcaption></figure>
     </div>
     <button class="gnav gprev" type="button" aria-label="Previous screenshots">‹</button>
     <button class="gnav gnext" type="button" aria-label="Next screenshots">›</button>
@@ -354,6 +363,7 @@ html{overflow-x:clip}
     </div>
   </div>
 </section>
+</main>
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Feed the Scorchpot", "description": "A tabletop roguelike about keeping a very opinionated dragon fed for twenty years without going bankrupt.", "image": "https://indieformer.com/images/scorchpot/presskit/og.jpg", "url": "https://indieformer.com/scorchpot/", "genre": ["Roguelike", "Strategy", "Simulation"], "gamePlatform": ["PC", "Mac", "iOS", "Android"], "operatingSystem": "Windows, macOS, iOS, Android", "author": {"@type": "Organization", "name": "Moravian"}, "publisher": {"@type": "Organization", "name": "Indieformer", "url": "https://indieformer.com/"}, "sameAs": ["https://store.steampowered.com/app/3966510/Feed_the_Scorchpot/", "https://indieformer.itch.io/feed-the-scorchpot", "https://www.gog.com/en/game/feed_the_scorchpot", "https://store.reboxy.net/p/feed-the-scorchpot"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://indieformer.com/"}, {"@type": "ListItem", "position": 2, "name": "Feed the Scorchpot", "item": "https://indieformer.com/scorchpot/"}]}</script>

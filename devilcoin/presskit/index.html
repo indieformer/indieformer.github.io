@@ -73,6 +73,7 @@ a:hover{color:var(--ember)}
 .pk-hero-scrim{position:absolute;inset:0;z-index:1;
   background:linear-gradient(180deg,rgba(11,4,6,.6),rgba(11,4,6,.92) 78%,var(--void))}
 .pk-hero-in{position:relative;z-index:2;max-width:760px;margin:0 auto}
+.logo-h1{margin:0;padding:0;line-height:0;font-size:inherit;font-weight:inherit;letter-spacing:inherit;}
 .pk-hero img{width:min(380px,74vw);margin:0 auto 14px}
 .pk-kicker{font-family:'Unutterable',Georgia,serif;font-size:clamp(26px,4vw,40px);
   color:var(--head-red);letter-spacing:.01em;line-height:1.1}
@@ -108,6 +109,11 @@ aside{align-self:start;position:sticky;top:70px}
 
 .pk-gallery{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 @media(max-width:620px){.pk-gallery{grid-template-columns:minmax(0,1fr)}}
+    /* the shots open a lightbox, so they are buttons rather than divs: that is
+       what makes them reachable by Tab and operable with Enter or Space. The
+       click handler already on the gallery needs no change. */
+    .pk-shot { padding: 0; margin: 0; font: inherit; color: inherit; text-align: center;
+      -webkit-appearance: none; appearance: none; width: 100%; }
 .pk-shot{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;cursor:pointer;
   border:1px solid var(--border-mid);display:flex;align-items:center;justify-content:center;
   background:radial-gradient(60% 80% at 30% 20%,rgba(201,151,47,.12),transparent 70%),linear-gradient(160deg,#200C0F,#0B0406)}
@@ -194,7 +200,7 @@ html,body{overflow-x:clip}
   <div class="pk-hero-bg"></div>
   <div class="pk-hero-scrim"></div>
   <div class="pk-hero-in">
-    <img src="../assets/logo.png" alt="Devilcoin">
+    <h1 class="logo-h1"><img src="../assets/logo.png" alt="Devilcoin"></h1>
     <p class="pk-kicker">PRESS KIt</p>
     <p class="pk-sub">A coin-flip roguelite by Smilingface, published by Indieformer.</p>
   </div>
@@ -227,7 +233,7 @@ html,body{overflow-x:clip}
     </dl>
   </aside>
 
-  <main>
+  <main id="main">
     <section class="pk-section" id="description">
       <h2 class="pk-h2">DESCRIPtION</h2>
       <p><b>Short version.</b> A coin-flip roguelite. You traded your soul for money, and now the only way out of this occult purgatory is to keep flipping. Bet on heads or tails, collect Artifacts that bend the odds, and hit the score before your flips run out.</p>
@@ -263,17 +269,17 @@ html,body{overflow-x:clip}
       <h2 class="pk-h2">SCREENSHOtS</h2>
       <p>Click any shot to enlarge. Full-resolution versions are in the downloads below.</p>
       <div class="pk-gallery" id="pk-gallery">
-        <div class="pk-shot"><span class="ph">The host behind the counter, waiting on your flip</span><img src="../assets/web/shots/hand-raise.jpg" alt="Devilcoin, the host behind the counter, waiting on your flip" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="pk-shot"><span class="ph">The Artifacts on offer</span><img src="../assets/web/shots/artifacts.jpg" alt="Devilcoin, the Artifacts on offer" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="pk-shot"><span class="ph">A gold bar among the winnings</span><img src="../assets/web/shots/gold-bar.jpg" alt="Devilcoin, a gold bar among the winnings" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="pk-shot"><span class="ph">A stack of coins built up over a run</span><img src="../assets/web/shots/money-stack.jpg" alt="Devilcoin, a stack of coins built up over a run" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="pk-shot"><span class="ph">An axe on the table</span><img src="../assets/web/shots/axe.jpg" alt="Devilcoin, an axe on the table" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="pk-shot"><span class="ph">A cauldron in the back room</span><img src="../assets/web/shots/cauldron.jpg" alt="Devilcoin, a cauldron in the back room" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="pk-shot"><span class="ph">A skull set down on the table</span><img src="../assets/web/shots/skull-on-table.jpg" alt="Devilcoin, a skull set down on the table" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="pk-shot"><span class="ph">A knife and a severed head</span><img src="../assets/web/shots/knife-and-head.jpg" alt="Devilcoin, a knife and a severed head" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="pk-shot"><span class="ph">A hallway in the purgatory</span><img src="../assets/web/shots/hallway.jpg" alt="Devilcoin, a hallway in the purgatory" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="pk-shot"><span class="ph">Bodies hanging in the dark</span><img src="../assets/web/shots/bodies-hanging.jpg" alt="Devilcoin, bodies hanging in the dark" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="pk-shot"><span class="ph">A scene unlocked in the Main Room</span><img src="../assets/web/shots/children.jpg" alt="Devilcoin, a scene unlocked in the Main Room" loading="lazy" onerror="this.style.display='none'"></div>
+        <button type="button" class="pk-shot"><span class="ph">The host behind the counter, waiting on your flip</span><img src="../assets/web/shots/hand-raise.jpg" alt="Devilcoin, the host behind the counter, waiting on your flip" loading="lazy" onerror="this.style.display='none'"></button>
+        <button type="button" class="pk-shot"><span class="ph">The Artifacts on offer</span><img src="../assets/web/shots/artifacts.jpg" alt="Devilcoin, the Artifacts on offer" loading="lazy" onerror="this.style.display='none'"></button>
+        <button type="button" class="pk-shot"><span class="ph">A gold bar among the winnings</span><img src="../assets/web/shots/gold-bar.jpg" alt="Devilcoin, a gold bar among the winnings" loading="lazy" onerror="this.style.display='none'"></button>
+        <button type="button" class="pk-shot"><span class="ph">A stack of coins built up over a run</span><img src="../assets/web/shots/money-stack.jpg" alt="Devilcoin, a stack of coins built up over a run" loading="lazy" onerror="this.style.display='none'"></button>
+        <button type="button" class="pk-shot"><span class="ph">An axe on the table</span><img src="../assets/web/shots/axe.jpg" alt="Devilcoin, an axe on the table" loading="lazy" onerror="this.style.display='none'"></button>
+        <button type="button" class="pk-shot"><span class="ph">A cauldron in the back room</span><img src="../assets/web/shots/cauldron.jpg" alt="Devilcoin, a cauldron in the back room" loading="lazy" onerror="this.style.display='none'"></button>
+        <button type="button" class="pk-shot"><span class="ph">A skull set down on the table</span><img src="../assets/web/shots/skull-on-table.jpg" alt="Devilcoin, a skull set down on the table" loading="lazy" onerror="this.style.display='none'"></button>
+        <button type="button" class="pk-shot"><span class="ph">A knife and a severed head</span><img src="../assets/web/shots/knife-and-head.jpg" alt="Devilcoin, a knife and a severed head" loading="lazy" onerror="this.style.display='none'"></button>
+        <button type="button" class="pk-shot"><span class="ph">A hallway in the purgatory</span><img src="../assets/web/shots/hallway.jpg" alt="Devilcoin, a hallway in the purgatory" loading="lazy" onerror="this.style.display='none'"></button>
+        <button type="button" class="pk-shot"><span class="ph">Bodies hanging in the dark</span><img src="../assets/web/shots/bodies-hanging.jpg" alt="Devilcoin, bodies hanging in the dark" loading="lazy" onerror="this.style.display='none'"></button>
+        <button type="button" class="pk-shot"><span class="ph">A scene unlocked in the Main Room</span><img src="../assets/web/shots/children.jpg" alt="Devilcoin, a scene unlocked in the Main Room" loading="lazy" onerror="this.style.display='none'"></button>
       </div>
     </section>
 

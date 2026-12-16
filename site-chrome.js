@@ -34,7 +34,7 @@
       }
       var open = l.children.some(function (c) { return isCurrent(c.href); });
       var items = l.children.map(function (c) {
-        return '<a role="menuitem" href="' + c.href + '"' +
+        return '<a href="' + c.href + '"' +
                (isCurrent(c.href) ? ' class="current"' : '') + '>' + esc(c.label) + '</a>';
       }).join('');
       return '<span class="nav-group">' +
@@ -42,10 +42,11 @@
             '" aria-expanded="false" aria-haspopup="true">' + esc(l.label) +
             '<svg viewBox="0 0 10 6" aria-hidden="true" width="10" height="6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' +
           '</button>' +
-          '<span class="nav-menu" role="menu">' + items + '</span>' +
+          '<span class="nav-menu">' + items + '</span>' +
         '</span>';
     }).join('\n    ');
     return '' +
+      '<a class="skip-link" href="#main">Skip to content</a>\n  ' +
       '<a class="brand" href="/" aria-label="Indieformer home">\n' +
       '    <img src="/logo.png" alt="Indieformer" width="40" height="40">\n' +
       '  </a>\n' +
@@ -71,9 +72,21 @@
     '.nav-menu a:hover,.nav-menu a:focus-visible{background:var(--shadow-lite,#383A4D)}' +
     /* no hover on touch, so the click handler carries it there */
     '@media (hover:hover){.nav-group:hover .nav-menu{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}}' +
-    '@media (max-width:640px){.nav-menu{left:0;transform:none;min-width:170px}' +
+    '@media (max-width:640px){.nav-menu{left:auto;right:0;transform:none;min-width:170px;' +
+      'max-width:calc(100vw - 24px)}' +
       '.nav-group[data-open] .nav-menu{transform:none}' +
       '@media (hover:hover){.nav-group:hover .nav-menu{transform:none}}}' +
+    /* #13 / WCAG 1.4.13: Esc has to dismiss a hover-opened menu too, and CSS
+       :hover cannot be cancelled from script — so a flag suppresses it until
+       the pointer leaves. */
+    '@media (hover:hover){.nav-group[data-dismissed]:hover .nav-menu{' +
+      'opacity:0;visibility:hidden;pointer-events:none}}' +
+    '.skip-link{position:absolute;left:8px;top:8px;z-index:1000;padding:10px 14px;' +
+      'border-radius:8px;font:inherit;text-decoration:none;' +
+      'background:var(--shadow-mid,#2F3040);color:var(--text,#F4F3F8);' +
+      'border:1px solid var(--border-mid,rgba(255,255,255,.16));' +
+      'transform:translateY(-200%)}' +
+    '.skip-link:focus-visible,.skip-link:focus{transform:translateY(0)}' +
     /* the gem turns to catch the light on hover; transform only, and it sits out
        entirely for anyone who asked for less motion */
     '@media (hover:hover) and (prefers-reduced-motion:no-preference){' +
@@ -100,10 +113,16 @@
       });
     });
     document.addEventListener('click', function () { closeAll(null); });
+    groups.forEach(function (g) {
+      g.addEventListener('mouseleave', function () { g.removeAttribute('data-dismissed'); });
+    });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
       var open = root.querySelector('.nav-group[data-open]');
-      if (open) { closeAll(null); open.querySelector('.nav-trigger').focus(); }
+      if (open) { closeAll(null); open.querySelector('.nav-trigger').focus(); return; }
+      groups.forEach(function (g) {
+        if (g.matches(':hover')) g.setAttribute('data-dismissed', '');
+      });
     });
   }
 

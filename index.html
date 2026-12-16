@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<noscript><style>#loader-overlay{display:none}</style></noscript>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -737,23 +738,25 @@
 <!-- ════ NAVIGATION ════ -->
 <header class="site-nav" data-shared-nav></header>
 
+<main id="main">
+
 <!-- ════ OUR GAMES ════ -->
 <section class="section games-showcase" aria-label="Our games">
   <span class="games-eyebrow">our games</span>
   <div class="games-grid">
-    <a class="game-card game-card--sc" href="/scorchpot/" aria-label="Feed the Scorchpot">
+    <a class="game-card game-card--sc" href="/scorchpot/" aria-label="Feed the Scorchpot — Out now">
       <span class="game-bug live">Out now</span>
       <img src="/images/scorchpot/capsule-vertical.jpg" alt="Feed the Scorchpot key art" fetchpriority="high" decoding="async">
     </a>
-    <a class="game-card game-card--ab" href="/abelina/" aria-label="Abelina">
+    <a class="game-card game-card--ab" href="/abelina/" aria-label="Abelina — Demo available">
       <span class="game-bug live">Demo available</span>
       <img src="/images/abelina/capsule-vertical.jpg" alt="Abelina key art" loading="lazy">
     </a>
-    <a class="game-card game-card--sl" href="/slots-slaughter/" aria-label="Slots &amp; Slaughter">
+    <a class="game-card game-card--sl" href="/slots-slaughter/" aria-label="Slots &amp; Slaughter — Demo available">
       <span class="game-bug live">Demo available</span>
       <img src="/images/slots-slaughter/capsule-vertical.jpg" alt="Slots &amp; Slaughter key art" loading="lazy">
     </a>
-    <a class="game-card game-card--dv" href="/devilcoin/" aria-label="Devilcoin">
+    <a class="game-card game-card--dv" href="/devilcoin/" aria-label="Devilcoin — In development">
       <span class="game-bug dev">In development</span>
       <img src="/images/devilcoin/capsule-vertical.jpg" alt="Devilcoin key art" loading="lazy">
     </a>
@@ -786,6 +789,21 @@
     <div class="subscribe-inline" id="subscribe">
       <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="23908dcc-ff1f-4876-95a9-61a164fb3893"></script>
     </div>
+    <script>
+      /* beehiiv builds the subscribe iframe at runtime and gives it no title,
+         so it lands in the frame list unnamed. Name it when it turns up. */
+      (function () {
+        var w = document.getElementById('subscribe');
+        function name() {
+          var f = w.querySelector('iframe');
+          if (f && !f.title) f.title = 'Subscribe to the Indieformer newsletter';
+          return !!(f && f.title);
+        }
+        if (name()) return;
+        new MutationObserver(function (_, o) { if (name()) o.disconnect(); })
+          .observe(w, { childList: true, subtree: true });
+      })();
+    </script>
 
   </div>
 
@@ -1038,6 +1056,7 @@
 </section>
 
 <!-- ════ FOOTER ════ -->
+</main>
 <footer class="site-footer" data-shared-footer></footer>
 
 <script>

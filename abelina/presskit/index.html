@@ -94,7 +94,8 @@
       color: var(--phosphor-bright); transform: rotate(-1.5deg);
       display: inline-block; margin-bottom: 10px; text-shadow: 0 2px 12px rgba(0,0,0,0.7);
     }
-    .pk-hero-logo { width: 100%; max-width: 380px; height: auto; display: block; margin: 0 auto 2px;
+    .logo-h1{margin:0;padding:0;line-height:0;font-size:inherit;font-weight:inherit;letter-spacing:inherit;}
+.pk-hero-logo { width: 100%; max-width: 380px; height: auto; display: block; margin: 0 auto 2px;
       filter: drop-shadow(0 8px 30px rgba(0,0,0,0.6)); }
     .pk-ul { display: block; width: 300px; max-width: 70%; height: 15px; margin: 0 auto 18px; }
     .pk-hero-tag {
@@ -165,6 +166,11 @@
     .pk-gallery { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px; }
     .pk-video { position: relative; width: 100%; padding-top: 56.25%; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-mid); }
     .pk-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    /* the shots open a lightbox, so they are buttons rather than divs: that is
+       what makes them reachable by Tab and operable with Enter or Space. The
+       click handler already on the gallery needs no change. */
+    .pk-shot { padding: 0; margin: 0; font: inherit; color: inherit; text-align: center;
+      -webkit-appearance: none; appearance: none; width: 100%; }
     .pk-shot { position: relative; aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; cursor: pointer; border: 1px solid var(--border); background: radial-gradient(60% 80% at 30% 20%, rgba(95,224,166,0.12), transparent 70%), linear-gradient(160deg, #1a1d2c, #0f111a); display: flex; align-items: center; justify-content: center; }
     .pk-shot .ph { font-family: 'Caveat', cursive; font-size: 18px; color: var(--phosphor-bright); opacity: .8; }
     .pk-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s; }
@@ -300,7 +306,7 @@ html{overflow-x:clip}
     <div class="pk-hero-bg"></div>
     <div class="pk-hero-inner">
       <span class="pk-eyebrow">Press Kit</span>
-      <img class="pk-hero-logo" src="/images/abelina/logo.png" alt="Abelina">
+      <h1 class="logo-h1"><img class="pk-hero-logo" src="/images/abelina/logo.png" alt="Abelina"></h1>
       <svg class="pk-ul" viewBox="0 0 320 20" preserveAspectRatio="none" aria-hidden="true"><path d="M6 12 Q 30 4 54 12 T 102 12 T 150 13 T 198 11 T 246 13 T 294 11 T 314 12" fill="none" stroke="#5FE0A6" stroke-width="3.4" stroke-linecap="round"/></svg>
       <p class="pk-hero-tag">Death was the easy part. Vasily died and woke up in Abelina, a strange, hand-crafted afterlife, and his story about life and death comes together through the people he meets.</p>
       <div class="pk-hero-actions">
@@ -346,7 +352,7 @@ html{overflow-x:clip}
       </div>
     </aside>
 
-    <main class="pk-main">
+    <main id="main" class="pk-main">
 
       <section class="pk-section" id="description">
         <h2 class="pk-h2">Description</h2>
@@ -366,7 +372,7 @@ html{overflow-x:clip}
 <p>Each area in Abelina has its own ecology. An elusive fox leads into the shadows, pale apes called Komin build primitive structures, and airplane-sized moths glide overhead with stars swirling on their wings. There's a giant beetle to ride up a hill, and phosphorescent goats to chase between the trees.</p>
 <p>There is no combat in Abelina, so progress is all about exploration: climbing, jumping, finding secret paths and blowing open walls. The terrain gets more demanding the farther it gets from camp. When the way forward is sealed, there is always another way, and the world is built to reward the people who go looking for it.</p>
 <p>Abelina is the first game from CG-cinematic veteran Gabe Askew, with music by Ryan Holladay, published by Indieformer. It comes to Steam in Q1 2027.</p></div>
-          <button class="btn-copy" data-copy="d-long">⧉ Copy long description</button>
+          <button class="btn-copy" aria-live="polite" data-copy="d-long">⧉ Copy long description</button>
         </div>
       </section>
 
@@ -404,10 +410,10 @@ html{overflow-x:clip}
         <h2 class="pk-h2">Screenshots</h2>
         <p>Click any shot to enlarge. The logo and key art are in the downloads below, with more coming as the game takes shape.</p>
         <div class="pk-gallery" id="pk-gallery">
-          <div class="pk-shot"><span class="ph">Abelina</span><img src="/images/abelina/shot-1.jpg" alt="Abelina — beneath floating lantern-worlds" loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="pk-shot"><span class="ph">Abelina</span><img src="/images/abelina/shot-4.jpg" alt="Abelina — a waterfall grove of luminous flora" loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="pk-shot"><span class="ph">Abelina</span><img src="/images/abelina/shot-2.jpg" alt="Abelina — a glowing coral pool" loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="pk-shot"><span class="ph">Abelina</span><img src="/images/abelina/shot-3.jpg" alt="Abelina — the after-lifers around a campfire" loading="lazy" onerror="this.style.display='none'"></div>
+          <button type="button" class="pk-shot"><span class="ph">Abelina</span><img src="/images/abelina/shot-1.jpg" alt="Abelina — beneath floating lantern-worlds" loading="lazy" onerror="this.style.display='none'"></button>
+          <button type="button" class="pk-shot"><span class="ph">Abelina</span><img src="/images/abelina/shot-4.jpg" alt="Abelina — a waterfall grove of luminous flora" loading="lazy" onerror="this.style.display='none'"></button>
+          <button type="button" class="pk-shot"><span class="ph">Abelina</span><img src="/images/abelina/shot-2.jpg" alt="Abelina — a glowing coral pool" loading="lazy" onerror="this.style.display='none'"></button>
+          <button type="button" class="pk-shot"><span class="ph">Abelina</span><img src="/images/abelina/shot-3.jpg" alt="Abelina — the after-lifers around a campfire" loading="lazy" onerror="this.style.display='none'"></button>
         </div>
       </section>
 

@@ -103,6 +103,7 @@
       color: var(--blood-bright); transform: rotate(-1.5deg);
       display: inline-block; margin-bottom: 10px; text-shadow: 0 2px 12px rgba(0,0,0,0.7);
     }
+.logo-h1{margin:0;padding:0;line-height:0;font-size:inherit;font-weight:inherit;letter-spacing:inherit;}
     .pk-hero-logo {
       width: 100%; max-width: 290px; height: auto; display: block; margin: 0 auto 16px;
       filter: drop-shadow(0 8px 30px rgba(0,0,0,0.6));
@@ -174,6 +175,11 @@
     .pk-quote cite { color: var(--text-tertiary); font-size: 13px; font-style: normal; }
 
     .pk-gallery { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px; }
+    /* the shots open a lightbox, so they are buttons rather than divs: that is
+       what makes them reachable by Tab and operable with Enter or Space. The
+       click handler already on the gallery needs no change. */
+    .pk-shot { padding: 0; margin: 0; font: inherit; color: inherit; text-align: center;
+      -webkit-appearance: none; appearance: none; width: 100%; }
     .pk-shot { position: relative; aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; cursor: pointer; border: 1px solid var(--border); background: radial-gradient(60% 80% at 30% 20%, rgba(229,169,60,0.14), transparent 70%), linear-gradient(160deg, #2a151a, #140b0d); display: flex; align-items: center; justify-content: center; }
     .pk-shot .ph { font-family: 'Caveat', cursive; font-size: 18px; color: var(--blood-bright); opacity: .8; }
     .pk-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s; }
@@ -278,7 +284,7 @@ html{overflow-x:clip}
     <div class="pk-hero-bg"></div>
     <div class="pk-hero-inner">
       <span class="pk-eyebrow">Press Kit</span>
-      <img class="pk-hero-logo" src="/images/slots-slaughter/logo.png" alt="Slots & Slaughter">
+      <h1 class="logo-h1"><img class="pk-hero-logo" src="/images/slots-slaughter/logo.png" alt="Slots & Slaughter"></h1>
       <p class="pk-hero-tag">You're a gladiator, and your gear's stuck inside a slot machine. Spin to load up, then gamble the rerolls to fight your way out.</p>
       <div class="pk-hero-actions">
         <a class="btn btn-primary" href="https://store.steampowered.com/app/4504900/Slots__Slaughter/" target="_blank" rel="noopener">✦ Wishlist on Steam</a>
@@ -321,7 +327,7 @@ html{overflow-x:clip}
       </div>
     </aside>
 
-    <main class="pk-main">
+    <main id="main" class="pk-main">
 
       <section class="pk-section" id="description">
         <h2 class="pk-h2">Description</h2>
@@ -336,7 +342,7 @@ html{overflow-x:clip}
         <div class="pk-desc-block">
           <span class="k">Long</span>
           <p id="d-long">Slots &amp; Slaughter is a deck-building roguelike where your items are your deck. Each turn you spin the slot machine to ready your gear for battle. If you don't like what comes up, pull the lever again, though every reroll costs more than the last. When you're set, a d20 decides who moves first and the fight plays out in the arena. Gladiators don't fight every day. Between bouts you spend the gold you've earned on healing and on new items for your deck. Win enough and you buy your freedom. Developed by Laser Castle, published by Indieformer, in development and coming to Steam.</p>
-          <button class="btn-copy" data-copy="d-long">⧉ Copy long description</button>
+          <button class="btn-copy" aria-live="polite" data-copy="d-long">⧉ Copy long description</button>
         </div>
       </section>
 
@@ -354,12 +360,12 @@ html{overflow-x:clip}
         <h2 class="pk-h2">Screenshots</h2>
         <p>Click any shot to enlarge. Full-res screenshots, key art and logos are in the <a href="https://drive.google.com/drive/folders/1Oyu8hB36oPboH7C_eCgc4eWyofaRoOU0?usp=sharing" target="_blank" rel="noopener" style="color:var(--gold-bright);">downloadable asset pack →</a></p>
         <div class="pk-gallery" id="pk-gallery">
-          <div class="pk-shot"><span class="ph">The board</span><img src="/images/slots-slaughter/shot-battle.jpg" alt="A fight in progress in Slots &amp; Slaughter, items loaded on the reels" loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="pk-shot"><span class="ph">Captain P. Lunder</span><img src="/images/slots-slaughter/shot-boss.jpg" alt="Fighting Captain P. Lunder in Slots &amp; Slaughter" loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="pk-shot"><span class="ph">The Merchant</span><img src="/images/slots-slaughter/shot-merchant.jpg" alt="Buying items with gold at the Merchant" loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="pk-shot"><span class="ph">Level up</span><img src="/images/slots-slaughter/shot-levelup.jpg" alt="Choosing an ability on level up" loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="pk-shot"><span class="ph">Week 4 of 12</span><img src="/images/slots-slaughter/shot-map.jpg" alt="The run map, four weeks into a twelve week run" loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="pk-shot"><span class="ph">Cactus Maximus</span><img src="/images/slots-slaughter/shot-opponent.jpg" alt="Cactus Maximus, the next opponent, and the trait to work around" loading="lazy" onerror="this.style.display='none'"></div>
+          <button type="button" class="pk-shot"><span class="ph">The board</span><img src="/images/slots-slaughter/shot-battle.jpg" alt="A fight in progress in Slots &amp; Slaughter, items loaded on the reels" loading="lazy" onerror="this.style.display='none'"></button>
+          <button type="button" class="pk-shot"><span class="ph">Captain P. Lunder</span><img src="/images/slots-slaughter/shot-boss.jpg" alt="Fighting Captain P. Lunder in Slots &amp; Slaughter" loading="lazy" onerror="this.style.display='none'"></button>
+          <button type="button" class="pk-shot"><span class="ph">The Merchant</span><img src="/images/slots-slaughter/shot-merchant.jpg" alt="Buying items with gold at the Merchant" loading="lazy" onerror="this.style.display='none'"></button>
+          <button type="button" class="pk-shot"><span class="ph">Level up</span><img src="/images/slots-slaughter/shot-levelup.jpg" alt="Choosing an ability on level up" loading="lazy" onerror="this.style.display='none'"></button>
+          <button type="button" class="pk-shot"><span class="ph">Week 4 of 12</span><img src="/images/slots-slaughter/shot-map.jpg" alt="The run map, four weeks into a twelve week run" loading="lazy" onerror="this.style.display='none'"></button>
+          <button type="button" class="pk-shot"><span class="ph">Cactus Maximus</span><img src="/images/slots-slaughter/shot-opponent.jpg" alt="Cactus Maximus, the next opponent, and the trait to work around" loading="lazy" onerror="this.style.display='none'"></button>
         </div>
       </section>
 
