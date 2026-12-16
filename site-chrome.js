@@ -167,6 +167,30 @@
     var el = document.querySelector(sel);
     if (el) el.innerHTML = html;
   }
+  /* The skip link ships with the nav, but pages differ: some have
+     <main id="main">, most have a bare <main>, and the generated notes posts
+     have an <article> instead. Resolve the best target, give it the id, and
+     drop the link entirely rather than leave one that goes nowhere. */
+  function wireSkipLink(root) {
+    var link = root.querySelector('.skip-link');
+    if (!link) return;
+    var t = document.getElementById('main') ||
+            document.querySelector('main') ||
+            document.querySelector('article') ||
+            document.querySelector('[data-shared-nav] ~ section');
+    if (!t) { link.parentNode.removeChild(link); return; }
+    if (!t.id) t.id = 'main';
+    link.setAttribute('href', '#' + t.id);
+    /* the hash alone moves the viewport but not always the focus ring, so
+       move focus explicitly */
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      t.setAttribute('tabindex', '-1');
+      t.focus();
+      t.scrollIntoView();
+    });
+  }
+
   var navEl = document.querySelector('[data-shared-nav]');
   if (navEl) {
     var st = document.createElement('style');
@@ -174,6 +198,7 @@
     document.head.appendChild(st);
     navEl.innerHTML = navHTML();
     wireDropdowns(navEl);
+    wireSkipLink(navEl);
   }
   fill('[data-shared-footer]', FOOTER_HTML);
 })();
