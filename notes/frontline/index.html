@@ -12,15 +12,15 @@
 <link rel="preconnect" href="https://media.beehiiv.com" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
 
-<meta name="description" content="Case studies of the devs and studios we think are doing it right. Tactics, trade-offs, and the hard parts they're willing to talk about.">
+<meta name="description" content="Case studies of indie developers and studios.">
 <link rel="canonical" href="https://indieformer.com/notes/frontline/">
 <meta name="robots" content="index, follow">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "Frontline", "description": "Case studies of the devs and studios we think are doing it right. Tactics, trade-offs, and the hard parts they're willing to talk about.", "url": "https://indieformer.com/notes/frontline/", "publisher": {"@type": "Organization", "name": "Indieformer", "logo": {"@type": "ImageObject", "url": "https://indieformer.com/logo.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "Frontline", "description": "Case studies of indie developers and studios.", "url": "https://indieformer.com/notes/frontline/", "publisher": {"@type": "Organization", "name": "Indieformer", "logo": {"@type": "ImageObject", "url": "https://indieformer.com/logo.png"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://indieformer.com/"}, {"@type": "ListItem", "position": 2, "name": "Notes", "item": "https://indieformer.com/notes/"}, {"@type": "ListItem", "position": 3, "name": "Frontline", "item": "https://indieformer.com/notes/frontline/"}]}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Indieformer">
 <meta property="og:title" content="Frontline">
-<meta property="og:description" content="Case studies of the devs and studios we think are doing it right. Tactics, trade-offs, and the hard parts they're willing to talk about.">
+<meta property="og:description" content="Case studies of indie developers and studios.">
 <meta property="og:url" content="https://indieformer.com/notes/frontline/">
 <meta property="og:image" content="https://indieformer.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -47,12 +47,6 @@
     overflow-x: hidden;
   }
 
-  .crop { position: absolute; width: 18px; height: 18px; opacity: 0; animation: fade 0.6s ease 0.2s forwards; z-index: 5; pointer-events: none; }
-  .crop::before, .crop::after { content: ''; position: absolute; background: var(--text-tertiary); }
-  .crop::before { left: 0; right: 0; top: 50%; height: 1.5px; transform: translateY(-50%); }
-  .crop::after  { top: 0; bottom: 0; left: 50%; width: 1.5px; transform: translateX(-50%); }
-  .crop.bl { bottom: 20px; left: 20px; }
-  .crop.br { bottom: 20px; right: 20px; }
 
   .site-nav { display: flex; align-items: center; justify-content: space-between; max-width: 1000px; margin: 0 auto; padding: 14px 56px; position: relative; z-index: 4; }
   a.brand { display: inline-flex; align-items: center; text-decoration: none; transition: opacity 0.2s ease; }
@@ -61,14 +55,13 @@
   .primary-nav { display: flex; gap: 26px; align-items: center; }
   .primary-nav a { font-family: 'Sora'; font-size: 15px; font-weight: 500; color: var(--text-secondary); text-decoration: none; position: relative; transition: color 0.2s; }
   .primary-nav a:hover { color: var(--text-primary); }
-  .primary-nav a.current { color: var(--text-primary); font-weight: 600; }
+  .primary-nav a.current { color: var(--text-primary); }
   .primary-nav a.current::after { content: ''; position: absolute; left: 0; right: 0; bottom: -7px; height: 2px; background: var(--emerald); border-radius: 2px; }
 
   /* ── Page header ───────────────────────────────────── */
   .section { position: relative; width: 100%; max-width: 1000px; margin: 0 auto; padding: 40px 56px 16px; z-index: 1; }
   .col { max-width: 720px; position: relative; z-index: 2; }
   h1 { font-size: clamp(38px, 6vw, 56px); font-weight: 800; line-height: 1.05; letter-spacing: -0.025em; margin-bottom: 14px; }
-  .page-lede { font-family: 'Caveat', cursive; font-size: 26px; color: var(--coral); transform: rotate(-1deg); display: inline-block; margin-bottom: 18px; }
   .page-desc { color: var(--text-secondary); line-height: 1.65; font-size: 16px; max-width: 560px; }
   .subscribe-inline { margin: 22px 0 4px; max-width: 560px; }
   .subscribe-inline iframe { max-width: 100% !important; opacity: 0; transition: opacity .5s ease; }
@@ -89,22 +82,22 @@
   }
   .notes-tabs a:hover { color: var(--text-primary); }
   .notes-tabs a.current {
-    color: var(--text-primary); font-weight: 600;
+    color: var(--text-primary);
     border-bottom-color: var(--emerald);
   }
 
   /* ── Card list ─────────────────────────────────────── */
   .notes-list { max-width: 1000px; margin: 0 auto; padding: 24px 56px 8px; position: relative; z-index: 2; }
-  .notes-list .note-card:first-of-type { border-top: 1px solid var(--border); }
-  .note-card { padding: 22px 0; border-bottom: 1px solid var(--border); max-width: 720px; }
+  .note-card { padding: 18px 0; }
+  .notes-list.capped .note-card:nth-of-type(n+11) { display: none; }
+  .show-more { display: none; margin: 18px 0; padding: 12px 20px; font: 600 15px Sora, sans-serif; color: var(--text-primary); background: var(--shadow-mid); border: 0; border-radius: 8px; cursor: pointer; }
+  .notes-list.capped .show-more { display: inline-block; }
   .note-link { display: grid; grid-template-columns: 1fr; gap: 0; text-decoration: none; color: inherit; }
   .note-card.has-thumb .note-link { grid-template-columns: 140px 1fr; gap: 22px; align-items: start; }
-  .note-thumb { width: 140px; aspect-ratio: 1200 / 630; overflow: hidden; border-radius: 8px; background: var(--shadow-mid); border: 1px solid var(--border); transition: border-color 0.2s ease; }
+  .note-thumb { width: 140px; aspect-ratio: 1200 / 630; overflow: hidden; border-radius: 8px; background: var(--shadow-mid); }
   .note-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
-  .note-link:hover .note-thumb { border-color: var(--emerald); }
   .note-link:hover .note-thumb img { transform: scale(1.04); }
   .note-meta { display: flex; gap: 14px; align-items: baseline; margin-bottom: 6px; font-size: 13px; color: var(--text-tertiary); }
-  .note-tag { font-family: 'Caveat', cursive; font-size: 18px; color: var(--coral); transform: rotate(-1.5deg); display: inline-block; line-height: 1; }
   .note-title { font-family: 'Sora'; font-size: 21px; font-weight: 700; line-height: 1.3; color: var(--text-primary); margin-bottom: 6px; transition: color 0.2s ease; }
   .note-link:hover .note-title { color: var(--emerald); }
   .note-excerpt { font-size: 15px; line-height: 1.6; color: var(--text-secondary); }
@@ -164,15 +157,12 @@
 </head>
 <body>
 
-<span class="crop bl"></span><span class="crop br"></span>
-
 <header class="site-nav" data-shared-nav></header>
 
 <section class="section">
   <div class="col">
     <h1>Frontline.</h1>
-    <p class="page-lede">how indie games actually get made.</p>
-    <p class="page-desc">Case studies of the devs and studios we think are doing it right. Tactics, trade-offs, and the hard parts they're willing to talk about.</p>
+    <p class="page-desc">Case studies of indie developers and studios.</p>
     <div class="subscribe-inline">
       <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="23908dcc-ff1f-4876-95a9-61a164fb3893"></script>
     </div>
@@ -191,7 +181,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/6d4c36b1-d635-47a2-9508-ba3788c98186/frontline-iron-nest_Thumbnail.png?t=1777846347" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">frontline</span>
             <time datetime="2026-05-06">6 May 2026</time>
           </div>
           <h3 class="note-title">Too niche, said everyone</h3>
@@ -204,7 +193,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/3de95dfa-2cab-4755-a5b2-873a1c8e5107/frontline-gladieaters_Thumbnail.png?t=1770700889" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">frontline</span>
             <time datetime="2026-02-14">14 Feb 2026</time>
           </div>
           <h3 class="note-title">How a Misunderstanding Created a Monster</h3>
@@ -217,7 +205,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/b4a192ec-a1af-41ea-b40c-7a3563ae51e9/frontline-carboard-cowboy_Thumbnail.png?t=1761116142" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">frontline</span>
             <time datetime="2025-11-27">27 Nov 2025</time>
           </div>
           <h3 class="note-title">Cardboard Cowboy</h3>
@@ -230,7 +217,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/fbeefb01-443e-4cbf-b3ff-20de4996bf7d/frontline-heartspell_Thumbnail.png?t=1757191926" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">frontline</span>
             <time datetime="2025-10-08">8 Oct 2025</time>
           </div>
           <h3 class="note-title">Why I Stopped to Look Twice</h3>
@@ -243,7 +229,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/a996ab63-e274-487c-970f-4dd926e55e9e/frontline-sandboxels_Thumbnail.png?t=1757041958" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">frontline</span>
             <time datetime="2025-09-21">21 Sep 2025</time>
           </div>
           <h3 class="note-title">When Doing Too Much Works</h3>
@@ -256,7 +241,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/57507faa-024a-4c19-a0f4-5353849a4031/Frontline.png?t=1756849006" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">frontline</span>
             <time datetime="2025-09-08">8 Sep 2025</time>
           </div>
           <h3 class="note-title">When a Banana Peel Becomes Survival</h3>
@@ -269,7 +253,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/2183aec8-7f7a-4e71-8f48-218125308a8f/frontline0825-atomic-owl_Thumbnail.png?t=1756108380" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">frontline</span>
             <time datetime="2025-08-27">27 Aug 2025</time>
           </div>
           <h3 class="note-title">When the Math Doesn’t Love You</h3>
@@ -282,7 +265,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/9579c415-819e-44dc-87a1-5c3ea2e4644d/frontline0725-spellmasons_Thumbnail.jpg?t=1753945105" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">frontline</span>
             <time datetime="2025-08-09">9 Aug 2025</time>
           </div>
           <h3 class="note-title">You Don’t Just Launch It and Leave</h3>
@@ -295,7 +277,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/313ce117-1867-48c4-8ad8-9dcbda5c546c/frontline0525-2_Thumbnail.png?t=1747715734" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">frontline</span>
             <time datetime="2025-05-25">25 May 2025</time>
           </div>
           <h3 class="note-title">The Chase: Inside the Minds of Indie Creators</h3>
@@ -308,7 +289,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/0f7a8dbd-e02f-48dd-9b85-c33561fe7c39/frontline0525_Thumbnail.jpg?t=1746685773" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">frontline</span>
             <time datetime="2025-05-10">10 May 2025</time>
           </div>
           <h3 class="note-title">He Set Out to Make a Roguelike. Then He Played Pokémon.</h3>
@@ -321,7 +301,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/ffd75e3a-2a14-4c39-96bb-331024399d93/frontline0425_Thumbnail.jpg?t=1742705844" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">frontline</span>
             <time datetime="2025-04-07">7 Apr 2025</time>
           </div>
           <h3 class="note-title">Rat Trap is no joke</h3>
@@ -334,7 +313,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/e68e9b0f-8202-4caa-8202-b868144d4aff/frontline0325_Thumbnail_2.jpg?t=1742253786" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">frontline</span>
             <time datetime="2025-03-22">22 Mar 2025</time>
           </div>
           <h3 class="note-title">From Failure to Redemption</h3>
@@ -347,7 +325,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/fa236ec6-7265-4b83-b9dd-1a48e83e3ad8/frontline0325_Thumbnail.png?t=1740805488" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">frontline</span>
             <time datetime="2025-03-05">5 Mar 2025</time>
           </div>
           <h3 class="note-title">Tinder but for Games</h3>
@@ -360,7 +337,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/c302e5d1-de9f-499d-9455-f19d58f530df/frontline0225_Thumbnail.jpg?t=1739146699" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">frontline</span>
             <time datetime="2025-02-10">10 Feb 2025</time>
           </div>
           <h3 class="note-title">Tails of Fate</h3>
@@ -368,6 +344,19 @@
         </div>
       </a>
     </article>
+    <button type="button" class="show-more">Show more notes</button>
+    <script>
+      (function () {
+        if (new URLSearchParams(location.search).has('all')) return;
+        var list = document.getElementById('notes');
+        list.classList.add('capped');
+        list.querySelector('.show-more').addEventListener('click', function () {
+          list.classList.remove('capped');
+          history.replaceState(null, '', '?all=1');
+          list.querySelectorAll('.note-link')[10].focus({ preventScroll: true });
+        });
+      })();
+    </script>
 </main>
 
 <footer class="site-footer" data-shared-footer></footer>

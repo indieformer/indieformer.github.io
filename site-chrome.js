@@ -57,9 +57,13 @@
      its CSS ships here rather than being copied into eighteen files. Colours
      fall back to literals for any page that does not define the tokens. */
   var NAV_CSS = '' +
+    '.site-footer .footer-meta{display:flex;flex-wrap:wrap;gap:8px 20px}' +
+    '@media (min-width:821px){.site-footer{grid-template-columns:2fr 1fr 1fr}}' +
     '.nav-group{position:relative;display:inline-flex}' +
-    '.nav-trigger{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;' +
+    '.nav-trigger{font:500 15px Sora,sans-serif;color:var(--text-secondary,#C9C7D6);transition:color .2s;background:none;border:0;padding:0;cursor:pointer;' +
       'display:inline-flex;align-items:center;gap:6px}' +
+    '.nav-trigger:hover,.nav-trigger.current,.nav-group[data-open] .nav-trigger{color:var(--text-primary,#F0EEE8)}' +
+    '@media (max-width:820px){.nav-trigger{font-size:14px}}' +
     '.nav-trigger svg{transition:transform .18s ease;opacity:.7}' +
     '.nav-group[data-open] .nav-trigger svg{transform:rotate(180deg)}' +
     '.nav-menu{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(-4px);' +
@@ -126,24 +130,19 @@
     });
   }
 
-  // ── footer markup (kept byte-identical to the original site-footer) ──
+  // ── footer markup ──
   var FOOTER_HTML = `
   <div class="footer-col brand-col">
     <img class="footer-logo" src="/logo-lockup.png" alt="Indieformer">
     <p>A small indie game publisher. Run by Josh &amp; Clem in Melbourne, Australia.</p>
   </div>
   <div class="footer-col">
-    <p class="footer-label">Guides &amp; reads</p>
+    <p class="footer-label">Guides</p>
     <ul>
       <li><a href="https://indieformer.com/essay/">How to Really Make a Game</a></li>
       <li><a href="/press-kit-guide/">Press Kit Guide</a></li>
       <li><a href="/steam-marketing-guide/">Steam Marketing Guide</a></li>
-    </ul>
-  </div>
-  <div class="footer-col">
-    <p class="footer-label">Elsewhere</p>
-    <ul>
-<li><a href="https://indieformer.beehiiv.com">Newsletter archive</a></li>
+      <li><a href="https://indieformer.beehiiv.com">Newsletter archive</a></li>
     </ul>
   </div>
   <div class="footer-col">
@@ -161,7 +160,7 @@
     </div>
   </div>
 
-  <p class="footer-meta">© ${new Date().getFullYear()} Indieformer. · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>`;
+  <p class="footer-meta"><span>© ${new Date().getFullYear()} Indieformer</span><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></p>`;
 
   function fill(sel, html) {
     var el = document.querySelector(sel);

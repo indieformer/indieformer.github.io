@@ -129,7 +129,7 @@
     .pk-nav { position: sticky; top: 0; z-index: 100; background: rgba(19,10,12,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
     .pk-nav-inner { max-width: 1340px; margin: 0 auto; padding: 0 16px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
     .pk-nav-inner::-webkit-scrollbar { display: none; }
-    .pk-nav a { flex: 0 0 auto; padding: 14px 14px; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--text-tertiary); border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; white-space: nowrap; }
+    .pk-nav a { flex: 0 0 auto; padding: 14px 14px; font-size: 12px; font-weight: 600; color: var(--text-tertiary); border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; white-space: nowrap; }
     .pk-nav a:hover { color: var(--text-secondary); }
     .pk-nav a.active { color: var(--blood-bright); border-bottom-color: var(--blood-bright); }
 
@@ -143,7 +143,7 @@
     .pk-fact-eyebrow { font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700; color: var(--blood-bright); transform: rotate(-1.5deg); display: inline-block; margin-bottom: 16px; }
     .pk-fact-row { padding: 10px 0; border-top: 1px solid var(--border); }
     .pk-fact-row:first-of-type { border-top: none; }
-    .pk-fact-label { font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--text-tertiary); display: block; margin-bottom: 3px; }
+    .pk-fact-label { font-size: 13px; font-weight: 600;  color: var(--text-tertiary); display: block; margin-bottom: 3px; }
     .pk-fact-val { font-size: 14px; color: var(--text-primary); font-weight: 500; }
     .pk-fact-val a { color: var(--blood-bright); }
     .pk-fact-val a:hover { color: var(--gold); }
@@ -152,7 +152,7 @@
     /* CONTENT */
     .pk-main { padding-top: 48px; min-width: 0; }
     .pk-section { padding-bottom: 56px; scroll-margin-top: 72px; }
-    .pk-h2 { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--blood-bright); margin-bottom: 18px; display: flex; align-items: center; gap: 14px; }
+    .pk-h2 { font-size: 20px; font-weight: 700; color: var(--blood-bright); margin-bottom: 18px; display: flex; align-items: center; gap: 14px; }
     .pk-h2::after { content: ''; flex: 1; height: 1px; background: var(--border); }
     .pk-section h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; color: var(--text-primary); margin-bottom: 12px; line-height: 1.2; }
     .pk-section p { color: var(--text-secondary); margin-bottom: 14px; font-size: 15px; }
@@ -160,7 +160,7 @@
     .pk-section em { color: var(--ash); font-style: italic; }
 
     .pk-desc-block { margin-bottom: 16px; }
-    .pk-desc-block .k { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 5px; }
+    .pk-desc-block .k { font-size: 13px; font-weight: 700;  color: var(--gold); display: block; margin-bottom: 5px; }
     .btn-copy { font-size: 12px; font-weight: 600; padding: 8px 14px; border-radius: 7px; background: transparent; border: 1px solid var(--border-mid); color: var(--text-secondary); cursor: pointer; transition: border-color .2s, color .2s; display: inline-flex; align-items: center; gap: 6px; }
     .btn-copy:hover { border-color: var(--gold); color: var(--bone); }
     .btn-copy.done { color: var(--blood-bright); border-color: var(--blood-bright); }
@@ -170,7 +170,7 @@
     .pk-feature b { color: var(--bone); font-size: 14.5px; display: block; margin-bottom: 4px; }
     .pk-feature span { color: var(--text-secondary); font-size: 13px; line-height: 1.55; }
 
-    .pk-quote { border-left: 3px solid var(--blood); padding: 4px 0 4px 20px; margin: 0 0 16px; }
+    .pk-quote {  margin: 0 0 16px; }
     .pk-quote p { color: var(--bone); font-size: 17px; font-style: italic; margin-bottom: 6px; }
     .pk-quote cite { color: var(--text-tertiary); font-size: 13px; font-style: normal; }
 
@@ -186,7 +186,7 @@
     .pk-shot:hover img { transform: scale(1.05); }
 
     .pk-team { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px 44px; }
-    .pk-team-card { padding: 2px 0 0 20px; border-left: 2px solid var(--border-mid); }
+    .pk-team-card { }
     .pk-team-card .role { font-family: 'Caveat', cursive; font-size: 20px; color: var(--blood-bright); transform: rotate(-1.5deg); display: inline-block; margin-bottom: 4px; }
     .pk-team-card h3 { font-size: 18px; font-weight: 700; color: var(--bone); margin-bottom: 8px; }
     .pk-team-card p { font-size: 13.5px; margin-bottom: 0; }
@@ -314,11 +314,11 @@ html{overflow-x:clip}
         <div class="pk-fact-row"><span class="pk-fact-label">Title</span><span class="pk-fact-val">Slots &amp; Slaughter</span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Developer</span><span class="pk-fact-val">Laser Castle</span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Publisher</span><span class="pk-fact-val">Indieformer</span></div>
-        <div class="pk-fact-row"><span class="pk-fact-label">Based in</span><span class="pk-fact-val">Taiwan (developer) · Melbourne, Australia (publisher)</span></div>
+        <div class="pk-fact-row"><span class="pk-fact-label">Based in</span><span class="pk-fact-val">Taiwan (developer), Melbourne, Australia (publisher)</span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Release date</span><span class="pk-fact-val">Coming soon</span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Demo</span><span class="pk-fact-val"><a href="https://store.steampowered.com/app/5493890/Slots_Slaughter_Demo/" target="_blank" rel="noopener">Free on Steam</a>, out now.</span></div>
-        <div class="pk-fact-row"><span class="pk-fact-label">Platforms</span><span class="pk-fact-val">PC · Windows, macOS (Steam)</span></div>
-        <div class="pk-fact-row"><span class="pk-fact-label">Genre</span><span class="pk-fact-val">Roguelike deck-builder · dark humor · 2.5D · card battler · stylized</span></div>
+        <div class="pk-fact-row"><span class="pk-fact-label">Platforms</span><span class="pk-fact-val">Windows, macOS</span></div>
+        <div class="pk-fact-row"><span class="pk-fact-label">Genre</span><span class="pk-fact-val">Roguelike deck-builder, dark humor, 2.5D, card battler, stylized</span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Players</span><span class="pk-fact-val">Single-player</span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Price</span><span class="pk-fact-val">TBA</span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Steam</span><span class="pk-fact-val"><a href="https://store.steampowered.com/app/4504900/Slots__Slaughter/" target="_blank" rel="noopener">Store page →</a></span></div>
@@ -422,7 +422,7 @@ html{overflow-x:clip}
     <img src="/logo.png" alt="Indieformer" style="height:30px;display:block;margin:0 auto 8px;opacity:.92;">
     <div style="font-family:'Caveat',cursive;font-size:20px;color:var(--gold-bright);transform:rotate(-1deg);margin-bottom:10px;">an Indieformer press kit</div>
     Slots &amp; Slaughter is developed by Laser Castle and published by <a href="https://indieformer.com/">Indieformer</a>.
-    &nbsp;·&nbsp; <a href="https://indieformer.com/slots-slaughter/">Game page</a> &nbsp;·&nbsp; <a href="https://indieformer.com/privacy/">Privacy</a>
+    <div style="display:flex;justify-content:center;gap:20px;margin-top:10px;"><a href="https://indieformer.com/slots-slaughter/">Game page</a><a href="https://indieformer.com/privacy/">Privacy</a></div>
   </footer>
 
   <dialog id="lb" closedby="any" aria-label="Enlarged screenshot"><img src="" alt=""></dialog>

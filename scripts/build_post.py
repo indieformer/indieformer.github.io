@@ -377,12 +377,6 @@ PAGE_CSS = """  :root {
     overflow-x: clip;
   }
 
-  .crop { position: absolute; width: 18px; height: 18px; opacity: 0; animation: fade 0.6s ease 0.2s forwards; z-index: 5; pointer-events: none; }
-  .crop::before, .crop::after { content: ''; position: absolute; background: var(--text-tertiary); }
-  .crop::before { left: 0; right: 0; top: 50%; height: 1.5px; transform: translateY(-50%); }
-  .crop::after  { top: 0; bottom: 0; left: 50%; width: 1.5px; transform: translateX(-50%); }
-  .crop.bl { bottom: 20px; left: 20px; }
-  .crop.br { bottom: 20px; right: 20px; }
 
   .site-nav { display: flex; align-items: center; justify-content: space-between; max-width: 1000px; margin: 0 auto; padding: 14px 56px; position: relative; z-index: 4; }
   a.brand { display: inline-flex; align-items: center; text-decoration: none; transition: opacity 0.2s ease; }
@@ -391,7 +385,7 @@ PAGE_CSS = """  :root {
   .primary-nav { display: flex; gap: 26px; align-items: center; }
   .primary-nav a { font-family: 'Sora'; font-size: 15px; font-weight: 500; color: var(--text-secondary); text-decoration: none; position: relative; transition: color 0.2s; }
   .primary-nav a:hover { color: var(--text-primary); }
-  .primary-nav a.current { color: var(--text-primary); font-weight: 600; }
+  .primary-nav a.current { color: var(--text-primary); }
   .primary-nav a.current::after { content: ''; position: absolute; left: 0; right: 0; bottom: -7px; height: 2px; background: var(--emerald); border-radius: 2px; }
 
   /* ── Post header ───────────────────────────────────────── */
@@ -403,9 +397,6 @@ PAGE_CSS = """  :root {
     font-size: 13px; color: var(--text-tertiary);
     border-top: 1px solid var(--border); padding-top: 14px; margin-top: 20px;
   }
-  .post-tag { font-family: 'Caveat', cursive; font-size: 20px; color: var(--coral); transform: rotate(-1deg); display: inline-block; line-height: 1; }
-  .post-tag .dot { color: var(--text-tertiary); margin: 0 8px; font-family: 'Sora', sans-serif; font-size: 13px; vertical-align: 2px; }
-  .post-tag .num { color: var(--text-tertiary); font-family: 'Sora', sans-serif; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
   .post-title { font-size: clamp(34px, 5vw, 50px); font-weight: 800; line-height: 1.08; letter-spacing: -0.025em; margin-bottom: 14px; }
   .post-subtitle { font-size: 18px; line-height: 1.55; color: var(--text-secondary); margin-bottom: 18px; }
   .post-hero {
@@ -439,8 +430,8 @@ PAGE_CSS = """  :root {
   }
   .post-content h2, .post-content h2.heading { font-size: 28px; font-weight: 700; }
   .post-content h3, .post-content h3.heading { font-size: 22px; font-weight: 700; }
-  .post-content h4, .post-content h4.heading { font-size: 18px; font-weight: 600; color: var(--periwinkle); text-transform: uppercase; letter-spacing: 0.06em; }
-  .post-content h6, .post-content h6.heading { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+  .post-content h4, .post-content h4.heading { font-size: 18px; font-weight: 600; color: var(--periwinkle); }
+  .post-content h6, .post-content h6.heading { font-size: 14px; font-weight: 700; }
 
   /* Only restyle Beehiiv's inline-text links — embed cards keep their own styles */
   .post-content .link { color: var(--coral) !important; text-decoration: underline; text-decoration-color: rgba(247, 129, 84, 0.35); text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: color 0.2s, text-decoration-color 0.2s; }
@@ -456,8 +447,7 @@ PAGE_CSS = """  :root {
   /* Blockquote — only style inner element so nested wrappers don't double up */
   .post-content .blockquote { margin: 28px 0; padding: 0; border: none; background: none; }
   .post-content blockquote, .post-content .blockquote__quote {
-    display: block; margin: 0; padding: 6px 0 6px 22px;
-    border-left: 3px solid var(--periwinkle);
+    display: block; margin: 0; padding: 6px 0;
     color: var(--text-primary); font-family: 'Caveat', cursive;
     font-size: 24px; line-height: 1.4; font-style: normal;
   }
@@ -577,8 +567,6 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 </head>
 <body>
 
-<span class="crop bl"></span><span class="crop br"></span>
-
 <header class="site-nav" data-shared-nav></header>
 
 <section class="post-header">
@@ -589,7 +577,6 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
     <img src="{og_image}" alt="{post_title_html_escaped}" loading="eager" width="1200" height="630">
   </figure>
   <div class="post-meta">
-    <span class="post-tag">{tag_slug}<span class="dot">·</span><span class="num">Issue {issue_label}</span></span>
     <time datetime="{date_iso}">{date_human}</time>
   </div>
 </section>
@@ -635,8 +622,6 @@ def build_post_page(
     Write notes/<slug>/index.html. Returns the absolute path of the file written.
     """
     post_title, issue_label = parse_issue_label(title)
-    if not issue_label:
-        issue_label = "—"
 
     # Human date
     try:
@@ -653,7 +638,7 @@ def build_post_page(
 
     canonical_url = f"https://indieformer.com/notes/{slug}/"
     description = subtitle.strip() or post_title
-    og_title = f"{issue_label} | {post_title}" if issue_label and issue_label != "—" else post_title
+    og_title = f"{issue_label} | {post_title}" if issue_label else post_title
     title_for_tab = og_title
 
     blogposting_jsonld = json.dumps({
@@ -693,7 +678,6 @@ def build_post_page(
         date_iso=date_iso_norm,
         date_human=date_human,
         tag_slug=tag_slug,
-        issue_label=issue_label,
         back_url=back_url,
         back_label=back_label,
         body=body,

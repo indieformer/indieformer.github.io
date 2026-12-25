@@ -48,16 +48,6 @@
     overflow-x: clip;
   }
 
-  .crop {
-    position: absolute; width: 18px; height: 18px;
-    opacity: 0; animation: fade 0.6s ease 0.2s forwards;
-    z-index: 5; pointer-events: none;
-  }
-  .crop::before, .crop::after { content: ''; position: absolute; background: var(--text-tertiary); }
-  .crop::before { left: 0; right: 0; top: 50%; height: 1.5px; transform: translateY(-50%); }
-  .crop::after  { top: 0; bottom: 0; left: 50%; width: 1.5px; transform: translateX(-50%); }
-  .crop.bl { bottom: 20px; left: 20px; }
-  .crop.br { bottom: 20px; right: 20px; }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
   .site-nav {
@@ -88,10 +78,6 @@
     font-weight: 800; line-height: 1.05; letter-spacing: -0.025em;
     margin-bottom: 14px;
   }
-  .page-lede {
-    font-family: 'Caveat', cursive; font-size: 26px; color: var(--coral);
-    transform: rotate(-1deg); display: inline-block; margin-bottom: 18px;
-  }
   .page-desc { color: var(--text-secondary); line-height: 1.65; font-size: 16px; max-width: 560px; }
   .updated {
     font-family: 'Caveat', cursive; font-size: 18px; color: var(--text-tertiary);
@@ -117,8 +103,6 @@
   .legal a:hover { color: var(--text-primary); text-decoration-color: var(--text-primary); }
   .legal em { color: var(--text-primary); font-style: italic; }
   .legal .short {
-    border-left: 3px solid var(--emerald);
-    padding: 4px 0 4px 20px;
     margin: 18px 0 24px;
     font-family: 'Caveat', cursive;
     font-size: 22px; line-height: 1.45;
@@ -263,14 +247,11 @@ html{overflow-x:clip}
   })();
 </script>
 
-<span class="crop bl"></span><span class="crop br"></span>
-
 <header class="site-nav" data-shared-nav></header>
 
 <section class="section">
   <div class="col">
     <h1>Terms.</h1>
-    <p class="page-lede">the other boring necessary one.</p>
     <p class="page-desc">Read at your own risk, the words are ours, we're not liable for how you use the advice. The sane indie version.</p>
     <p class="updated">last updated: 30 May 2026</p>
   </div>

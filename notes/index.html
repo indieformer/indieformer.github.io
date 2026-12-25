@@ -12,15 +12,15 @@
 <link rel="preconnect" href="https://media.beehiiv.com" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
 
-<meta name="description" content="Notes on what we're trying, what's working, what isn't. The journey of running a small indie publisher — written while we're in it.">
+<meta name="description" content="What we're trying, what's working and what isn't at a small indie publisher.">
 <link rel="canonical" href="https://indieformer.com/notes/">
 <meta name="robots" content="index, follow">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "The Publog", "description": "Notes on what we're trying, what's working, what isn't. The journey of running a small indie publisher — written while we're in it.", "url": "https://indieformer.com/notes/", "publisher": {"@type": "Organization", "name": "Indieformer", "logo": {"@type": "ImageObject", "url": "https://indieformer.com/logo.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "The Publog", "description": "What we're trying, what's working and what isn't at a small indie publisher.", "url": "https://indieformer.com/notes/", "publisher": {"@type": "Organization", "name": "Indieformer", "logo": {"@type": "ImageObject", "url": "https://indieformer.com/logo.png"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://indieformer.com/"}, {"@type": "ListItem", "position": 2, "name": "Notes", "item": "https://indieformer.com/notes/"}]}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Indieformer">
 <meta property="og:title" content="The Publog">
-<meta property="og:description" content="Notes on what we're trying, what's working, what isn't. The journey of running a small indie publisher — written while we're in it.">
+<meta property="og:description" content="What we're trying, what's working and what isn't at a small indie publisher.">
 <meta property="og:url" content="https://indieformer.com/notes/">
 <meta property="og:image" content="https://indieformer.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -47,12 +47,6 @@
     overflow-x: hidden;
   }
 
-  .crop { position: absolute; width: 18px; height: 18px; opacity: 0; animation: fade 0.6s ease 0.2s forwards; z-index: 5; pointer-events: none; }
-  .crop::before, .crop::after { content: ''; position: absolute; background: var(--text-tertiary); }
-  .crop::before { left: 0; right: 0; top: 50%; height: 1.5px; transform: translateY(-50%); }
-  .crop::after  { top: 0; bottom: 0; left: 50%; width: 1.5px; transform: translateX(-50%); }
-  .crop.bl { bottom: 20px; left: 20px; }
-  .crop.br { bottom: 20px; right: 20px; }
 
   .site-nav { display: flex; align-items: center; justify-content: space-between; max-width: 1000px; margin: 0 auto; padding: 14px 56px; position: relative; z-index: 4; }
   a.brand { display: inline-flex; align-items: center; text-decoration: none; transition: opacity 0.2s ease; }
@@ -61,14 +55,13 @@
   .primary-nav { display: flex; gap: 26px; align-items: center; }
   .primary-nav a { font-family: 'Sora'; font-size: 15px; font-weight: 500; color: var(--text-secondary); text-decoration: none; position: relative; transition: color 0.2s; }
   .primary-nav a:hover { color: var(--text-primary); }
-  .primary-nav a.current { color: var(--text-primary); font-weight: 600; }
+  .primary-nav a.current { color: var(--text-primary); }
   .primary-nav a.current::after { content: ''; position: absolute; left: 0; right: 0; bottom: -7px; height: 2px; background: var(--emerald); border-radius: 2px; }
 
   /* ── Page header ───────────────────────────────────── */
   .section { position: relative; width: 100%; max-width: 1000px; margin: 0 auto; padding: 40px 56px 16px; z-index: 1; }
   .col { max-width: 720px; position: relative; z-index: 2; }
   h1 { font-size: clamp(38px, 6vw, 56px); font-weight: 800; line-height: 1.05; letter-spacing: -0.025em; margin-bottom: 14px; }
-  .page-lede { font-family: 'Caveat', cursive; font-size: 26px; color: var(--coral); transform: rotate(-1deg); display: inline-block; margin-bottom: 18px; }
   .page-desc { color: var(--text-secondary); line-height: 1.65; font-size: 16px; max-width: 560px; }
   .subscribe-inline { margin: 22px 0 4px; max-width: 560px; }
   .subscribe-inline iframe { max-width: 100% !important; opacity: 0; transition: opacity .5s ease; }
@@ -89,22 +82,22 @@
   }
   .notes-tabs a:hover { color: var(--text-primary); }
   .notes-tabs a.current {
-    color: var(--text-primary); font-weight: 600;
+    color: var(--text-primary);
     border-bottom-color: var(--emerald);
   }
 
   /* ── Card list ─────────────────────────────────────── */
   .notes-list { max-width: 1000px; margin: 0 auto; padding: 24px 56px 8px; position: relative; z-index: 2; }
-  .notes-list .note-card:first-of-type { border-top: 1px solid var(--border); }
-  .note-card { padding: 22px 0; border-bottom: 1px solid var(--border); max-width: 720px; }
+  .note-card { padding: 18px 0; }
+  .notes-list.capped .note-card:nth-of-type(n+11) { display: none; }
+  .show-more { display: none; margin: 18px 0; padding: 12px 20px; font: 600 15px Sora, sans-serif; color: var(--text-primary); background: var(--shadow-mid); border: 0; border-radius: 8px; cursor: pointer; }
+  .notes-list.capped .show-more { display: inline-block; }
   .note-link { display: grid; grid-template-columns: 1fr; gap: 0; text-decoration: none; color: inherit; }
   .note-card.has-thumb .note-link { grid-template-columns: 140px 1fr; gap: 22px; align-items: start; }
-  .note-thumb { width: 140px; aspect-ratio: 1200 / 630; overflow: hidden; border-radius: 8px; background: var(--shadow-mid); border: 1px solid var(--border); transition: border-color 0.2s ease; }
+  .note-thumb { width: 140px; aspect-ratio: 1200 / 630; overflow: hidden; border-radius: 8px; background: var(--shadow-mid); }
   .note-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
-  .note-link:hover .note-thumb { border-color: var(--emerald); }
   .note-link:hover .note-thumb img { transform: scale(1.04); }
   .note-meta { display: flex; gap: 14px; align-items: baseline; margin-bottom: 6px; font-size: 13px; color: var(--text-tertiary); }
-  .note-tag { font-family: 'Caveat', cursive; font-size: 18px; color: var(--coral); transform: rotate(-1.5deg); display: inline-block; line-height: 1; }
   .note-title { font-family: 'Sora'; font-size: 21px; font-weight: 700; line-height: 1.3; color: var(--text-primary); margin-bottom: 6px; transition: color 0.2s ease; }
   .note-link:hover .note-title { color: var(--emerald); }
   .note-excerpt { font-size: 15px; line-height: 1.6; color: var(--text-secondary); }
@@ -164,15 +157,12 @@
 </head>
 <body>
 
-<span class="crop bl"></span><span class="crop br"></span>
-
 <header class="site-nav" data-shared-nav></header>
 
 <section class="section">
   <div class="col">
     <h1>The Publog.</h1>
-    <p class="page-lede">from inside the publishing house.</p>
-    <p class="page-desc">Notes on what we're trying, what's working, what isn't. The journey of running a small indie publisher — written while we're in it.</p>
+    <p class="page-desc">What we're trying, what's working and what isn't at a small indie publisher.</p>
     <div class="subscribe-inline">
       <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="23908dcc-ff1f-4876-95a9-61a164fb3893"></script>
     </div>
@@ -191,7 +181,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/cebe6f24-6b39-4813-885b-e844cc6a427f/6f7fc95f5feb6c5b6d6b3bf146982495-img-6929.jpg?t=1797636046" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">special</span>
             <time datetime="2026-12-19">19 Dec 2026</time>
           </div>
           <h3 class="note-title">Our first year of publishing</h3>
@@ -204,7 +193,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/224c7a2c-c00e-4c99-b9d4-d83360c956e8/store_capsule_main-2.png?t=1791952885" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">special</span>
             <time datetime="2026-11-02">2 Nov 2026</time>
           </div>
           <h3 class="note-title">Why Devilcoin turned down a bigger publisher</h3>
@@ -217,7 +205,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/906af09d-a131-4d3e-81d2-e4373b082392/86-thumbnail.png?t=1790936741" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">publog</span>
             <time datetime="2026-10-02">2 Oct 2026</time>
           </div>
           <h3 class="note-title">What the hell happens now?</h3>
@@ -230,7 +217,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/0ee84250-be57-474a-abf4-25ebc84331ee/banner.png?t=1788604566" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">special</span>
             <time datetime="2026-09-14">14 Sep 2026</time>
           </div>
           <h3 class="note-title">Our own idea engine</h3>
@@ -243,7 +229,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/58cf53c4-8f34-4064-b8d8-6d8daf9fa227/ten-days-after-launch-a-dev-diary-v0-lohumnv16imh1.webp?t=1788144488" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">publog</span>
             <time datetime="2026-08-31">31 Aug 2026</time>
           </div>
           <h3 class="note-title">14k wishlists. 14k sales.</h3>
@@ -256,7 +241,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/711f580e-864e-4aeb-bb80-6e0f5f3391a4/20_000_units.jpg?t=1786584477" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">publog</span>
             <time datetime="2026-08-13">13 Aug 2026</time>
           </div>
           <h3 class="note-title">11,000 wishlists. We need 20,000 sales.</h3>
@@ -269,7 +253,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/b391e8b3-e3bf-4922-9fef-98d14afab08b/store_capsule_main.png?t=1784963146" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">special</span>
             <time datetime="2026-07-29">29 Jul 2026</time>
           </div>
           <h3 class="note-title">We keep $2 of every $15 sale</h3>
@@ -282,7 +265,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/4685918d-3aae-40fe-ab6d-d08a7472acfa/Mobile_Announcement_Mockup_3.png?t=1783070085" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">special</span>
             <time datetime="2026-07-03">3 Jul 2026</time>
           </div>
           <h3 class="note-title">Saying yes before we&#x27;re ready</h3>
@@ -295,7 +277,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/f4e4ecca-0e1e-46c8-9201-c283e500bb2b/FTS_-_Steam_Next_Fest.jpg?t=1782602592" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">publog</span>
             <time datetime="2026-06-28">28 Jun 2026</time>
           </div>
           <h3 class="note-title">Our First Next Fest Was... Okay</h3>
@@ -308,7 +289,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/8a8aba42-c0c7-47fa-9fa4-fb8854461d0a/abelina_Main_Capsule.jpg?t=1780982874" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">publog</span>
             <time datetime="2026-06-14">14 Jun 2026</time>
           </div>
           <h3 class="note-title">We&#x27;ve signed a game about death</h3>
@@ -321,7 +301,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/8d3d68f4-3fc1-4b43-bf1b-520ee16da494/publog0626-kickstarter_learnings_Thumbnail.png?t=1780896591" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">publog</span>
             <time datetime="2026-06-09">9 Jun 2026</time>
           </div>
           <h3 class="note-title">We Cancelled a Funded Kickstarter</h3>
@@ -334,7 +313,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/46692d1b-e712-41b0-9518-51fa209f9533/How_to_really_make_a_game.jpg?t=1776291661" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">special</span>
             <time datetime="2026-04-23">23 Apr 2026</time>
           </div>
           <h3 class="note-title">How to Really Make a Game</h3>
@@ -347,7 +325,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/1739f0b9-0a71-48bc-896d-88090fcd686b/Kickstarter_Header_169.png?t=1771829776" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">special</span>
             <time datetime="2026-04-04">4 Apr 2026</time>
           </div>
           <h3 class="note-title">12 years in the making</h3>
@@ -360,7 +337,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/753bc1a8-e300-49ac-bc86-bc8c0b80fa20/patchnotesv11_Thumbnail.png?t=1770697086" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">special</span>
             <time datetime="2026-02-10">10 Feb 2026</time>
           </div>
           <h3 class="note-title">We are officially Out of Time ⏰</h3>
@@ -373,7 +349,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/09277b50-a3d4-4632-849d-cfc6515fa176/Asset_102.jpg?t=1770358016" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">special</span>
             <time datetime="2026-02-06">6 Feb 2026</time>
           </div>
           <h3 class="note-title">12 years later, we’re doing something &quot;stupid&quot;</h3>
@@ -386,7 +361,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/161439e9-3ec2-448c-b96a-100d66a86130/1920x1080.png?t=1768277621" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">special</span>
             <time datetime="2025-10-23">23 Oct 2025</time>
           </div>
           <h3 class="note-title">From newsletters to publishing — meet The Dragon</h3>
@@ -399,7 +373,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/2582d30f-59f7-462b-b9b5-7c747831ed0a/PAX25_Thumbnail.png?t=1760300048" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">special</span>
             <time datetime="2025-10-13">13 Oct 2025</time>
           </div>
           <h3 class="note-title">Faces, Feels, and Finds from PAX Aus 2025</h3>
@@ -412,7 +385,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/0067dd5b-7e6a-4fe4-81f9-f3e9825386af/PN_-_Wrap_Thumbnail.png?t=1759126926" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">special</span>
             <time datetime="2025-09-29">29 Sep 2025</time>
           </div>
           <h3 class="note-title">We asked for chaos. You delivered 480 times.</h3>
@@ -425,7 +397,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/552a646b-3f7b-4364-b774-63a4c46f0d4b/Screenshot_2025-09-26_at_10.54.21_am.png?t=1758848075" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">special</span>
             <time datetime="2025-09-26">26 Sep 2025</time>
           </div>
           <h3 class="note-title">Indie Discovery, Rebuilt</h3>
@@ -438,7 +409,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/65a8b4bd-2cb6-4b83-9014-ad6601593e3c/Launch_Kit.png?t=1755558923" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">special</span>
             <time datetime="2025-07-26">26 Jul 2025</time>
           </div>
           <h3 class="note-title">Two Free Tools to Help Your Game Get Seen</h3>
@@ -451,7 +421,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/0874caed-58e5-4872-b0e8-8bc1fdf0411d/PN_Banner_beehiiv_V2.png?t=1752812978" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">special</span>
             <time datetime="2025-07-20">20 Jul 2025</time>
           </div>
           <h3 class="note-title">Introducing Patch Notes – our first ever game jam</h3>
@@ -464,7 +433,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/ca86d382-5435-4bf1-b42b-ac6d69c55276/Key_Supporter_Banner.png?t=1739764652" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">special</span>
             <time datetime="2025-02-23">23 Feb 2025</time>
           </div>
           <h3 class="note-title">A Message from Indieformer 🚀</h3>
@@ -477,7 +445,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/cc64d282-fc2c-4de9-8f8f-73a81f864da9/special-essentials0125_Thumbnail.png?t=1735762775" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">special</span>
             <time datetime="2025-01-04">4 Jan 2025</time>
           </div>
           <h3 class="note-title">2024 Indie Essentials</h3>
@@ -490,7 +457,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/1be0a869-9b47-480f-8015-dd6245a3362b/gamescom0824_Thumbnail.png?t=1724382782" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">special</span>
             <time datetime="2024-08-24">24 Aug 2024</time>
           </div>
           <h3 class="note-title">Gamescom 2024</h3>
@@ -498,6 +464,19 @@
         </div>
       </a>
     </article>
+    <button type="button" class="show-more">Show more notes</button>
+    <script>
+      (function () {
+        if (new URLSearchParams(location.search).has('all')) return;
+        var list = document.getElementById('notes');
+        list.classList.add('capped');
+        list.querySelector('.show-more').addEventListener('click', function () {
+          list.classList.remove('capped');
+          history.replaceState(null, '', '?all=1');
+          list.querySelectorAll('.note-link')[10].focus({ preventScroll: true });
+        });
+      })();
+    </script>
 </main>
 
 <footer class="site-footer" data-shared-footer></footer>

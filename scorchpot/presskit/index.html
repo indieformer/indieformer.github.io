@@ -165,7 +165,7 @@
     .pk-fact-row { padding: 10px 0; border-top: 1px solid var(--border); }
     .pk-fact-row:first-of-type { border-top: none; }
     .pk-fact-label {
-      font-size: 11px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase;
+      font-size: 13px; font-weight: 600;
       color: var(--text-tertiary); display: block; margin-bottom: 3px;
     }
     .pk-fact-val { font-size: 14px; color: var(--text-primary); font-weight: 500; }
@@ -190,7 +190,7 @@
 
     .pk-desc-block { margin-bottom: 16px; }
     .pk-desc-block .k {
-      font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      font-size: 13px; font-weight: 700;
       color: var(--gold); display: block; margin-bottom: 5px;
     }
     .btn-copy {
@@ -209,7 +209,7 @@
 
     /* quote */
     .pk-quote {
-      border-left: 3px solid var(--ember); padding: 4px 0 4px 20px; margin: 0 0 16px;
+       margin: 0 0 16px;
     }
     .pk-quote p { color: var(--parchment); font-size: 17px; font-style: italic; margin-bottom: 6px; }
     .pk-quote cite { color: var(--text-tertiary); font-size: 13px; font-style: normal; }
@@ -238,7 +238,7 @@
 
     /* team */
     .pk-team { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px 44px; }
-    .pk-team-card { padding: 2px 0 0 20px; border-left: 2px solid var(--border-mid); }
+    .pk-team-card { }
     .pk-team-card .role { font-family: 'Caveat', cursive; font-size: 20px; color: var(--gold-bright); transform: rotate(-1.5deg); display: inline-block; margin-bottom: 4px; }
     .pk-team-card h3 { font-size: 18px; font-weight: 700; color: var(--parchment); margin-bottom: 8px; }
     .pk-team-card p { font-size: 13.5px; margin-bottom: 0; }
@@ -410,10 +410,10 @@ html{overflow-x:clip}
         <div class="pk-fact-row"><span class="pk-fact-label">Title</span><span class="pk-fact-val">Feed the Scorchpot</span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Developer</span><span class="pk-fact-val">Moravian</span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Publisher</span><span class="pk-fact-val">Indieformer</span></div>
-        <div class="pk-fact-row"><span class="pk-fact-label">Based in</span><span class="pk-fact-val">Czech Republic (dev) · Melbourne, Australia (publisher)</span></div>
+        <div class="pk-fact-row"><span class="pk-fact-label">Based in</span><span class="pk-fact-val">Czech Republic (dev), Melbourne, Australia (publisher)</span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Release date</span><span class="pk-fact-val">August 20, 2026</span></div>
-        <div class="pk-fact-row"><span class="pk-fact-label">Platforms</span><span class="pk-fact-val">PC · Mac · iOS · Android</span></div>
-        <div class="pk-fact-row"><span class="pk-fact-label">Genre</span><span class="pk-fact-val">Dice roguelike · roguelite · board-game</span></div>
+        <div class="pk-fact-row"><span class="pk-fact-label">Platforms</span><span class="pk-fact-val">PC, Mac, iOS, Android</span></div>
+        <div class="pk-fact-row"><span class="pk-fact-label">Genre</span><span class="pk-fact-val">Dice roguelike, roguelite, board-game</span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Players</span><span class="pk-fact-val">Single-player</span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Price</span><span class="pk-fact-val">$15 USD</span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Demo</span><span class="pk-fact-val"><a href="https://store.steampowered.com/app/4338170/Feed_the_Scorchpot_Demo/" target="_blank" rel="noopener">Free demo on Steam</a></span></div>
@@ -552,7 +552,7 @@ html{overflow-x:clip}
     <img src="/logo.png" alt="Indieformer" style="height:30px;display:block;margin:0 auto 8px;opacity:.92;">
     <div style="font-family:'Caveat',cursive;font-size:20px;color:var(--gold-bright);transform:rotate(-1deg);margin-bottom:10px;">an Indieformer press kit</div>
     Feed the Scorchpot is developed by Moravian and published by <a href="https://indieformer.com/">Indieformer</a>.
-    &nbsp;·&nbsp; <a href="https://indieformer.com/scorchpot/">Game page</a> &nbsp;·&nbsp; <a href="https://indieformer.com/privacy/">Privacy</a>
+    <div style="display:flex;justify-content:center;gap:20px;margin-top:10px;"><a href="https://indieformer.com/scorchpot/">Game page</a><a href="https://indieformer.com/privacy/">Privacy</a></div>
   </footer>
 
   <dialog id="lb" closedby="any" aria-label="Enlarged screenshot"><img src="" alt=""></dialog>

@@ -133,7 +133,7 @@
     .pk-fact-eyebrow { font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700; color: var(--phosphor-bright); transform: rotate(-1.5deg); display: inline-block; margin-bottom: 16px; }
     .pk-fact-row { padding: 10px 0; border-top: 1px solid var(--border); }
     .pk-fact-row:first-of-type { border-top: none; }
-    .pk-fact-label { font-size: 11px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: var(--text-tertiary); display: block; margin-bottom: 3px; }
+    .pk-fact-label { font-size: 13px; font-weight: 600;  color: var(--text-tertiary); display: block; margin-bottom: 3px; }
     .pk-fact-val { font-size: 14px; color: var(--text-primary); font-weight: 500; }
     .pk-fact-val a { color: var(--phosphor-bright); }
     .pk-fact-val a:hover { color: var(--phosphor); }
@@ -149,7 +149,7 @@
     .pk-section em { color: var(--lichen); font-style: italic; }
 
     .pk-desc-block { margin-bottom: 16px; }
-    .pk-desc-block .k { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); display: block; margin-bottom: 5px; }
+    .pk-desc-block .k { font-size: 13px; font-weight: 700;  color: var(--amber); display: block; margin-bottom: 5px; }
     .btn-copy { font-size: 12px; font-weight: 600; padding: 8px 14px; border-radius: 7px; background: transparent; border: 1px solid var(--border-mid); color: var(--text-secondary); cursor: pointer; transition: border-color .2s, color .2s; display: inline-flex; align-items: center; gap: 6px; }
     .btn-copy:hover { border-color: var(--phosphor); color: var(--bone); }
     .btn-copy.done { color: var(--phosphor-bright); border-color: var(--phosphor-bright); }
@@ -159,7 +159,7 @@
     .pk-feature b { color: var(--bone); font-size: 14.5px; display: block; margin-bottom: 4px; }
     .pk-feature span { color: var(--text-secondary); font-size: 13px; line-height: 1.55; }
 
-    .pk-quote { border-left: 3px solid var(--amber); padding: 4px 0 4px 20px; margin: 0 0 16px; }
+    .pk-quote {  margin: 0 0 16px; }
     .pk-quote p { color: var(--bone); font-size: 17px; font-style: italic; margin-bottom: 6px; }
     .pk-quote cite { color: var(--text-tertiary); font-size: 13px; font-style: normal; }
 
@@ -177,7 +177,7 @@
     .pk-shot:hover img { transform: scale(1.05); }
 
     .pk-team { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px 44px; }
-    .pk-team-card { padding: 2px 0 0 20px; border-left: 2px solid var(--border-mid); }
+    .pk-team-card { }
     .pk-team-card .role { font-family: 'Caveat', cursive; font-size: 20px; color: var(--phosphor-bright); transform: rotate(-1.5deg); display: inline-block; margin-bottom: 4px; }
     .pk-team-card h3 { font-size: 18px; font-weight: 700; color: var(--bone); margin-bottom: 8px; }
     .pk-team-card p { font-size: 13.5px; margin-bottom: 0; }
@@ -338,11 +338,11 @@ html{overflow-x:clip}
         <div class="pk-fact-row"><span class="pk-fact-label">Developer</span><span class="pk-fact-val">Gabe Askew (solo)</span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Music &amp; sound</span><span class="pk-fact-val">Ryan Holladay</span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Publisher</span><span class="pk-fact-val">Indieformer</span></div>
-        <div class="pk-fact-row"><span class="pk-fact-label">Based in</span><span class="pk-fact-val">California, USA (dev) · Melbourne, Australia (publisher)</span></div>
+        <div class="pk-fact-row"><span class="pk-fact-label">Based in</span><span class="pk-fact-val">California, USA (dev), Melbourne, Australia (publisher)</span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Release date</span><span class="pk-fact-val">Targeting Q1 2027</span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Demo</span><span class="pk-fact-val"><a href="https://store.steampowered.com/app/3727610/Abelina_Demo/" target="_blank" rel="noopener">Free on Steam</a>, out now. Chapter 1, about 35 to 45 minutes, fully voiced cutscenes.</span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Platforms</span><span class="pk-fact-val">PC (Steam)</span></div>
-        <div class="pk-fact-row"><span class="pk-fact-label">Genre</span><span class="pk-fact-val">Adventure platformer · non-violent · story-rich · atmospheric</span></div>
+        <div class="pk-fact-row"><span class="pk-fact-label">Genre</span><span class="pk-fact-val">Adventure platformer, non-violent, story-rich, atmospheric</span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Players</span><span class="pk-fact-val">Single-player</span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Price</span><span class="pk-fact-val">TBA</span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Steam</span><span class="pk-fact-val"><a href="https://store.steampowered.com/app/3682900/Abelina/" target="_blank" rel="noopener">Store page →</a></span></div>
@@ -468,7 +468,7 @@ html{overflow-x:clip}
     <img src="/logo.png" alt="Indieformer" style="height:30px;display:block;margin:0 auto 8px;opacity:.92;">
     <div style="font-family:'Caveat',cursive;font-size:20px;color:var(--phosphor-bright);transform:rotate(-1deg);margin-bottom:10px;">an Indieformer press kit</div>
     Abelina is developed by Gabe Askew and published by <a href="https://indieformer.com/">Indieformer</a>.
-    &nbsp;·&nbsp; <a href="https://indieformer.com/abelina/">Game page</a> &nbsp;·&nbsp; <a href="https://indieformer.com/privacy/">Privacy</a>
+    <div style="display:flex;justify-content:center;gap:20px;margin-top:10px;"><a href="https://indieformer.com/abelina/">Game page</a><a href="https://indieformer.com/privacy/">Privacy</a></div>
   </footer>
 
   <dialog id="lb" closedby="any" aria-label="Enlarged screenshot"><img src="" alt=""></dialog>

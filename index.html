@@ -164,7 +164,7 @@
     transition: color 0.2s ease;
   }
   .primary-nav a:hover { color: var(--text-primary); }
-  .primary-nav a.current { color: var(--text-primary); font-weight: 600; }
+  .primary-nav a.current { color: var(--text-primary); }
   .primary-nav a.current::after {
     content: '';
     position: absolute;
@@ -223,26 +223,6 @@
   .footer-meta a { color: var(--text-tertiary); border-bottom: 1px solid transparent; text-decoration: none; }
   .footer-meta a:hover { color: var(--text-primary); border-bottom-color: var(--text-primary); }
 
-  /* ── registration marks — one set bracketing the whole page ── */
-  .crop {
-    position: absolute;
-    width: 18px; height: 18px;
-    opacity: 0;
-    animation: fade 0.6s ease 0.2s forwards;
-    z-index: 5;
-    pointer-events: none;
-  }
-  .crop::before, .crop::after {
-    content: '';
-    position: absolute;
-    background: var(--text-tertiary);
-  }
-  .crop::before { left: 0; right: 0; top: 50%; height: 1.5px; transform: translateY(-50%); }
-  .crop::after  { top: 0; bottom: 0; left: 50%; width: 1.5px; transform: translateX(-50%); }
-  .crop.tl { top: 20px; left: 20px; }
-  .crop.tr { top: 20px; right: 20px; }
-  .crop.bl { bottom: 20px; left: 20px; }
-  .crop.br { bottom: 20px; right: 20px; }
 
   .col { max-width: 600px; position: relative; z-index: 2; }
   /* sections after the origin don't have right-side imagery — extend the text column to match the image edge */
@@ -454,7 +434,7 @@
   .fbox-path { filter: url(#roughen); }
   .fdown { display: block; width: 30px; height: 38px; margin: 8px auto; overflow: visible; }
 
-  /* ── "Let's chat" CTA ──────────────────────────────── */
+  /* ── email CTA ──────────────────────────────── */
   .chat-wrap {
     display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
     margin-top: 32px;
@@ -616,27 +596,15 @@
   }
   /* ── Our games showcase ── */
   .games-showcase { padding-top: 40px; padding-bottom: 10px; }
-  .games-eyebrow { font-family: 'Caveat', cursive; font-size: 26px; color: #E3AE3F; transform: rotate(-1.5deg); display: inline-block; margin-bottom: 14px; }
   /* vertical 2:3 library capsules; each carries its own wordmark, so no name label or blurb */
   .games-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .game-card { position: relative; display: block; aspect-ratio: 2 / 3; border-radius: 14px; overflow: hidden; background: #0d0f12; border: 1px solid rgba(255,255,255,0.08); text-decoration: none; transition: transform .18s, box-shadow .2s, border-color .2s; }
-  .game-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+  .game-card { display: block; text-decoration: none; transition: transform .18s; }
+  .game-card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; border-radius: 14px; }
+  .game-status { display: block; margin-top: 10px; font-size: 14px; color: var(--text-secondary); }
   .game-card:hover { transform: translateY(-4px); }
-  .game-card:hover img { transform: scale(1.04); }
-  /* status bug */
-  .game-bug { position: absolute; bottom: 10px; left: 10px; z-index: 2; font-size: 11.5px; font-weight: 700; padding: 5px 9px; border-radius: 6px; background: rgba(8,10,14,0.72); color: #E7ECF2; backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.14); }
-  .game-bug.live { color: #5FE0A6; }
-  .game-bug.dev { color: #E3AE3F; }
-  .game-bug.new { color: #EFC45C; background: rgba(122,18,22,0.55); border-color: rgba(196,18,23,0.5); }
-  .game-card--sc:hover { border-color: rgba(212,172,13,0.45); box-shadow: 0 16px 40px rgba(192,57,43,0.28); }
-  .game-card--ab:hover { border-color: rgba(95,224,166,0.45); box-shadow: 0 16px 40px rgba(63,166,124,0.28); }
-  .game-card--sl:hover { border-color: rgba(227,174,63,0.45); box-shadow: 0 16px 40px rgba(213,52,42,0.28); }
-  .game-card--dv:hover { border-color: rgba(196,18,23,0.5); box-shadow: 0 16px 40px rgba(122,18,22,0.34); }
   /* under 900px the slate scroll-snaps instead of shrinking the capsules */
   @media (max-width: 900px) {
-    .games-grid { display: flex; overflow-x: auto; gap: 14px; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 6px;
-      -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
-      mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
+    .games-grid { display: flex; overflow-x: auto; gap: 14px; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 6px; }
     .games-grid::-webkit-scrollbar { display: none; }
     .game-card { flex: 0 0 46%; scroll-snap-align: center; }
   }
@@ -718,9 +686,6 @@
   })();
 </script>
 
-<!-- registration marks bracket the whole page (one set, not per section) -->
-<span class="crop bl"></span><span class="crop br"></span>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <filter id="roughen">
@@ -742,23 +707,22 @@
 
 <!-- ════ OUR GAMES ════ -->
 <section class="section games-showcase" aria-label="Our games">
-  <span class="games-eyebrow">our games</span>
   <div class="games-grid">
-    <a class="game-card game-card--sc" href="/scorchpot/" aria-label="Feed the Scorchpot — Out now">
-      <span class="game-bug live">Out now</span>
+    <a class="game-card" href="/scorchpot/" aria-label="Feed the Scorchpot — Out now">
       <img src="/images/scorchpot/capsule-vertical.jpg" alt="Feed the Scorchpot key art" fetchpriority="high" decoding="async">
+      <span class="game-status">Out now</span>
     </a>
-    <a class="game-card game-card--ab" href="/abelina/" aria-label="Abelina — Demo available">
-      <span class="game-bug live">Demo available</span>
+    <a class="game-card" href="/abelina/" aria-label="Abelina — Demo available">
       <img src="/images/abelina/capsule-vertical.jpg" alt="Abelina key art" loading="lazy">
+      <span class="game-status">Demo available</span>
     </a>
-    <a class="game-card game-card--sl" href="/slots-slaughter/" aria-label="Slots &amp; Slaughter — Demo available">
-      <span class="game-bug live">Demo available</span>
+    <a class="game-card" href="/slots-slaughter/" aria-label="Slots &amp; Slaughter — Demo available">
       <img src="/images/slots-slaughter/capsule-vertical.jpg" alt="Slots &amp; Slaughter key art" loading="lazy">
+      <span class="game-status">Demo available</span>
     </a>
-    <a class="game-card game-card--dv" href="/devilcoin/" aria-label="Devilcoin — In development">
-      <span class="game-bug dev">In development</span>
+    <a class="game-card" href="/devilcoin/" aria-label="Devilcoin — In development">
       <img src="/images/devilcoin/capsule-vertical.jpg" alt="Devilcoin key art" loading="lazy">
+      <span class="game-status">In development</span>
     </a>
   </div>
 </section>
@@ -1045,10 +1009,10 @@
     </p>
 
     <div class="chat-wrap">
-      <a class="chat" href="mailto:hello@indieformer.com?subject=Let's%20chat">Let's chat</a>
+      <a class="chat" href="mailto:hello@indieformer.com?subject=Let's%20chat">Email us</a>
     </div>
     <p class="chat-fallback">
-      Button not working? Our email is <a href="mailto:hello@indieformer.com">hello@indieformer.com</a>
+      <a href="mailto:hello@indieformer.com">hello@indieformer.com</a>
     </p>
 
   </div>

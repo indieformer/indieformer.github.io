@@ -54,7 +54,7 @@ from build_post import build_post_page, sanitize_body  # noqa: F401
 PUB_ID = "pub_46dc4e51-4f9d-4b04-80e5-a5714a53bc93"
 API_BASE = "https://api.beehiiv.com/v2"
 MANIFEST_PATH = "notes/.posts.json"
-TEMPLATE_VERSION = 7  # bump when the post or index template changes materially
+TEMPLATE_VERSION = 8  # bump when the post or index template changes materially
 
 TAG_TO_CATEGORY = {
     "frontline":      "frontline",
@@ -75,24 +75,21 @@ CATEGORY_CONFIG = {
     "publog": {
         "url":    "/notes/",
         "title":  "The Publog.",
-        "lede":   "from inside the publishing house.",
-        "desc":   "Notes on what we're trying, what's working, what isn't. The journey of running a small indie publisher — written while we're in it.",
+        "desc":   "What we're trying, what's working and what isn't at a small indie publisher.",
         "out":    "notes/index.html",
         "og":     "/og-image.png",
     },
     "frontline": {
         "url":    "/notes/frontline/",
         "title":  "Frontline.",
-        "lede":   "how indie games actually get made.",
-        "desc":   "Case studies of the devs and studios we think are doing it right. Tactics, trade-offs, and the hard parts they're willing to talk about.",
+        "desc":   "Case studies of indie developers and studios.",
         "out":    "notes/frontline/index.html",
         "og":     "/og-image.png",
     },
     "archive": {
         "url":    "/notes/archive/",
         "title":  "Curator Archive.",
-        "lede":   "what we used to do.",
-        "desc":   "Monthly Showcase and Indievelopment curation from when Indieformer was a curator. We're a publisher now — these are kept for posterity.",
+        "desc":   "Newsletters from when Indieformer was a curator.",
         "out":    "notes/archive/index.html",
         "og":     "/og-image.png",
     },
@@ -295,12 +292,6 @@ INDEX_CSS = """  :root {
     overflow-x: hidden;
   }
 
-  .crop { position: absolute; width: 18px; height: 18px; opacity: 0; animation: fade 0.6s ease 0.2s forwards; z-index: 5; pointer-events: none; }
-  .crop::before, .crop::after { content: ''; position: absolute; background: var(--text-tertiary); }
-  .crop::before { left: 0; right: 0; top: 50%; height: 1.5px; transform: translateY(-50%); }
-  .crop::after  { top: 0; bottom: 0; left: 50%; width: 1.5px; transform: translateX(-50%); }
-  .crop.bl { bottom: 20px; left: 20px; }
-  .crop.br { bottom: 20px; right: 20px; }
 
   .site-nav { display: flex; align-items: center; justify-content: space-between; max-width: 1000px; margin: 0 auto; padding: 14px 56px; position: relative; z-index: 4; }
   a.brand { display: inline-flex; align-items: center; text-decoration: none; transition: opacity 0.2s ease; }
@@ -309,14 +300,13 @@ INDEX_CSS = """  :root {
   .primary-nav { display: flex; gap: 26px; align-items: center; }
   .primary-nav a { font-family: 'Sora'; font-size: 15px; font-weight: 500; color: var(--text-secondary); text-decoration: none; position: relative; transition: color 0.2s; }
   .primary-nav a:hover { color: var(--text-primary); }
-  .primary-nav a.current { color: var(--text-primary); font-weight: 600; }
+  .primary-nav a.current { color: var(--text-primary); }
   .primary-nav a.current::after { content: ''; position: absolute; left: 0; right: 0; bottom: -7px; height: 2px; background: var(--emerald); border-radius: 2px; }
 
   /* ── Page header ───────────────────────────────────── */
   .section { position: relative; width: 100%; max-width: 1000px; margin: 0 auto; padding: 40px 56px 16px; z-index: 1; }
   .col { max-width: 720px; position: relative; z-index: 2; }
   h1 { font-size: clamp(38px, 6vw, 56px); font-weight: 800; line-height: 1.05; letter-spacing: -0.025em; margin-bottom: 14px; }
-  .page-lede { font-family: 'Caveat', cursive; font-size: 26px; color: var(--coral); transform: rotate(-1deg); display: inline-block; margin-bottom: 18px; }
   .page-desc { color: var(--text-secondary); line-height: 1.65; font-size: 16px; max-width: 560px; }
   .subscribe-inline { margin: 22px 0 4px; max-width: 560px; }
   .subscribe-inline iframe { max-width: 100% !important; opacity: 0; transition: opacity .5s ease; }
@@ -337,22 +327,22 @@ INDEX_CSS = """  :root {
   }
   .notes-tabs a:hover { color: var(--text-primary); }
   .notes-tabs a.current {
-    color: var(--text-primary); font-weight: 600;
+    color: var(--text-primary);
     border-bottom-color: var(--emerald);
   }
 
   /* ── Card list ─────────────────────────────────────── */
   .notes-list { max-width: 1000px; margin: 0 auto; padding: 24px 56px 8px; position: relative; z-index: 2; }
-  .notes-list .note-card:first-of-type { border-top: 1px solid var(--border); }
-  .note-card { padding: 22px 0; border-bottom: 1px solid var(--border); max-width: 720px; }
+  .note-card { padding: 18px 0; }
+  .notes-list.capped .note-card:nth-of-type(n+11) { display: none; }
+  .show-more { display: none; margin: 18px 0; padding: 12px 20px; font: 600 15px Sora, sans-serif; color: var(--text-primary); background: var(--shadow-mid); border: 0; border-radius: 8px; cursor: pointer; }
+  .notes-list.capped .show-more { display: inline-block; }
   .note-link { display: grid; grid-template-columns: 1fr; gap: 0; text-decoration: none; color: inherit; }
   .note-card.has-thumb .note-link { grid-template-columns: 140px 1fr; gap: 22px; align-items: start; }
-  .note-thumb { width: 140px; aspect-ratio: 1200 / 630; overflow: hidden; border-radius: 8px; background: var(--shadow-mid); border: 1px solid var(--border); transition: border-color 0.2s ease; }
+  .note-thumb { width: 140px; aspect-ratio: 1200 / 630; overflow: hidden; border-radius: 8px; background: var(--shadow-mid); }
   .note-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
-  .note-link:hover .note-thumb { border-color: var(--emerald); }
   .note-link:hover .note-thumb img { transform: scale(1.04); }
   .note-meta { display: flex; gap: 14px; align-items: baseline; margin-bottom: 6px; font-size: 13px; color: var(--text-tertiary); }
-  .note-tag { font-family: 'Caveat', cursive; font-size: 18px; color: var(--coral); transform: rotate(-1.5deg); display: inline-block; line-height: 1; }
   .note-title { font-family: 'Sora'; font-size: 21px; font-weight: 700; line-height: 1.3; color: var(--text-primary); margin-bottom: 6px; transition: color 0.2s ease; }
   .note-link:hover .note-title { color: var(--emerald); }
   .note-excerpt { font-size: 15px; line-height: 1.6; color: var(--text-secondary); }
@@ -409,6 +399,23 @@ INDEX_CSS = """  :root {
   .social-icons svg { display: block; }
 """
 
+# Every note stays in the HTML for crawlers and no-JS readers; the script caps
+# the list before first paint. ?all=1 keeps the expanded list across a refresh.
+SHOW_MORE = """    <button type="button" class="show-more">Show more notes</button>
+    <script>
+      (function () {
+        if (new URLSearchParams(location.search).has('all')) return;
+        var list = document.getElementById('notes');
+        list.classList.add('capped');
+        list.querySelector('.show-more').addEventListener('click', function () {
+          list.classList.remove('capped');
+          history.replaceState(null, '', '?all=1');
+          list.querySelectorAll('.note-link')[10].focus({ preventScroll: true });
+        });
+      })();
+    </script>
+"""
+
 INDEX_TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -442,14 +449,11 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 </head>
 <body>
 
-<span class="crop bl"></span><span class="crop br"></span>
-
 <header class="site-nav" data-shared-nav></header>
 
 <section class="section">
   <div class="col">
     <h1>{heading}</h1>
-    <p class="page-lede">{lede}</p>
     <p class="page-desc">{description}</p>
     <div class="subscribe-inline">
       <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="23908dcc-ff1f-4876-95a9-61a164fb3893"></script>
@@ -463,7 +467,7 @@ INDEX_TEMPLATE = """<!DOCTYPE html>
 
 <main class="notes-list" id="notes">
 {cards_html}
-</main>
+{more_html}</main>
 
 <footer class="site-footer" data-shared-footer></footer>
 
@@ -524,7 +528,6 @@ def _render_card(post: dict) -> str:
     slug = post["slug"]
     title_human, _ = _split_issue(post["title"])
     excerpt = _excerpt(post.get("subtitle", ""))
-    tag_display = (post.get("primary_tag") or "").lower()
     og_image = post.get("og_image", "")
     date_iso = post.get("date_iso", "")
     date_human = _format_human_date(date_iso)
@@ -538,7 +541,6 @@ def _render_card(post: dict) -> str:
             f'</div>'
         )
     has_thumb = " has-thumb" if og_image else ""
-    tag_html = f'<span class="note-tag">{html_lib.escape(tag_display)}</span>' if tag_display else ""
 
     return (
         f'    <article class="note-card{has_thumb}">\n'
@@ -546,7 +548,6 @@ def _render_card(post: dict) -> str:
         f'        {thumb}\n'
         f'        <div class="note-body">\n'
         f'          <div class="note-meta">\n'
-        f'            {tag_html}\n'
         f'            <time datetime="{date_iso_short}">{html_lib.escape(date_human)}</time>\n'
         f'          </div>\n'
         f'          <h3 class="note-title">{html_lib.escape(title_human)}</h3>\n'
@@ -578,8 +579,7 @@ def render_index_page(category: str, posts_in_cat: list[dict]) -> str:
     cfg = CATEGORY_CONFIG[category]
     cards = [_render_card(p) for p in posts_in_cat]
     cards_html = "\n".join(cards) if cards else (
-        '    <p class="empty-state">Nothing here yet. Subscribe above — '
-        'the first one lands in your inbox.</p>'
+        '    <p class="empty-state">No notes yet.</p>'
     )
 
     blog_jsonld = json.dumps({
@@ -609,11 +609,11 @@ def render_index_page(category: str, posts_in_cat: list[dict]) -> str:
         title=cfg["title"].rstrip("."),
         og_title=cfg["title"].rstrip("."),
         heading=cfg["title"],
-        lede=cfg["lede"],
         description=cfg["desc"],
         path=cfg["url"],
         og_image=cfg["og"],
         cards_html=cards_html,
+        more_html=SHOW_MORE if len(cards) > 10 else "",
         tabs_html=_render_tabs(category),
         css=INDEX_CSS,
         year=datetime.now(timezone.utc).year,

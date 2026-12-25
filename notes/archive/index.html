@@ -12,15 +12,15 @@
 <link rel="preconnect" href="https://media.beehiiv.com" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
 
-<meta name="description" content="Monthly Showcase and Indievelopment curation from when Indieformer was a curator. We're a publisher now — these are kept for posterity.">
+<meta name="description" content="Newsletters from when Indieformer was a curator.">
 <link rel="canonical" href="https://indieformer.com/notes/archive/">
 <meta name="robots" content="index, follow">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "Curator Archive", "description": "Monthly Showcase and Indievelopment curation from when Indieformer was a curator. We're a publisher now — these are kept for posterity.", "url": "https://indieformer.com/notes/archive/", "publisher": {"@type": "Organization", "name": "Indieformer", "logo": {"@type": "ImageObject", "url": "https://indieformer.com/logo.png"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "Curator Archive", "description": "Newsletters from when Indieformer was a curator.", "url": "https://indieformer.com/notes/archive/", "publisher": {"@type": "Organization", "name": "Indieformer", "logo": {"@type": "ImageObject", "url": "https://indieformer.com/logo.png"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://indieformer.com/"}, {"@type": "ListItem", "position": 2, "name": "Notes", "item": "https://indieformer.com/notes/"}, {"@type": "ListItem", "position": 3, "name": "Curator Archive", "item": "https://indieformer.com/notes/archive/"}]}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Indieformer">
 <meta property="og:title" content="Curator Archive">
-<meta property="og:description" content="Monthly Showcase and Indievelopment curation from when Indieformer was a curator. We're a publisher now — these are kept for posterity.">
+<meta property="og:description" content="Newsletters from when Indieformer was a curator.">
 <meta property="og:url" content="https://indieformer.com/notes/archive/">
 <meta property="og:image" content="https://indieformer.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -47,12 +47,6 @@
     overflow-x: hidden;
   }
 
-  .crop { position: absolute; width: 18px; height: 18px; opacity: 0; animation: fade 0.6s ease 0.2s forwards; z-index: 5; pointer-events: none; }
-  .crop::before, .crop::after { content: ''; position: absolute; background: var(--text-tertiary); }
-  .crop::before { left: 0; right: 0; top: 50%; height: 1.5px; transform: translateY(-50%); }
-  .crop::after  { top: 0; bottom: 0; left: 50%; width: 1.5px; transform: translateX(-50%); }
-  .crop.bl { bottom: 20px; left: 20px; }
-  .crop.br { bottom: 20px; right: 20px; }
 
   .site-nav { display: flex; align-items: center; justify-content: space-between; max-width: 1000px; margin: 0 auto; padding: 14px 56px; position: relative; z-index: 4; }
   a.brand { display: inline-flex; align-items: center; text-decoration: none; transition: opacity 0.2s ease; }
@@ -61,14 +55,13 @@
   .primary-nav { display: flex; gap: 26px; align-items: center; }
   .primary-nav a { font-family: 'Sora'; font-size: 15px; font-weight: 500; color: var(--text-secondary); text-decoration: none; position: relative; transition: color 0.2s; }
   .primary-nav a:hover { color: var(--text-primary); }
-  .primary-nav a.current { color: var(--text-primary); font-weight: 600; }
+  .primary-nav a.current { color: var(--text-primary); }
   .primary-nav a.current::after { content: ''; position: absolute; left: 0; right: 0; bottom: -7px; height: 2px; background: var(--emerald); border-radius: 2px; }
 
   /* ── Page header ───────────────────────────────────── */
   .section { position: relative; width: 100%; max-width: 1000px; margin: 0 auto; padding: 40px 56px 16px; z-index: 1; }
   .col { max-width: 720px; position: relative; z-index: 2; }
   h1 { font-size: clamp(38px, 6vw, 56px); font-weight: 800; line-height: 1.05; letter-spacing: -0.025em; margin-bottom: 14px; }
-  .page-lede { font-family: 'Caveat', cursive; font-size: 26px; color: var(--coral); transform: rotate(-1deg); display: inline-block; margin-bottom: 18px; }
   .page-desc { color: var(--text-secondary); line-height: 1.65; font-size: 16px; max-width: 560px; }
   .subscribe-inline { margin: 22px 0 4px; max-width: 560px; }
   .subscribe-inline iframe { max-width: 100% !important; opacity: 0; transition: opacity .5s ease; }
@@ -89,22 +82,22 @@
   }
   .notes-tabs a:hover { color: var(--text-primary); }
   .notes-tabs a.current {
-    color: var(--text-primary); font-weight: 600;
+    color: var(--text-primary);
     border-bottom-color: var(--emerald);
   }
 
   /* ── Card list ─────────────────────────────────────── */
   .notes-list { max-width: 1000px; margin: 0 auto; padding: 24px 56px 8px; position: relative; z-index: 2; }
-  .notes-list .note-card:first-of-type { border-top: 1px solid var(--border); }
-  .note-card { padding: 22px 0; border-bottom: 1px solid var(--border); max-width: 720px; }
+  .note-card { padding: 18px 0; }
+  .notes-list.capped .note-card:nth-of-type(n+11) { display: none; }
+  .show-more { display: none; margin: 18px 0; padding: 12px 20px; font: 600 15px Sora, sans-serif; color: var(--text-primary); background: var(--shadow-mid); border: 0; border-radius: 8px; cursor: pointer; }
+  .notes-list.capped .show-more { display: inline-block; }
   .note-link { display: grid; grid-template-columns: 1fr; gap: 0; text-decoration: none; color: inherit; }
   .note-card.has-thumb .note-link { grid-template-columns: 140px 1fr; gap: 22px; align-items: start; }
-  .note-thumb { width: 140px; aspect-ratio: 1200 / 630; overflow: hidden; border-radius: 8px; background: var(--shadow-mid); border: 1px solid var(--border); transition: border-color 0.2s ease; }
+  .note-thumb { width: 140px; aspect-ratio: 1200 / 630; overflow: hidden; border-radius: 8px; background: var(--shadow-mid); }
   .note-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
-  .note-link:hover .note-thumb { border-color: var(--emerald); }
   .note-link:hover .note-thumb img { transform: scale(1.04); }
   .note-meta { display: flex; gap: 14px; align-items: baseline; margin-bottom: 6px; font-size: 13px; color: var(--text-tertiary); }
-  .note-tag { font-family: 'Caveat', cursive; font-size: 18px; color: var(--coral); transform: rotate(-1.5deg); display: inline-block; line-height: 1; }
   .note-title { font-family: 'Sora'; font-size: 21px; font-weight: 700; line-height: 1.3; color: var(--text-primary); margin-bottom: 6px; transition: color 0.2s ease; }
   .note-link:hover .note-title { color: var(--emerald); }
   .note-excerpt { font-size: 15px; line-height: 1.6; color: var(--text-secondary); }
@@ -164,15 +157,12 @@
 </head>
 <body>
 
-<span class="crop bl"></span><span class="crop br"></span>
-
 <header class="site-nav" data-shared-nav></header>
 
 <section class="section">
   <div class="col">
     <h1>Curator Archive.</h1>
-    <p class="page-lede">what we used to do.</p>
-    <p class="page-desc">Monthly Showcase and Indievelopment curation from when Indieformer was a curator. We're a publisher now — these are kept for posterity.</p>
+    <p class="page-desc">Newsletters from when Indieformer was a curator.</p>
     <div class="subscribe-inline">
       <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="23908dcc-ff1f-4876-95a9-61a164fb3893"></script>
     </div>
@@ -191,7 +181,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/33b237cb-e006-4ff3-8218-b197d6e939c0/showcase0526_Thumbnail.png?t=1780126977" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">showcase</span>
             <time datetime="2026-05-31">31 May 2026</time>
           </div>
           <h3 class="note-title">The Final Showcase (and where we go next)</h3>
@@ -204,7 +193,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/4d351311-9b1d-4428-ae14-a9cc7acb64f5/indievelopment0526_Thumbnail.png?t=1778730413" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">indievelopment</span>
             <time datetime="2026-05-16">16 May 2026</time>
           </div>
           <h3 class="note-title">Indievelopment — May 2026</h3>
@@ -217,7 +205,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/69c8c6e3-f2ce-4085-a1f4-d0cc1c6162bf/showcase0426_Thumbnail.png?t=1777253411" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">showcase</span>
             <time datetime="2026-05-01">1 May 2026</time>
           </div>
           <h3 class="note-title">Showcase — April 2026</h3>
@@ -230,7 +217,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/ffb61515-99f2-48dc-968b-d555876f118b/indievelopment0426_Thumbnail.png?t=1775900964" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">indievelopment</span>
             <time datetime="2026-04-15">15 Apr 2026</time>
           </div>
           <h3 class="note-title">Indievelopment — April 2026</h3>
@@ -243,7 +229,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/2b663341-5c69-411e-aa00-ec41343f7e16/showcase0326_Thumbnail.png?t=1774775290" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">showcase</span>
             <time datetime="2026-04-01">1 Apr 2026</time>
           </div>
           <h3 class="note-title">Showcase: Mar 26</h3>
@@ -256,7 +241,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/368b0a32-1d0a-49e2-adee-39ecd437e40f/indievelopment0326_Thumbnail.png?t=1773309451" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">indievelopment</span>
             <time datetime="2026-03-16">16 Mar 2026</time>
           </div>
           <h3 class="note-title">Indievelopment: Mar 26</h3>
@@ -269,7 +253,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/76a03a62-f21f-4ecc-ae36-fa71f0eadb9e/showcase0226_Thumbnail_V2.png?t=1772325290" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">showcase</span>
             <time datetime="2026-03-01">1 Mar 2026</time>
           </div>
           <h3 class="note-title">Showcase: Feb 26</h3>
@@ -282,7 +265,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/8dfb67a4-e7aa-43ed-9f82-06e7ac81024e/indievelopment0226_Thumbnail.png?t=1771028906" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">indievelopment</span>
             <time datetime="2026-02-16">16 Feb 2026</time>
           </div>
           <h3 class="note-title">Indievelopment: Feb 26</h3>
@@ -295,7 +277,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/a49d6789-d6fe-40b3-bf39-977818e6e1da/showcase0126_Thumbnail.png?t=1769746808" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">showcase</span>
             <time datetime="2026-01-31">31 Jan 2026</time>
           </div>
           <h3 class="note-title">Showcase: Jan 26</h3>
@@ -308,7 +289,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/ad44998a-df7b-409c-b389-900b86b0fde7/indievelopment0126_Thumbnail.png?t=1768361267" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">indievelopment</span>
             <time datetime="2026-01-16">16 Jan 2026</time>
           </div>
           <h3 class="note-title">Indievelopment: Jan 26</h3>
@@ -321,7 +301,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/92709ed3-5dd4-40e8-acb9-44d58cf7563d/special25_Upcoming_26.png?t=1767673139" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">special</span>
             <time datetime="2026-01-11">11 Jan 2026</time>
           </div>
           <h3 class="note-title">2026&#x27;s Upcoming Indie Games</h3>
@@ -334,7 +313,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/6097c3c4-9fa3-4608-aeeb-b113602ee86f/special25_Best_Games.png?t=1767159382" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">special</span>
             <time datetime="2026-01-08">8 Jan 2026</time>
           </div>
           <h3 class="note-title">2025&#x27;s Best Indie Games</h3>
@@ -347,7 +325,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/95153b03-6a8f-4781-b081-b7db78885d82/special25_Hidden_Gems.png?t=1767004200" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">special</span>
             <time datetime="2026-01-05">5 Jan 2026</time>
           </div>
           <h3 class="note-title">2025&#x27;s Hidden Gems</h3>
@@ -360,7 +337,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/3219d0bf-d795-47a1-bc1d-2945854375d3/showcase1225_Thumbnail.png?t=1766991746" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">showcase</span>
             <time datetime="2026-01-01">1 Jan 2026</time>
           </div>
           <h3 class="note-title">Showcase: Dec 25</h3>
@@ -373,7 +349,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/2954dabf-fb5c-476d-85a6-722a65b77a5a/indievelopment1225_Thumbnail.png?t=1765609131" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">indievelopment</span>
             <time datetime="2025-12-16">16 Dec 2025</time>
           </div>
           <h3 class="note-title">Indievelopment: Dec 25</h3>
@@ -386,7 +361,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/5d2f02e5-282d-49a2-85a8-f63465efd1ed/showcase1125_Thumbnail.png?t=1764133503" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">showcase</span>
             <time datetime="2025-12-01">1 Dec 2025</time>
           </div>
           <h3 class="note-title">Showcase: Nov 25</h3>
@@ -399,7 +373,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/a3d9bb89-6202-4270-8d93-f3b69dcbf922/indievelopment1125_Thumbnail.png?t=1763006969" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">indievelopment</span>
             <time datetime="2025-11-16">16 Nov 2025</time>
           </div>
           <h3 class="note-title">Indievelopment: Nov 25</h3>
@@ -412,7 +385,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/df2faabb-9f20-4054-ba32-135dab3a1b60/showcase1125_Thumbnail.png?t=1761618053" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">showcase</span>
             <time datetime="2025-10-31">31 Oct 2025</time>
           </div>
           <h3 class="note-title">Showcase: Oct 25</h3>
@@ -425,7 +397,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/e9398c2e-8e4b-4b0c-96cb-4ea205df150d/indievelopment1025_Thumbnail.png?t=1760388834" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">indievelopment</span>
             <time datetime="2025-10-15">15 Oct 2025</time>
           </div>
           <h3 class="note-title">Indievelopment</h3>
@@ -438,7 +409,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/21ebdd40-6dab-4415-96ab-7b0d58ce134b/showcase0925_Thumbnail.png?t=1759042231" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">showcase</span>
             <time datetime="2025-10-01">1 Oct 2025</time>
           </div>
           <h3 class="note-title">Showcase: Sept 25</h3>
@@ -451,7 +421,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/07774c89-c38a-4b04-ab0a-b96eb1f9d32f/indievelopment0925_Thumbnail.png?t=1757574007" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">indievelopment</span>
             <time datetime="2025-09-16">16 Sep 2025</time>
           </div>
           <h3 class="note-title">Indievelopment</h3>
@@ -464,7 +433,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/7dc3d86f-d9c5-448b-ac35-b654c57fef65/showcase0825_Thumbnail.png?t=1756365007" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">showcase</span>
             <time datetime="2025-09-01">1 Sep 2025</time>
           </div>
           <h3 class="note-title">Monthly Showcase</h3>
@@ -477,7 +445,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/415bf098-c8f0-4cd7-a3ac-622b2e815f5c/indievelopment0825_Thumbnail.jpg?t=1755137059" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">indievelopment</span>
             <time datetime="2025-08-15">15 Aug 2025</time>
           </div>
           <h3 class="note-title">Indievelopment</h3>
@@ -490,7 +457,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/bd25a90a-4e34-46ef-99ee-ec7d7cac5305/showcase0725_Thumbnail.png?t=1753851791" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">showcase</span>
             <time datetime="2025-08-01">1 Aug 2025</time>
           </div>
           <h3 class="note-title">Monthly Showcase</h3>
@@ -503,7 +469,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/219d87c4-ae38-4c6a-993b-c01868a5e330/indievelopment0725_Thumbnail.png?t=1752535286" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">indievelopment</span>
             <time datetime="2025-07-15">15 Jul 2025</time>
           </div>
           <h3 class="note-title">Indievelopment</h3>
@@ -516,7 +481,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/56f6584d-8dc2-495e-b060-81075df3347b/showcase0625_Thumbnail_copy.png?t=1751003652" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">showcase</span>
             <time datetime="2025-07-01">1 Jul 2025</time>
           </div>
           <h3 class="note-title">Monthly Showcase</h3>
@@ -529,7 +493,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/c3d21d8b-3e60-42f3-a0a5-af474fa4128d/indievelopment0625_Thumbnail.png?t=1749705847" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">indievelopment</span>
             <time datetime="2025-06-16">16 Jun 2025</time>
           </div>
           <h3 class="note-title">Indievelopment</h3>
@@ -542,7 +505,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/42c31a5f-08df-4f90-b424-df77fc6624b6/showcase0525_Thumbnail.png?t=1748500099" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">showcase</span>
             <time datetime="2025-06-01">1 Jun 2025</time>
           </div>
           <h3 class="note-title">Monthly Showcase</h3>
@@ -555,7 +517,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/0580d8fd-2b00-47fe-bf0b-4caccdcdf0bf/indievelopment0525_Thumbnail.png?t=1747106235" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">indievelopment</span>
             <time datetime="2025-05-16">16 May 2025</time>
           </div>
           <h3 class="note-title">Indievelopment</h3>
@@ -568,7 +529,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/835c0d82-a8be-4c29-bd6c-d83adb174e99/showcase0425_Thumbnail.png?t=1745893276" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">showcase</span>
             <time datetime="2025-05-01">1 May 2025</time>
           </div>
           <h3 class="note-title">Monthly Showcase</h3>
@@ -581,7 +541,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/23291768-a3be-4654-868e-26e845272f24/indievelopment0425_Thumbnail.png?t=1744671399" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">indievelopment</span>
             <time datetime="2025-04-14">14 Apr 2025</time>
           </div>
           <h3 class="note-title">Indievelopment</h3>
@@ -594,7 +553,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/992cba91-acef-4d4c-9505-63af1648feb0/showcase0325_Thumbnail.jpg?t=1743133331" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">showcase</span>
             <time datetime="2025-03-29">29 Mar 2025</time>
           </div>
           <h3 class="note-title">Monthly Showcase</h3>
@@ -607,7 +565,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/415f6bed-7d0b-46f8-95b5-793f3d9abe49/indievelopment0325_Thumbnail.jpg?t=1741925257" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">indievelopment</span>
             <time datetime="2025-03-15">15 Mar 2025</time>
           </div>
           <h3 class="note-title">Indievelopment</h3>
@@ -620,7 +577,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/e5042ce2-cb0c-4a75-abb2-898e15c7e99b/showcase0225_Thumbnail.png?t=1740800472" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">showcase</span>
             <time datetime="2025-03-01">1 Mar 2025</time>
           </div>
           <h3 class="note-title">Monthly Showcase</h3>
@@ -633,7 +589,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/06b54e49-f917-4652-ad2c-8a8fc54ac88b/indievelopment0225_Thumbnail.jpg?t=1739508513" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">indievelopment</span>
             <time datetime="2025-02-15">15 Feb 2025</time>
           </div>
           <h3 class="note-title">Indievelopment</h3>
@@ -646,7 +601,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/d3cd2f35-51f0-4f40-a2fd-dd1ac4dbc5b4/showcase0125_Thumbnail.png?t=1738283593" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">showcase</span>
             <time datetime="2025-02-01">1 Feb 2025</time>
           </div>
           <h3 class="note-title">Monthly Showcase</h3>
@@ -659,7 +613,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/ecd25675-6e23-42a3-9d93-d0ce3f1ae1b3/indievelopment0125_Thumbnail.jpg?t=1736903263" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">indievelopment</span>
             <time datetime="2025-01-18">18 Jan 2025</time>
           </div>
           <h3 class="note-title">Indievelopment</h3>
@@ -672,7 +625,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/fdf65764-b1a0-4e65-8ee3-3e6432ac398e/showcase1224_Thumbnail.png?t=1735272692" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">showcase</span>
             <time datetime="2024-12-28">28 Dec 2024</time>
           </div>
           <h3 class="note-title">Monthly Showcase</h3>
@@ -685,7 +637,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/eefede83-9c53-4b91-b5c4-9ed62b4b2a7e/indievelopment1224_Thumbnail.png?t=1733822142" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">indievelopment</span>
             <time datetime="2024-12-14">14 Dec 2024</time>
           </div>
           <h3 class="note-title">Indievelopment</h3>
@@ -698,7 +649,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/2d9eece8-5b5e-4f17-84a6-7943d29df684/showcase1124_Thumbnail.png?t=1732843614" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">showcase</span>
             <time datetime="2024-11-30">30 Nov 2024</time>
           </div>
           <h3 class="note-title">Monthly Showcase</h3>
@@ -711,7 +661,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/417962bf-89f4-401c-94fd-47522fe0fb5f/indievelopment1124_Thumbnail.png?t=1731561438" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">indievelopment</span>
             <time datetime="2024-11-16">16 Nov 2024</time>
           </div>
           <h3 class="note-title">Indievelopment</h3>
@@ -724,7 +673,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/3c780d14-3c28-4c4d-95e7-e57590a2ba1d/showcase1024_Thumbnail.png?t=1730175195" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">showcase</span>
             <time datetime="2024-11-02">2 Nov 2024</time>
           </div>
           <h3 class="note-title">Monthly Showcase</h3>
@@ -737,7 +685,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/6c0410e1-5bd4-4861-b036-f21d56e56da7/indievelopment1024_Thumbnail.png?t=1729144294" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">indievelopment</span>
             <time datetime="2024-10-19">19 Oct 2024</time>
           </div>
           <h3 class="note-title">Indievelopment</h3>
@@ -750,7 +697,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/3b1e5679-c59e-447c-b3db-c0e7acbd1add/showcase0924_Thumbnail.jpg?t=1727161468" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">showcase</span>
             <time datetime="2024-09-28">28 Sep 2024</time>
           </div>
           <h3 class="note-title">Monthly Showcase</h3>
@@ -763,7 +709,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/615b9b26-0b9a-463d-bdac-56cd7efa1f8f/indievelopment0924.png?t=1726207436" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">indievelopment</span>
             <time datetime="2024-09-14">14 Sep 2024</time>
           </div>
           <h3 class="note-title">Indievelopment</h3>
@@ -776,7 +721,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/96b3e4df-0a07-4a84-af09-2200a43f283c/showcase0824_Thumbnail.png?t=1724818650" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">showcase</span>
             <time datetime="2024-08-31">31 Aug 2024</time>
           </div>
           <h3 class="note-title">Monthly Showcase</h3>
@@ -789,7 +733,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/d328c53a-7c1f-4f9b-b2de-6df5ca1f8d9c/indiedevelopment0824_Thumbnail.jpg?t=1723761595" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">indievelopment</span>
             <time datetime="2024-08-17">17 Aug 2024</time>
           </div>
           <h3 class="note-title">Indievelopment</h3>
@@ -802,7 +745,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/8ece0931-3f9c-4934-bbeb-98459f18ac9a/showcase0724_Thumbnail.png?t=1722317695" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">showcase</span>
             <time datetime="2024-08-03">3 Aug 2024</time>
           </div>
           <h3 class="note-title">Monthly Showcase: July&#x27;s Gems</h3>
@@ -815,7 +757,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/5f958fc0-ed5c-4fcd-9c9e-a6392626be90/indiedevelopment0724_Thumbnail.png?t=1721522710" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">indievelopment</span>
             <time datetime="2024-07-20">20 Jul 2024</time>
           </div>
           <h3 class="note-title">Indievelopment: July&#x27;s Games-in-Creation</h3>
@@ -828,7 +769,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/ed766c8e-e682-4494-a020-60100c5aba6a/showcase0624_Thumbnail.png?t=1719552307" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">showcase</span>
             <time datetime="2024-07-06">6 Jul 2024</time>
           </div>
           <h3 class="note-title">Monthly Showcase: June’s Indie Gems</h3>
@@ -841,7 +781,6 @@
         <div class="note-thumb"><img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/2eea1c0b-f2f9-4536-9079-c24faf0f38ff/indiedevelopment0624_Thumbnail.png?t=1719552882" alt="" loading="lazy" decoding="async"></div>
         <div class="note-body">
           <div class="note-meta">
-            <span class="note-tag">indievelopment</span>
             <time datetime="2024-06-22">22 Jun 2024</time>
           </div>
           <h3 class="note-title">Indievelopment: June’s Early Access</h3>
@@ -849,6 +788,19 @@
         </div>
       </a>
     </article>
+    <button type="button" class="show-more">Show more notes</button>
+    <script>
+      (function () {
+        if (new URLSearchParams(location.search).has('all')) return;
+        var list = document.getElementById('notes');
+        list.classList.add('capped');
+        list.querySelector('.show-more').addEventListener('click', function () {
+          list.classList.remove('capped');
+          history.replaceState(null, '', '?all=1');
+          list.querySelectorAll('.note-link')[10].focus({ preventScroll: true });
+        });
+      })();
+    </script>
 </main>
 
 <footer class="site-footer" data-shared-footer></footer>
