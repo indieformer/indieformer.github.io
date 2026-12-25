@@ -3,7 +3,7 @@
 build_notes.py — Fetch all Indieformer Beehiiv posts via API, generate a
 per-post HTML page for every post, and emit three tabbed index pages:
 
-    /notes/            — Publog  (special tag + journey content)
+    /notes/            — Notes   (special tag + journey content)
     /notes/frontline/  — Frontline case studies
     /notes/archive/    — Curator Archive (Showcase + Indievelopment monthlies)
 
@@ -74,7 +74,7 @@ SLUG_OVERRIDES = {
 CATEGORY_CONFIG = {
     "publog": {
         "url":    "/notes/",
-        "title":  "The Publog.",
+        "title":  "Notes.",
         "desc":   "What we're trying, what's working and what isn't at a small indie publisher.",
         "out":    "notes/index.html",
         "og":     "/og-image.png",
@@ -96,7 +96,7 @@ CATEGORY_CONFIG = {
 }
 
 CATEGORIES_IN_ORDER = ["publog", "frontline", "archive"]
-CATEGORY_LABELS = {"publog": "Publog", "frontline": "Frontline", "archive": "Curator Archive"}
+CATEGORY_LABELS = {"publog": "Notes", "frontline": "Frontline", "archive": "Curator Archive"}
 
 # Directories under notes/ that hold an index page rather than a post. Derived
 # from CATEGORY_CONFIG so adding a tab can't leave the reaper out of date.
