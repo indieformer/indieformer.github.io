@@ -120,11 +120,9 @@ a{color:inherit}
 .btn-primary:hover{box-shadow:0 12px 38px rgba(239,196,92,.5)}
 .btn-ghost{color:var(--bone);border-color:rgba(239,230,214,.26);background:rgba(11,4,6,.42);backdrop-filter:blur(8px);}
 .btn-ghost:hover{border-color:var(--ember);color:var(--ember)}
-.hero-stat{font-size:13.5px;color:var(--text-2);margin-bottom:12px}
-.hero-stat b{color:var(--gold-bright);font-weight:700;font-variant-numeric:tabular-nums}
 .link-arrow{display:inline-flex;gap:6px;font-size:13px;font-weight:700;color:var(--ember);
   text-decoration:underline;text-underline-offset:4px;margin-bottom:14px}
-.hero-meta{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+.hero-meta{font-size:12.5px;color:var(--text-3)}
 .hero-meta b{color:var(--text-2);font-weight:600}
 
 /* ═══════════════ SECTIONS ═══════════════ */
@@ -137,12 +135,6 @@ h2.sec em{font-style:normal;color:var(--gold-bright)}
 .lead b{color:var(--bone);font-weight:700}
 .centered{text-align:center}
 .centered .lead{margin-left:auto;margin-right:auto}
-
-/* a thin gold rule with a coin on it, used between bands */
-.divider{display:flex;align-items:center;justify-content:center;gap:16px;opacity:.5}
-.divider::before,.divider::after{content:'';height:1px;flex:1;max-width:220px;
-  background:linear-gradient(90deg,transparent,var(--gold-deep),transparent)}
-.divider img{width:26px;height:26px;opacity:.85}
 
 /* the host, beside the copy rather than lurking at the bottom. */
 .meet{display:grid;grid-template-columns:1fr .78fr;gap:clamp(26px,5vw,58px);align-items:center}
@@ -159,7 +151,6 @@ h2.sec em{font-style:normal;color:var(--gold-bright)}
 @media(max-width:1000px){.cards{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.cards{grid-template-columns:1fr}}
 .card{background-color:var(--void-2);border:1px solid var(--line);border-radius:10px;padding:24px 22px}
-.card .num{font-family:'Unutterable',Georgia,serif;font-size:30px;line-height:1;color:var(--blood-bright);margin-bottom:10px}
 .card h3{font-family:'Unutterable',Georgia,serif;font-weight:700;font-size:20px;
   color:var(--bone);margin-bottom:8px;text-wrap:balance}
 .card p{font-size:14.5px;color:var(--text-2);line-height:1.62}
@@ -169,17 +160,6 @@ h2.sec em{font-style:normal;color:var(--gold-bright)}
 @media(max-width:720px){.feats{grid-template-columns:1fr}}
 .feat h4{font-family:'Unutterable',Georgia,serif;font-weight:700;font-size:18px;color:var(--gold-bright);margin-bottom:4px}
 .feat p{font-size:14.5px;color:var(--text-2);line-height:1.62}
-
-/* ═══════════════ WHO IT'S FOR ═══════════════ */
-.who{background:none}
-.who::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);
-  background:linear-gradient(180deg,transparent,rgba(122,18,22,.14),transparent);pointer-events:none;z-index:0}
-.who > *{position:relative;z-index:1}
-.who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;text-align:left}
-@media(max-width:800px){.who-grid{grid-template-columns:1fr}}
-.who-card{background:rgba(21,8,9,.6);border:1px solid var(--line);border-radius:10px;padding:26px 24px}
-.who-card h3{font-family:'Unutterable',Georgia,serif;font-weight:700;font-size:19px;color:var(--bone);margin-bottom:8px}
-.who-card p{font-size:14.5px;color:var(--text-2);line-height:1.62}
 
 /* ═══════════════ SCREENSHOTS ═══════════════ */
 /* scrollable shot carousel with faded edges, per the playbook */
@@ -254,7 +234,7 @@ html{overflow-x:clip}
       <a class="btn btn-primary" href="https://store.steampowered.com/app/5279430/Devilcoin/" target="_blank" rel="noopener">Wishlist on Steam</a>
       <a class="btn btn-ghost" href="https://discord.gg/jFyGBUbdwG" target="_blank" rel="noopener">Join the Discord</a>
     </div>
-    <a class="link-arrow" href="/devilcoin/presskit/">Press Kit <span aria-hidden="true">↗</span></a>
+    <a class="link-arrow" href="/devilcoin/presskit/">Press Kit</a>
     <p class="hero-meta">Developed by <b>Smilingface</b></p>
   </div>
 </header>
@@ -264,23 +244,23 @@ html{overflow-x:clip}
   <div class="meet">
     <div>
     <h2 class="sec">tHE HOUSE SEttLES <em>EVERY DEBT</em> oN A COIN.</h2>
-  <p class="lead">You sold your soul for money. The buyer had antlers, stood behind a counter, and settles every debt on the toss of a coin. Now you're stuck in his purgatory, a place built out of Slavic folklore, and the only way out is to beat the house at its own game. On a coin. Good luck.</p>
+  <p class="lead">The buyer had antlers, stood behind a counter, and settles every debt on the toss of a coin. Now you're stuck in his purgatory, and the only way out is to beat the house at its own game.</p>
   <p class="lead">Every round gives you a score to hit and a set number of flips to hit it with. Pick a side, place your bet, flip. Wins pay out currency, and the currency buys <b>Artifacts</b> and <b>Blessings</b> that shift the odds, multiply your payouts and stack into each other. Miss the score and the run is over. No appeals.</p>
     </div>
     <div class="meet-host"><img src="assets/web/character.png" alt="The horned host who settles every debt"></div>
   </div>
 
   <div class="cards">
-    <div class="card"><div class="num">I</div><h3>PICK A SIDE</h3><p>Heads or tails. The odds start even, and the size of the bet is yours.</p></div>
-    <div class="card"><div class="num">II</div><h3>BEND THE ODDS</h3><p>40 Artifacts and 12 Blessings, each one sensibly ruining the math in your favor.</p></div>
-    <div class="card"><div class="num">III</div><h3>ADD MoRE CoINS</h3><p>Later you're flipping two at once. Then three.</p></div>
-    <div class="card"><div class="num">IV</div><h3>KEEP SoMEtHING</h3><p>Keep your unlocks. Losing isn't always a bad thing.</p></div>
+    <div class="card"><h3>PICK A SIDE</h3><p>Heads or tails. The odds start even, and the size of the bet is yours.</p></div>
+    <div class="card"><h3>BEND THE ODDS</h3><p>40 Artifacts and 12 Blessings, each one sensibly ruining the math in your favor.</p></div>
+    <div class="card"><h3>ADD MoRE CoINS</h3><p>Later you're flipping two at once. Then three.</p></div>
+    <div class="card"><h3>KEEP SoMEtHING</h3><p>Keep your unlocks. Losing isn't always a bad thing.</p></div>
   </div>
 </section>
 
 <!-- ═══════════════ TRAILER ═══════════════ -->
 <section class="wrap centered" style="padding-top:0">
-  <h2 class="sec">tHE ANNOUNCEMENt <em>tRAILER.</em></h2>
+  <h2 class="sec">tRAILER</h2>
   <div class="trailer">
     <iframe src="https://www.youtube.com/embed/snpgJAzptk4?rel=0&modestbranding=1&playsinline=1"
       title="Devilcoin — Official Announcement Trailer"
@@ -289,17 +269,13 @@ html{overflow-x:clip}
   </div>
 </section>
 
-<div class="divider"><img src="assets/web/coin.png" alt="" width="26" height="26"></div>
-
 <!-- ═══════════════ THE ROOM ═══════════════ -->
 <section class="wrap">
   <h2 class="sec">BETWEEN RUNS, <em>WALK tHE RooM.</em></h2>
-  <p class="lead">Between runs you can walk the Main Room. Poke around, solve what's solvable, and work out where you are and who you've been playing against. Every run opens up a bit more of it, win or lose.</p>
+  <p class="lead">Between runs you can walk the Main Room. Poke around, solve what's solvable, and work out where you are and who you've been playing against. Every run opens up a bit more of it, win or lose. The story is told through the room and the scenes you unlock.</p>
 
   <div class="feats">
-    <div class="feat"><h4>FIFtY-FIFtY, At FIRSt</h4><p>The base odds are even. Stack enough Artifacts and Blessings and a 50/50 stops being a 50/50.</p></div>
     <div class="feat"><h4>A BIt oF MERCY</h4><p>A run of tails won't always finish you. Pity mechanics, like a flip that's guaranteed to land your way, give you a route back.</p></div>
-    <div class="feat"><h4>SLAVIC FoLK HoRRoR</h4><p>The setting draws on Slavic folklore and the old stories about bargaining with the devil. The ones that rarely end well.</p></div>
     <div class="feat"><h4>SHoRt RUNS, DEEP BAGS</h4><p>The rules fit in a sentence. What you're actually playing is whichever Artifacts you ended up holding.</p></div>
   </div>
 
@@ -322,22 +298,12 @@ html{overflow-x:clip}
   </div>
 </section>
 
-<!-- ═══════════════ WHO IT'S FOR ═══════════════ -->
-<section class="wrap who centered">
-  <h2 class="sec">WHO IT'S <em>FoR.</em></h2>
-  <div class="who-grid">
-    <div class="who-card"><h3>ROGUELITE PLAYERS</h3><p>Runs are short, the rules are simple, and the depth is all in how your Artifacts combine.</p></div>
-    <div class="who-card"><h3>PEoPLE WHo WANt A StoRY WItH tHEIR RUNS</h3><p>It's told through the room around you and the scenes you unlock. Inscryption and The Room do it the same way.</p></div>
-    <div class="who-card"><h3>ANYoNE</h3><p>Heads or tails. You already know how to play.</p></div>
-  </div>
-</section>
-
 <!-- ═══════════════ CLOSE ═══════════════ -->
 <section class="wrap close">
   <img class="close-hand" src="assets/web/hand.png" alt="">
   <img class="close-hand right" src="assets/web/hand.png" alt="">
   <h2 class="disp">HEADS OR TAILS.</h2>
-  <p class="lead">Still in development. The Steam page is up now, and a wishlist costs nothing. Best odds on this page.</p>
+  <p class="lead">Still in development.</p>
   <div class="hero-cta">
     <a class="btn btn-primary" href="https://store.steampowered.com/app/5279430/Devilcoin/" target="_blank" rel="noopener">Wishlist on Steam</a>
     <a class="btn btn-ghost" href="https://discord.gg/jFyGBUbdwG" target="_blank" rel="noopener">Join the Discord</a>

@@ -101,8 +101,6 @@ img{max-width:100%;display:block;}
 @keyframes glowA{0%{opacity:1}20%{opacity:.58}45%{opacity:.92}70%{opacity:.48}100%{opacity:1}}
 @keyframes glowB{0%{opacity:.85}30%{opacity:1}55%{opacity:.52}80%{opacity:.9}100%{opacity:.85}}
 
-/* section eyebrow / hand accent */
-.hand{font-family:'Caveat',cursive;color:var(--phosphor);font-size:clamp(22px,2.6vw,30px);transform:rotate(-1.4deg);line-height:1.2;}
 
 /* ═══════════════ HERO ═══════════════ */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;isolation:isolate;}
@@ -146,10 +144,7 @@ img{max-width:100%;display:block;}
 .btn-primary:hover{box-shadow:0 12px 40px rgba(147,255,201,.5);}
 .btn-ghost{color:var(--bone);border-color:rgba(236,232,218,.28);background:rgba(11,12,21,.35);backdrop-filter:blur(8px);}
 .btn-ghost:hover{border-color:var(--phosphor);color:var(--phosphor-bright);}
-.hero-stat{font-size:13.5px;color:var(--text-2);margin-bottom:14px;}
-.upd{color:var(--text-3);font-size:.82em;}
-.hero-stat b{color:var(--phosphor-bright);font-weight:700;font-variant-numeric:tabular-nums;}
-.hero-meta{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);}
+.hero-meta{font-size:13px;color:var(--text-3);}
 .hero-meta b{color:var(--text-2);font-weight:600;}
 .link-arrow{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--lichen);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(95,224,166,.5);transition:color .2s,text-decoration-color .2s;margin-bottom:16px;}
 .link-arrow:hover{color:var(--phosphor-bright);text-decoration-color:var(--phosphor-bright);}
@@ -178,7 +173,6 @@ h2.sec em{font-style:italic;color:var(--phosphor-bright);}
 .gallery::after{right:0;background:linear-gradient(to left,var(--void),transparent);}
 .gnav{position:absolute;top:calc(50% - 8px);transform:translateY(-50%);z-index:5;width:42px;height:42px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:24px;line-height:1;padding-bottom:3px;backdrop-filter:blur(8px);transition:background .2s,border-color .2s,color .2s,transform .15s;box-shadow:0 6px 18px rgba(0,0,0,.45);}.gnav:hover{transform:translateY(-50%) scale(1.06);}.gnav:active{transform:translateY(-50%) scale(.96);}.gprev{left:10px;}.gnext{right:10px;}@media(max-width:520px){.gnav{width:36px;height:36px;font-size:20px;}}
 .gnav{border:1.5px solid rgba(95,224,166,.4);background:rgba(11,12,21,.62);color:var(--phosphor-bright);border-radius:50%;}.gnav:hover{border-color:var(--phosphor-bright);background:rgba(27,29,44,.9);}
-.hint{margin-top:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);text-align:center;}
 
 /* gameplay video */
 .video-frame{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;margin-top:32px;box-shadow:0 30px 70px rgba(0,0,0,.55);border:1px solid rgba(95,224,166,.18);}
@@ -188,8 +182,8 @@ h2.sec em{font-style:italic;color:var(--phosphor-bright);}
 .makers{background:linear-gradient(180deg,transparent,rgba(27,29,44,.5),transparent);}
 .maker-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:34px;}
 .maker{background:rgba(27,29,44,.5);border:1px solid rgba(236,232,218,.08);border-radius:18px;padding:28px 30px;backdrop-filter:blur(6px);}
-.maker .role{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-bright);margin-bottom:10px;}
-.maker h3{font-family:'Yanone Tagesschrift',serif;font-weight:400;font-size:22px;color:var(--bone);margin-bottom:10px;}
+.maker .role{font-size:14px;color:var(--text-3);margin-bottom:10px;}
+.maker h3{font-family:'Yanone Tagesschrift',serif;font-weight:400;font-size:22px;color:var(--bone);}
 .maker p{font-size:14.5px;color:var(--text-2);line-height:1.75;}
 
 /* closing / follow */
@@ -207,7 +201,7 @@ h2.sec em{font-style:italic;color:var(--phosphor-bright);}
 .type-credit a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(110,118,137,.5);}
 .type-credit a:hover{color:var(--phosphor);}
 
-.if-back{position:fixed;top:16px;left:20px;z-index:200;/* Yanone has no U+2190, so the arrow comes from the next family: name Sora
+.if-back{position:absolute;top:16px;left:20px;z-index:200;/* Yanone has no U+2190, so the arrow comes from the next family: name Sora
    rather than let it fall to a system serif that matches nothing here. */
   font-family:'Yanone Tagesschrift','Sora',system-ui,sans-serif;font-size:21px;color:var(--phosphor);text-shadow:0 2px 12px rgba(0,0,0,.8);transition:transform .2s,color .2s;}
 .if-back:hover{color:var(--bone);transform:translateX(-4px);}
@@ -263,8 +257,7 @@ html{overflow-x:clip}
       <a class="btn btn-ghost" href="https://store.steampowered.com/app/3727610/Abelina_Demo/" target="_blank" rel="noopener">Play the demo</a>
       <a class="btn btn-ghost" href="https://discord.gg/xE9eTQNJT4" target="_blank">Join the Discord</a>
     </div>
-    <p class="hero-stat"><b id="ab-wish">1,100+</b> wishlists on Steam<span class="upd" id="ab-upd" hidden></span></p>
-    <a class="link-arrow" href="/abelina/presskit/">Press Kit <span aria-hidden="true">↗</span></a>
+    <a class="link-arrow" href="/abelina/presskit/">Press Kit</a>
     <p class="hero-meta">Developed by <b>Gabe Askew</b></p>
   </div>
 </header>
@@ -273,7 +266,6 @@ html{overflow-x:clip}
 <section class="wrap">
   <div class="world">
     <div>
-      <span class="hand">A strange place to wake up.</span>
       <h2 class="sec">A hand-crafted <em>afterlife.</em></h2>
       <p class="lead">Vasily died a while ago, and since then he's been trying to find happiness in the afterlife with a small settlement of others: people who tend gardens, carve masks, and struggle to understand what this place really is. <b>When a tragedy shakes up the relative peace,</b> Vasily starts to realize that Abelina may be the real end for him. Unless&hellip; the universe has a backdoor.</p>
       <p class="lead" style="margin-top:16px;">With no combat, progress is all about exploration: climbing, jumping, finding secret paths and blowing open walls. Every part of the world was made by hand, and each area has its own ecology. An elusive fox leads into the shadows, pale apes called Komin build primitive structures, and airplane-sized moths glide overhead. There's a giant beetle to ride up a hill, and phosphorescent goats to chase between the trees.</p>
@@ -284,8 +276,7 @@ html{overflow-x:clip}
 
 <!-- ═══════════════ GAMEPLAY ═══════════════ -->
 <section class="wrap" style="padding-top:0;position:relative;z-index:49;">
-  <span class="hand">See it move.</span>
-  <h2 class="sec">The announcement <em>trailer.</em></h2>
+  <h2 class="sec">Trailer</h2>
   <div class="video-frame">
     <iframe src="https://www.youtube.com/embed/0xNoDMOlQYo?rel=0&modestbranding=1&playsinline=1" title="Abelina — Official Announcement Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
   </div>
@@ -293,8 +284,7 @@ html{overflow-x:clip}
 
 <!-- ═══════════════ SCREENSHOTS ═══════════════ -->
 <section class="wrap" style="padding-top:0;">
-  <span class="hand">Early shots from the world.</span>
-  <h2 class="sec">Still in progress, still moving.</h2>
+  <h2 class="sec">Screenshots</h2>
   <div class="gallery">
     <div class="shots">
       <figure><img src="/images/abelina/shot-1.jpg" alt="Vasily stands on a rock ridge under a night sky full of huge glowing pink orbs, with pale mushroom trees on the cliffs around him."></figure>
@@ -309,18 +299,16 @@ html{overflow-x:clip}
 
 <!-- ═══════════════ MAKERS ═══════════════ -->
 <section class="makers"><div class="wrap">
-  <span class="hand">Built by hand.</span>
-  <h2 class="sec">Every frame, every sound.</h2>
-  <p class="lead">Abelina is made by two people, by hand. A CG-animation veteran and a Webby-winning composer building every shot and every sound themselves.</p>
+  <h2 class="sec">Made by two people</h2>
   <div class="maker-grid">
     <div class="maker">
-      <div class="role">Direction & Animation</div>
       <h3>Gabe Askew</h3>
+      <div class="role">Direction & Animation</div>
       <p>Nine years at Hornet directing campaigns for Dolby, Purina and Campbell's, then supervising cinematics at Blur Studio. Abelina is all of that pointed at one strange, personal world, built solo.</p>
     </div>
     <div class="maker">
-      <div class="role">Music & Sound</div>
       <h3>Ryan Holladay</h3>
+      <div class="role">Music & Sound</div>
       <p>Gabe's longtime musical partner, a Webby Award-winning composer, VP of Music at WaitWhat and a Senior TED Fellow. Every note in Abelina is written for it.</p>
     </div>
   </div>
@@ -328,17 +316,15 @@ html{overflow-x:clip}
 
 <!-- ═══════════════ FOLLOW ═══════════════ -->
 <section class="follow"><div class="wrap">
-  <span class="hand">Coming Q1 2027.</span>
   <h2>Follow Abelina <em>to launch.</em></h2>
-  <p class="lead">The free demo, covering all of Chapter 1, is out now on Steam. The dev-chat Discord is open too, so you can read along as the world takes shape.</p>
+  <p class="lead">The free demo covers all of Chapter 1. The full game is coming in Q1 2027.</p>
   <div class="hero-cta">
     <a class="btn btn-primary" href="https://store.steampowered.com/app/3682900/Abelina/" target="_blank">Wishlist on Steam</a>
+    <a class="btn btn-ghost" href="https://store.steampowered.com/app/3727610/Abelina_Demo/" target="_blank" rel="noopener">Play the demo</a>
     <a class="btn btn-ghost" href="https://discord.gg/xE9eTQNJT4" target="_blank">Join the Discord</a>
   </div>
   <div class="foot-links">
-    <a href="https://store.steampowered.com/app/3682900/Abelina/" target="_blank">Steam</a>
     <a href="/abelina/presskit/">Press Kit</a>
-    <a href="https://discord.gg/xE9eTQNJT4" target="_blank">Discord</a>
     <a href="https://www.youtube.com/@AbelinaTheGame" target="_blank">YouTube</a>
     <a href="https://www.instagram.com/glabe_raskew" target="_blank">Instagram</a>
     <a href="https://www.tiktok.com/@glabe_raskew" target="_blank">TikTok</a>
@@ -361,7 +347,6 @@ document.querySelectorAll('.gallery').forEach(function(g){
   if(n)n.addEventListener('click',function(){s.scrollBy({left:step(),behavior:'smooth'});});
 });
 </script>
-<script>fetch("/data/abelina.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){if(d&&d.wishlists){document.getElementById("ab-wish").textContent=Number(d.wishlists).toLocaleString();}var w=d&&d.wishlistsAsOf;if(w){var u=document.getElementById("ab-upd");if(u){var dt=new Date(w+"T00:00:00Z");u.textContent=" \u00b7 updated "+dt.toLocaleDateString(undefined,{day:"numeric",month:"short"});u.hidden=false;}}}).catch(function(){});</script>
 <script src="/hero-video.js" defer></script>
 </body>
 </html>

@@ -33,7 +33,7 @@
     @font-face{font-family:'Oswald';font-style:normal;font-weight:200 700;font-display:swap;src:url('/fonts/oswald.woff2') format('woff2');}
     /* Chelsea Market (Apache 2.0), self-hosted latin subset. One weight only, so
        the display headings ask for 400 — 700 would have the browser fake it.
-       Oswald stays on the small tracked caps: buttons, eyebrows, captions, footer. */
+       Oswald stays on the small text: buttons, captions, footer. */
     @font-face{font-family:'Chelsea Market';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/chelsea-market.woff2') format('woff2');}
 :root{
   --void:#0C0E11; --void-mid:#14171C; --void-lite:#1D2127; --void-lighter:#282D35;
@@ -54,9 +54,8 @@ img{max-width:100%;display:block;}
 /* hard vignette to close the frame in */
 #vig{position:fixed;inset:0;pointer-events:none;z-index:9998;background:radial-gradient(125% 105% at 50% 38%,transparent 52%,rgba(0,0,0,.6) 100%);}
 
-.eyebrow{display:inline-block;font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:12px;font-weight:600;color:var(--gold-bright);border-left:3px solid var(--blood);padding-left:12px;margin-bottom:16px;}
 
-.if-back{position:fixed;top:16px;left:20px;z-index:200;font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:16px;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85);transition:transform .2s,color .2s;}
+.if-back{position:absolute;top:16px;left:20px;z-index:200;font-family:'Oswald',sans-serif;font-size:16px;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.85);transition:transform .2s,color .2s;}
 .if-back:hover{color:var(--bone);transform:translateX(-4px);}
 
 /* ═══════════════ HERO ═══════════════ */
@@ -82,7 +81,7 @@ img{max-width:100%;display:block;}
 .hero-sub b{color:var(--bone);font-weight:600;}
 .hero-cta{display:flex;flex-wrap:wrap;gap:13px;align-items:center;justify-content:center;margin-bottom:20px;}
 /* notched corner drawn as two clipped layers so the stroke survives the cut */
-.btn{position:relative;z-index:0;display:inline-flex;align-items:center;gap:9px;font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:15px;font-weight:600;padding:15px 30px;cursor:pointer;background:transparent;border:0;transition:transform .15s,box-shadow .25s,color .2s;
+.btn{position:relative;z-index:0;display:inline-flex;align-items:center;gap:9px;font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;padding:15px 30px;cursor:pointer;background:transparent;border:0;transition:transform .15s,box-shadow .25s,color .2s;
   --notch:polygon(0 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%);}
 .btn::before{content:"";position:absolute;inset:0;z-index:-2;clip-path:var(--notch);background:var(--edge,transparent);transition:background .2s;}
 .btn::after{content:"";position:absolute;inset:2px;z-index:-1;clip-path:var(--notch);background:var(--fill,transparent);transition:background .2s;}
@@ -91,12 +90,9 @@ img{max-width:100%;display:block;}
 .btn-primary:hover{color:#fff;--fill:linear-gradient(180deg,#FFD87A,var(--blood-bright));--edge:var(--blood-bright);box-shadow:0 12px 40px rgba(243,90,75,.5);}
 .btn-ghost{color:var(--bone);--edge:rgba(147,192,220,.45);--fill:rgba(12,14,17,.42);}
 .btn-ghost:hover{color:var(--steel-bright);--edge:var(--steel-bright);}
-.link-arrow{display:inline-flex;align-items:center;gap:6px;font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:13px;font-weight:600;color:var(--ash);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(147,192,220,.5);transition:color .2s,text-decoration-color .2s;margin-bottom:16px;}
+.link-arrow{display:inline-flex;align-items:center;gap:6px;font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;color:var(--ash);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(147,192,220,.5);transition:color .2s,text-decoration-color .2s;margin-bottom:16px;}
 .link-arrow:hover{color:var(--gold-bright);text-decoration-color:var(--gold-bright);}
-.hero-stat{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:13px;color:var(--text-2);margin-bottom:14px;}
-.upd{color:var(--text-3);font-size:.82em;}
-.hero-stat b{color:var(--gold-bright);font-weight:700;}
-.hero-meta{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:12.5px;color:var(--text-3);}
+.hero-meta{font-family:'Oswald',sans-serif;font-size:12.5px;color:var(--text-3);}
 .hero-meta b{color:var(--steel);}
 
 /* ═══════════════ SECTIONS ═══════════════ */
@@ -124,10 +120,9 @@ h2.sec em{font-style:normal;color:var(--blood-bright);}
 .shots::-webkit-scrollbar{display:none;}
 .shots figure{flex:0 0 clamp(280px,52vw,600px);scroll-snap-align:center;border-radius:0;overflow:hidden;position:relative;border:1px solid var(--void-lighter);box-shadow:0 16px 40px rgba(0,0,0,.6);text-align:left;}
 .shots img{width:100%;aspect-ratio:16/9;object-fit:cover;}
-.shots figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 14px 10px;font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--ash);background:linear-gradient(transparent,rgba(8,9,11,.92));}
+.shots figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 14px 10px;font-family:'Oswald',sans-serif;font-size:12px;color:var(--ash);background:linear-gradient(transparent,rgba(8,9,11,.92));}
 .gnav{position:absolute;top:calc(50% - 8px);transform:translateY(-50%);z-index:5;width:42px;height:42px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:24px;line-height:1;padding-bottom:3px;backdrop-filter:blur(8px);transition:background .2s,border-color .2s,color .2s,transform .15s;box-shadow:0 6px 18px rgba(0,0,0,.45);}.gnav:hover{transform:translateY(-50%) scale(1.06);}.gnav:active{transform:translateY(-50%) scale(.96);}.gprev{left:10px;}.gnext{right:10px;}@media(max-width:520px){.gnav{width:36px;height:36px;font-size:20px;}}
 .gnav{border:2px solid rgba(147,192,220,.45);background:rgba(12,14,17,.72);color:var(--steel-bright);border-radius:0;}.gnav:hover{border-color:var(--steel-bright);background:rgba(29,33,39,.9);}
-.hint{margin-top:12px;font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--text-3);}
 
 /* feature cards — hard-cut, colored top bars */
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px;text-align:left;}
@@ -147,12 +142,12 @@ h2.sec em{font-style:normal;color:var(--blood-bright);}
 
 /* closing — hard, with Sir Clank-a-lot */
 .cta{position:relative;overflow:hidden;border-top:3px solid var(--blood);background:radial-gradient(80% 90% at 50% 120%,rgba(213,52,42,.28),transparent 62%),var(--void);}
-.cta .knight{position:absolute;right:max(2%, calc((100% - var(--max)) / 2));bottom:0;width:min(300px,34vw);z-index:1;pointer-events:none;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6));-webkit-mask-image:linear-gradient(to left,#000 55%,transparent 96%);mask-image:linear-gradient(to left,#000 55%,transparent 96%);opacity:.9;}
+.cta .knight{position:absolute;right:max(2%, calc((100% - var(--max)) / 2));bottom:0;width:min(240px,30vw);z-index:1;pointer-events:none;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6));-webkit-mask-image:linear-gradient(to left,#000 55%,transparent 96%);mask-image:linear-gradient(to left,#000 55%,transparent 96%);opacity:.9;}
 .cta .wrap{position:relative;z-index:2;}
 .cta h2{font-family:'Chelsea Market',cursive;text-transform:uppercase;font-weight:400;font-size:clamp(32px,6vw,66px);line-height:.98;color:var(--bone);margin-bottom:16px;}
 .cta h2 em{font-style:normal;color:var(--gold-bright);}
 .foot-links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:40px;padding-top:24px;border-top:1px solid var(--void-lighter);}
-.foot-links a{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:12px;color:var(--text-3);transition:color .2s;}
+.foot-links a{font-family:'Oswald',sans-serif;font-size:12px;color:var(--text-3);transition:color .2s;}
 .foot-links a:hover{color:var(--gold-bright);}
 
 @media(max-width:860px){.cards{grid-template-columns:1fr 1fr;}}
@@ -189,7 +184,7 @@ html{overflow-x:clip}
       <a class="btn btn-ghost" href="https://store.steampowered.com/app/5493890/Slots_Slaughter_Demo/" target="_blank" rel="noopener">Play the demo</a>
       <a class="btn btn-ghost" href="https://discord.gg/3UUVNXey4V" target="_blank">Join the Discord</a>
     </div>
-    <a class="link-arrow" href="/slots-slaughter/presskit/">Press Kit <span aria-hidden="true">↗</span></a>
+    <a class="link-arrow" href="/slots-slaughter/presskit/">Press Kit</a>
     <p class="hero-meta">Developed by <b>Laser Castle</b></p>
   </div>
 </header>
@@ -197,8 +192,7 @@ html{overflow-x:clip}
 <!-- ═══════════════ PITCH + SCREENSHOTS ═══════════════ -->
 <section class="pitch"><div class="wrap">
     <h2 class="sec">Spin. Roll. <em>Bleed.</em></h2>
-  <p class="lead">Every fight starts at the slot machine. Spin to load your gear, then roll a d20 and watch it play out. Between fights you raise your max HP at the Gladiator's Canteen and buy from the Merchant, stacking your deck for whatever the pit throws next.</p>
-  <p class="lead" style="margin-top:14px;"><b>Your items are the deck, and the machine decides what you play each turn.</b> It's a slot machine and a combat game running at once.</p>
+  <p class="lead">Your items are the deck, and the machine decides what you play each turn.</p>
 
   <div class="gallery">
     <div class="shots">
@@ -221,7 +215,7 @@ html{overflow-x:clip}
 
 <!-- ═══════════════ TRAILER ═══════════════ -->
 <section class="band"><div class="wrap">
-    <h2 class="sec">See it in action.</h2>
+    <h2 class="sec">Trailer</h2>
   <div class="trailer-frame">
     <iframe src="https://www.youtube.com/embed/s1nkSPt-cRU?rel=0&modestbranding=1" title="Slots &amp; Slaughter — Official Demo Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
   </div>
@@ -232,16 +226,14 @@ html{overflow-x:clip}
   <img class="knight" src="/images/slots-slaughter/sirclankalot.png" alt="">
   <div class="wrap">
         <h2>Bet on the <em>gladiator.</em></h2>
-    <p class="lead">The demo is free on Steam. The full game is still in development. No date yet.</p>
+    <p class="lead">The demo is free on Steam. The full game is still in development.</p>
     <div class="hero-cta" style="margin-top:26px;">
       <a class="btn btn-primary" href="https://store.steampowered.com/app/4504900/Slots__Slaughter/" target="_blank">Wishlist on Steam</a>
       <a class="btn btn-ghost" href="https://store.steampowered.com/app/5493890/Slots_Slaughter_Demo/" target="_blank" rel="noopener">Play the demo</a>
         <a class="btn btn-ghost" href="https://discord.gg/3UUVNXey4V" target="_blank">Join the Discord</a>
     </div>
     <div class="foot-links">
-      <a href="https://store.steampowered.com/app/4504900/Slots__Slaughter/" target="_blank">Steam</a>
       <a href="/slots-slaughter/presskit/">Press Kit</a>
-      <a href="https://discord.gg/3UUVNXey4V" target="_blank">Discord</a>
       <a href="https://x.com/SlotSlaughter" target="_blank">X</a>
       <a href="https://www.threads.com/@slotsslaughter" target="_blank">Threads</a>
       <a href="https://bsky.app/profile/slots.indieformer.com" target="_blank">Bluesky</a>

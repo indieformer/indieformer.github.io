@@ -33,7 +33,7 @@
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    :root {
+    :root { --loader-bg: var(--ash);
       --parchment: #F5EDD8;
       --parchment-dk: #C9B48A;
       --ember: #C0392B;
@@ -286,11 +286,6 @@
       .pk-hero-logo { max-width: 320px; }
     }
 
-    /* ── loading overlay (Lottie gem) — matches main pages ── */
-    #loader-overlay { position: fixed; inset: 0; z-index: 9999; background: var(--ash); display: flex; align-items: center; justify-content: center; transition: opacity 0.45s ease; }
-    #loader-overlay.gone { opacity: 0; pointer-events: none; }
-    #loader-gem { width: 140px; height: 140px; }
-    @media (max-width: 600px) { #loader-gem { width: 110px; height: 110px; } }
   
 /* keyboard focus: the site set none, so the UA default was the only ring. */
 :focus-visible{outline:3px solid #F0EEE8;outline-offset:2px;border-radius:3px}
@@ -304,6 +299,7 @@
 html{overflow-x:clip}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://indieformer.com/"}, {"@type": "ListItem", "position": 2, "name": "Feed the Scorchpot", "item": "https://indieformer.com/scorchpot/"}, {"@type": "ListItem", "position": 3, "name": "Press Kit", "item": "https://indieformer.com/scorchpot/presskit/"}]}</script>
+<script src="/loader.js" async></script>
 </head>
 
 <body>
@@ -339,34 +335,6 @@ html{overflow-x:clip}
     </symbol>
   </defs>
 </svg>
-
-  <div id="loader-overlay" aria-hidden="true"><div id="loader-gem"></div></div>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"
-        integrity="sha512-jEnuDt6jfecCjthQAJ+ed0MTVA++5ZKmlUcmDGBv2vUI/REn6FuIdixLNnQT+vKusE2hhTk2is3cFvv5wA+Sgg=="
-        crossorigin="anonymous"
-        referrerpolicy="no-referrer"></script>
-  <script>
-    (function () {
-      var o = document.getElementById('loader-overlay');
-      if (!o) return;
-      var anim;
-      try {
-        if (typeof lottie !== 'undefined') {
-          anim = lottie.loadAnimation({ container: document.getElementById('loader-gem'), renderer: 'svg', loop: true, autoplay: true, path: '/loading-gem.json' });
-        }
-      } catch (e) {}
-      var shown = Date.now();
-      function hide() {
-        if (o.classList.contains('gone')) return;
-        o.classList.add('gone');
-        setTimeout(function () { try { if (anim) anim.destroy(); } catch (e) {} if (o.parentNode) o.parentNode.removeChild(o); }, 500);
-      }
-      function maybeHide() { setTimeout(hide, Math.max(0, 400 - (Date.now() - shown))); }
-      if (document.readyState === 'complete') maybeHide();
-      else window.addEventListener('load', maybeHide);
-      setTimeout(hide, 4000);
-    })();
-  </script>
 
   <a class="pk-back" href="/scorchpot/">← Feed the Scorchpot</a>
 

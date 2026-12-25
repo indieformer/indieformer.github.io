@@ -277,18 +277,6 @@
     .site-footer { grid-template-columns: 1fr; gap: 28px; padding: 36px 24px 24px; margin-top: 48px; }
   }
 
-  #loader-overlay {
-    position: fixed; inset: 0; z-index: 9999;
-    background: #262730;
-    display: flex; align-items: center; justify-content: center;
-    transition: opacity 0.45s ease, background-color 0.45s ease;
-  }
-  #loader-overlay.gone { opacity: 0; pointer-events: none; }
-  /* while the gem is in flight only the backdrop clears, so the gem stays visible */
-  #loader-overlay.gone.flying { opacity: 1; background-color: transparent; }
-  #loader-gem { width: 140px; height: 140px; }
-  @media (max-width: 600px) { #loader-gem { width: 110px; height: 110px; } }
-
   /* ── background line — meanders down the left, scrubbed by scroll ── */
   .bg-line {
     position: absolute;
@@ -397,74 +385,9 @@ html{overflow-x:clip}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Steam Marketing Guide for Indie Devs", "description": "A practical guide to optimizing your Steam page — build visibility, boost wishlists, and stand out in the world's biggest PC storefront.", "image": "https://indieformer.com/og-image.png", "url": "https://indieformer.com/steam-marketing-guide/", "mainEntityOfPage": "https://indieformer.com/steam-marketing-guide/", "author": {"@type": "Organization", "name": "Indieformer", "url": "https://indieformer.com/"}, "publisher": {"@type": "Organization", "name": "Indieformer", "logo": {"@type": "ImageObject", "url": "https://indieformer.com/logo.png"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://indieformer.com/"}, {"@type": "ListItem", "position": 2, "name": "Steam Marketing Guide", "item": "https://indieformer.com/steam-marketing-guide/"}]}</script>
+<script src="/loader.js" async></script>
 </head>
 <body>
-
-<div id="loader-overlay" aria-hidden="true"><div id="loader-gem"></div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"
-        integrity="sha512-jEnuDt6jfecCjthQAJ+ed0MTVA++5ZKmlUcmDGBv2vUI/REn6FuIdixLNnQT+vKusE2hhTk2is3cFvv5wA+Sgg=="
-        crossorigin="anonymous"
-        referrerpolicy="no-referrer"></script>
-<script>
-  (function () {
-    var o = document.getElementById('loader-overlay');
-    if (!o) return;
-    var anim;
-    try {
-      if (typeof lottie !== 'undefined') {
-        anim = lottie.loadAnimation({
-          container: document.getElementById('loader-gem'),
-          renderer: 'svg', loop: true, autoplay: true,
-          path: '/loading-gem.json'
-        });
-      }
-    } catch (e) {}
-    var shown = Date.now();
-    /* the gem flies into the nav logo rather than just vanishing: same mark,
-       so the loader resolves into the page it was covering. The nav logo is
-       held hidden for the flight -- otherwise you watch the gem land on top of
-       a logo that was already sitting there -- and the two cross over once the
-       gem has settled, so only one mark is ever on screen. */
-    function flyToBrand() {
-      var gem = document.getElementById('loader-gem');
-      var mark = document.querySelector('a.brand img');
-      if (!gem || !mark) return false;
-      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-      var g = gem.getBoundingClientRect(), m = mark.getBoundingClientRect();
-      if (!g.width || !m.width) return false;
-      var FLIGHT = 500, SWAP = 140;   /* ms: the move, then the cross-over */
-      mark.style.transition = 'none';
-      mark.style.opacity = '0';
-      gem.style.transformOrigin = 'top left';
-      void gem.offsetWidth;  /* a recalc between the two, or the transition can be skipped */
-      gem.style.transition = 'transform ' + FLIGHT + 'ms cubic-bezier(.65,0,.35,1), opacity ' +
-                             SWAP + 'ms linear ' + FLIGHT + 'ms';
-      mark.style.transition = 'opacity ' + SWAP + 'ms linear ' + FLIGHT + 'ms';
-      gem.style.transform = 'translate(' + (m.left - g.left) + 'px,' + (m.top - g.top) +
-                            'px) scale(' + (m.width / g.width) + ')';
-      gem.style.opacity = '0';
-      mark.style.opacity = '1';
-      /* clear the inline styles afterwards: the logo must never be left hidden,
-         and .brand img has its own hover transition to get back. */
-      setTimeout(function () { mark.style.transition = ''; mark.style.opacity = ''; },
-                 FLIGHT + SWAP + 200);
-      return true;
-    }
-    function hide() {
-      if (o.classList.contains('gone')) return;
-      if (flyToBrand()) o.classList.add('flying');
-      o.classList.add('gone');
-      setTimeout(function () {
-        try { if (anim) anim.destroy(); } catch (e) {}
-        if (o.parentNode) o.parentNode.removeChild(o);
-      }, 760);
-    }
-    function maybeHide() { setTimeout(hide, Math.max(0, 400 - (Date.now() - shown))); }
-    if (document.readyState === 'complete') maybeHide();
-    else window.addEventListener('load', maybeHide);
-    setTimeout(hide, 4000);
-  })();
-</script>
 
 <svg class="bg-line" aria-hidden="true" preserveAspectRatio="none">
   <path id="bgPath" pathLength="1"></path>

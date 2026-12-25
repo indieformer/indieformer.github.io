@@ -43,7 +43,7 @@ a{color:inherit;text-decoration:none;}
 img{max-width:100%;display:block;}
 
 /* back to the main site */
-.if-back{position:fixed;top:16px;left:20px;z-index:200;font-family:'Cinzel',serif;font-size:21px;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.8);transition:transform .2s,color .2s;}
+.if-back{position:absolute;top:16px;left:20px;z-index:200;font-family:'Cinzel',serif;font-size:21px;color:var(--gold-bright);text-shadow:0 2px 12px rgba(0,0,0,.8);transition:transform .2s,color .2s;}
 .if-back:hover{color:var(--parchment);transform:translateX(-4px);}
 
 /* parchment/soot grain over everything */
@@ -60,7 +60,6 @@ img{max-width:100%;display:block;}
 /* handwritten dragon voice */
 .dragon{font-family:'Caveat',cursive;color:var(--gold-bright);line-height:1.15;text-shadow:0 2px 14px rgba(240,89,47,.35);}
 .dragon.big{font-size:clamp(25px,3.4vw,38px);transform:rotate(-1.6deg);}
-.dragon.aside{font-size:clamp(22px,2.6vw,30px);transform:rotate(-1.2deg);color:var(--gold);}
 
 /* ═══════════════ HERO ═══════════════ */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;isolation:isolate;}
@@ -102,18 +101,8 @@ img{max-width:100%;display:block;}
 .hero-pitch{font-size:clamp(17px,2.2vw,23px);font-weight:500;color:var(--parchment-mid);max-width:640px;line-height:1.5;margin:0 auto 28px;text-shadow:0 2px 14px rgba(0,0,0,.7);}
 .hero-pitch b{color:var(--parchment);font-weight:700;}
 
-/* tactile stat tokens */
-.tokens{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px;justify-content:center;}
-.token{display:inline-flex;flex-direction:column;gap:2px;padding:11px 18px;border-radius:12px;
-  background:linear-gradient(180deg,rgba(49,35,23,.82),rgba(20,15,11,.82));border:1px solid rgba(214,160,32,.34);backdrop-filter:blur(8px);
-  box-shadow:inset 0 1px 0 rgba(246,197,68,.14),0 8px 22px rgba(0,0,0,.4);}
-.token b{font-size:20px;font-weight:800;color:var(--gold-bright);letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1;}
-.token span{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);}
-.token[hidden]{display:none;}
-/* stat tokens share the stores grid: 3 equal columns, aligned under the store cards */
-.stats{display:flex;gap:12px;max-width:660px;margin:0 auto 14px;}
-.stat-updated{font-size:11px;letter-spacing:.06em;color:var(--text-3);margin:-2px 0 14px;}
-.stats .token{flex:1 1 0;align-items:center;text-align:center;}
+.sold{font-size:15px;color:var(--text-2);margin-bottom:20px;}
+.sold b{color:var(--parchment);font-variant-numeric:tabular-nums;}
 
 .hero-cta{display:flex;flex-wrap:wrap;gap:13px;align-items:center;justify-content:center;margin-bottom:16px;}
 .btn{display:inline-flex;align-items:center;gap:10px;font-family:inherit;font-size:15px;font-weight:700;padding:15px 30px;border-radius:12px;cursor:pointer;border:1.5px solid transparent;transition:transform .16s ease,box-shadow .25s ease,background .2s,border-color .2s;}
@@ -157,7 +146,6 @@ h2.sec em{font-style:normal;color:var(--ember-bright);}
 .shots figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;font-family:'Caveat',cursive;font-size:19px;color:var(--parchment-mid);background:linear-gradient(transparent,rgba(12,8,5,.9));}
 .gnav{position:absolute;top:calc(50% - 8px);transform:translateY(-50%);z-index:5;width:42px;height:42px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:24px;line-height:1;padding-bottom:3px;backdrop-filter:blur(8px);transition:background .2s,border-color .2s,color .2s,transform .15s;box-shadow:0 6px 18px rgba(0,0,0,.45);}.gnav:hover{transform:translateY(-50%) scale(1.06);}.gnav:active{transform:translateY(-50%) scale(.96);}.gprev{left:10px;}.gnext{right:10px;}@media(max-width:520px){.gnav{width:36px;height:36px;font-size:20px;}}
 .gnav{border:1.5px solid rgba(214,160,32,.5);background:rgba(20,15,11,.72);color:var(--gold-bright);border-radius:50%;}.gnav:hover{border-color:var(--gold-bright);background:rgba(42,31,18,.92);}
-.gallery-hint{margin-top:12px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);}
 
 /* recipe cards (parchment on the table) */
 .recipes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:52px;}
@@ -183,7 +171,6 @@ h2.sec em{font-style:normal;color:var(--ember-bright);}
 .pot .emberfloor{position:absolute;left:0;right:0;bottom:0;height:40%;pointer-events:none;z-index:1;background:radial-gradient(60% 100% at 50% 100%,rgba(246,197,68,.28),transparent 70%);animation:flicker 4s infinite;}
 .pot .pot-dragon{position:absolute;right:0;bottom:0;width:min(440px,46vw);height:94%;z-index:1;pointer-events:none;background:url("assets/scorchpot-dragon.png") right bottom/contain no-repeat;opacity:.15;filter:saturate(.92);-webkit-mask-image:linear-gradient(to left,#000 30%,transparent 90%);mask-image:linear-gradient(to left,#000 30%,transparent 90%);}
 .pot .wrap{position:relative;z-index:2;}
-.pot-seal{font-family:'Caveat',cursive;font-size:clamp(24px,3.4vw,36px);color:var(--gold-bright);transform:rotate(-1.6deg);margin-bottom:14px;}
 .pot h2{font-family:'Cinzel',serif;font-size:clamp(34px,6vw,64px);font-weight:800;letter-spacing:-.01em;color:var(--parchment);margin-bottom:16px;line-height:1.04;}
 .pot p.lead{font-size:18px;color:var(--text-2);max-width:600px;margin:0 auto 30px;}
 .pot .hero-cta{justify-content:center;}
@@ -202,14 +189,11 @@ h2.sec em{font-style:normal;color:var(--ember-bright);}
 .store-ico{width:26px;height:26px;flex:none;fill:currentColor;}
 .store-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0;}
 .store-txt b{font-size:15px;font-weight:700;color:var(--parchment);letter-spacing:.01em;}
-.store-txt span{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;}
+.store-txt span{font-size:13px;font-weight:500;margin-top:3px;}
 /* live = buyable */
 .store-live{cursor:pointer;color:var(--gold-bright);border-color:rgba(214,160,32,.55);transition:transform .16s ease,box-shadow .25s ease,border-color .2s;}
 .store-live .store-txt span{color:var(--gold-bright);}
 .store-live:hover{transform:translateY(-3px);border-color:var(--gold-bright);box-shadow:inset 0 1px 0 rgba(246,197,68,.18),0 12px 30px rgba(214,160,32,.28);}
-/* coming soon = dimmed, not clickable */
-.store-soon{opacity:.5;filter:grayscale(.35);color:var(--text-2);cursor:default;}
-.store-soon .store-txt span{color:var(--text-3);}
 /* the boxed edition is worth noticing without outranking Steam, so it is
    marked by its outline rather than by size or a fill */
 .store-box{border-color:var(--gold-bright);
@@ -286,16 +270,11 @@ html{overflow-x:clip}
       </a>
     </div>
 
-    <div class="stats">
-      <span class="token" id="tok-play" hidden><b id="s-play">—</b><span>Feeding the dragon</span></span>
-      <span class="token"><b id="s-sold">20,000+</b><span>Copies sold</span></span>
-      <span class="token"><b id="s-wish">34,000+</b><span>Outstanding wishlists</span></span>
-    </div>
-    <p class="stat-updated" id="s-updated" hidden></p>
+    <p class="sold"><b id="s-sold">20,000+</b> copies sold</p>
     <div class="hero-cta">
       <a class="btn btn-ghost btn-wide" href="https://discord.gg/KZgxrn3Kpv" target="_blank">Join the Discord</a>
     </div>
-    <a class="link-arrow" href="/scorchpot/presskit/">Press Kit <span aria-hidden="true">↗</span></a>
+    <a class="link-arrow" href="/scorchpot/presskit/">Press Kit</a>
     <p class="hero-meta">Developed by <b>Moravian</b></p>
   </div>
 </header>
@@ -305,7 +284,6 @@ html{overflow-x:clip}
   <div class="wrap">
   <div class="rule"><img src="assets/scorchpot-divider.png" alt=""></div>
   <h2 class="sec">You struck a deal with a <em>dragon.</em></h2>
-  <p class="dragon aside">Twenty years is not survival. It is seasoning.</p>
   <div class="pitch-body" style="margin-top:14px;">
     <p>You traded twenty years of dinner service for the dragon's protection. <b>The island does well under its watch, as long as the meals keep coming.</b></p>
     <p>Every year the dragon wakes hungrier. You roll dice to work the island, fusing what you harvest into recipes and cooking it down in the Scorchpot, the pot you keep full or end up in. Get the meal wrong and you're smoke.</p>
@@ -337,7 +315,7 @@ html{overflow-x:clip}
 <section class="band">
   <div class="wrap">
     <div class="rule"><img src="assets/scorchpot-divider.png" alt=""></div>
-    <h2 class="sec">See it with sound.</h2>
+    <h2 class="sec">Trailer</h2>
     <div class="trailer-frame">
       <iframe src="https://www.youtube.com/embed/1zX-0OBf0j0?rel=0&modestbranding=1" title="Feed the Scorchpot — full trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
@@ -349,14 +327,12 @@ html{overflow-x:clip}
   <div class="emberfloor"></div>
   <div class="pot-dragon"></div>
   <div class="wrap">
-    <p class="pot-seal">"Keep the pot full, little cook. The alternative fills it too."</p>
     <h2>Feed the dragon.</h2>
-    <p class="lead">Feed the Scorchpot is out now on Steam, itch.io and GOG, with more stores on the way. For a two-person publisher and the duo who made it, buying a copy or pointing a friend to it is the most useful thing you can do.</p>
+    <p class="lead">Out now on Steam, itch.io and GOG. Pre-order on iOS and Android.</p>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="#top">Buy Feed the Scorchpot ↑</a>
+      <a class="btn btn-primary" href="#top">See all stores</a>
     </div>
     <div class="foot-links">
-      <a href="#top">Where to buy</a>
       <a href="/scorchpot/presskit/">Press Kit</a>
       <a href="https://discord.gg/KZgxrn3Kpv" target="_blank">Join the Discord</a>
       <a href="https://www.indieformer.com">Indieformer</a>
@@ -368,7 +344,7 @@ html{overflow-x:clip}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Feed the Scorchpot", "description": "A tabletop roguelike about keeping a very opinionated dragon fed for twenty years without going bankrupt.", "image": "https://indieformer.com/images/scorchpot/presskit/og.jpg", "url": "https://indieformer.com/scorchpot/", "genre": ["Roguelike", "Strategy", "Simulation"], "gamePlatform": ["PC", "Mac", "iOS", "Android"], "operatingSystem": "Windows, macOS, iOS, Android", "author": {"@type": "Organization", "name": "Moravian"}, "publisher": {"@type": "Organization", "name": "Indieformer", "url": "https://indieformer.com/"}, "sameAs": ["https://store.steampowered.com/app/3966510/Feed_the_Scorchpot/", "https://indieformer.itch.io/feed-the-scorchpot", "https://www.gog.com/en/game/feed_the_scorchpot", "https://store.reboxy.net/p/feed-the-scorchpot"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://indieformer.com/"}, {"@type": "ListItem", "position": 2, "name": "Feed the Scorchpot", "item": "https://indieformer.com/scorchpot/"}]}</script>
 <script>
-fetch("/data/scorchpot.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){if(!d)return;var n=d.players;if(n&&n>0){document.getElementById("s-play").textContent=n.toLocaleString();document.getElementById("tok-play").hidden=false;}if(d.units){document.getElementById("s-sold").textContent=Number(d.units).toLocaleString();}if(d.wishlists){document.getElementById("s-wish").textContent=Number(d.wishlists).toLocaleString();}var w=d.wishlistsAsOf||d.unitsAsOf;if(w){var u=document.getElementById("s-updated");if(u){var dt=new Date(w+"T00:00:00Z");u.textContent="Steam figures, updated "+dt.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});u.hidden=false;}}}).catch(function(){});
+fetch("/data/scorchpot.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(d){if(!d)return;if(d.units){document.getElementById("s-sold").textContent=Number(d.units).toLocaleString();}}).catch(function(){});
 </script>
 <script>
 document.querySelectorAll('.gallery').forEach(function(g){
