@@ -107,7 +107,19 @@ INDEX_DIRS = {os.path.basename(os.path.dirname(c["out"])) for c in CATEGORY_CONF
 # Beehiiv API client (no extra deps — plain stdlib)
 # ─────────────────────────────────────────────────────────────────────────────
 
-def _http_get(url: str, token: str, retries: int = 3) -> dict:
+def _retry_wait(err: urllib.error.HTTPError, attempt: int) -> float:
+    """Seconds to wait before retrying. A 429 waits as long as the API asks, or
+    15s, 30s, then 60s: a template bump refetches every post, which can use up
+    a per-minute limit that a few short retries never outlast."""
+    if err.code != 429:
+        return 2 ** attempt
+    try:
+        return min(max(float(err.headers.get("Retry-After")), 1), 60)
+    except (TypeError, ValueError):
+        return min(15 * 2 ** attempt, 60)
+
+
+def _http_get(url: str, token: str, retries: int = 5) -> dict:
     """GET with retries + basic error handling. Returns parsed JSON."""
     last_err = None
     for attempt in range(retries):
@@ -126,8 +138,8 @@ def _http_get(url: str, token: str, retries: int = 3) -> dict:
             # Retry only on 5xx and 429
             if e.code in (429, 500, 502, 503, 504):
                 last_err = e
-                wait = 2 ** attempt
-                print(f"  api: {e.code} on {url} — retrying in {wait}s", file=sys.stderr)
+                wait = _retry_wait(e, attempt)
+                print(f"  api: {e.code} on {url} — retrying in {wait:g}s", file=sys.stderr)
                 time.sleep(wait)
                 continue
             raise
