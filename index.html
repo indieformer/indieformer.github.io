@@ -590,7 +590,10 @@
   .game-card:hover { transform: translateY(-4px); }
   /* under 900px the slate scroll-snaps instead of shrinking the capsules */
   @media (max-width: 900px) {
-    .games-grid { display: flex; overflow-x: auto; gap: 14px; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 6px; }
+    .games-grid { display: flex; overflow-x: auto; gap: 14px; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 24px 6px; margin: 0 -24px;
+      /* fade in the page margin, so the first capsule and its caption stay clear at rest */
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+              mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
     .games-grid::-webkit-scrollbar { display: none; }
     .game-card { flex: 0 0 46%; scroll-snap-align: center; }
   }

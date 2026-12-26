@@ -142,7 +142,7 @@
       <li><a href="https://indieformer.com/essay/">How to Really Make a Game</a></li>
       <li><a href="/press-kit-guide/">Press Kit Guide</a></li>
       <li><a href="/steam-marketing-guide/">Steam Marketing Guide</a></li>
-      <li><a href="https://indieformer.beehiiv.com">Newsletter archive</a></li>
+      <li><a href="/notes/">Notes</a></li>
     </ul>
   </div>
   <div class="footer-col">

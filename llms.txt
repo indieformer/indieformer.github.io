@@ -23,7 +23,6 @@ The first game on the Indieformer publishing slate is **Feed the Scorchpot**, a 
 
 ## Related properties
 
-- [Newsletter archive on beehiiv](https://indieformer.beehiiv.com): The full archive of all newsletter issues.
 - [Waypoint archive](https://waypoint.indieformer.com): Decommissioned indie game release calendar. Kept as a read-only archive.
 
 ## Contact

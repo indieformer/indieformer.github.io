@@ -299,6 +299,38 @@ def _strip_polls(body: str) -> str:
     return body
 
 
+_BEEHIIV_LINK_RE = re.compile(
+    r'<a\b[^>]*\bhref="https?://(?!media\.)([^"/]*\.)?beehiiv\.com([^"]*)"[^>]*>(.*?)</a>',
+    re.IGNORECASE | re.DOTALL)
+_BUTTON_BLOCK_RE = re.compile(
+    r'<div\b[^>]*>\s*(<a\b[^>]*>\s*<button\b[^>]*>[^<]*</button>\s*</a>)\s*</div>', re.IGNORECASE)
+_OWN_PUB_ID = "46dc4e51-4f9d-4b04-80e5-a5714a53bc93"
+
+
+def _strip_beehiiv_links(body: str) -> str:
+    """Nothing on the site links to beehiiv.
+
+    One-click sign-up links only work inside an email, so ours become a link to
+    the homepage form. Links to our own issues go to the copy under /notes/.
+    Other beehiiv buttons are removed, and other text links keep their words."""
+    def link(m):
+        host, path, inner = (m.group(1) or "").lower(), m.group(2), m.group(3)
+        if _OWN_PUB_ID in path:
+            inner = re.sub(r"(<button\b[^>]*>)[^<]*", r"\1Get the next issue", inner)
+            return f'<a href="/#hero">{inner}</a>'
+        if host == "indieformer.":
+            issue = re.match(r"/p/([\w-]+)", path)
+            return f'<a href="/notes/{issue.group(1) + "/" if issue else ""}">{inner}</a>'
+        return inner
+
+    def button(m):
+        a = _BEEHIIV_LINK_RE.fullmatch(m.group(1))
+        ours = a and (_OWN_PUB_ID in a.group(2) or (a.group(1) or "").lower() == "indieformer.")
+        return "" if a and not ours else m.group(0)
+
+    return _BEEHIIV_LINK_RE.sub(link, _BUTTON_BLOCK_RE.sub(button, body))
+
+
 def _lazy_load_images(body: str) -> str:
     """Add loading='lazy' + decoding='async' to every <img> in the body that
     doesn't already specify them. Body images are below the hero — lazy is
@@ -325,6 +357,7 @@ def sanitize_body(content_html: str) -> str:
     body = _strip_waypoint(body)     # strip Waypoint promos (must run after polls
                                      # so the Waypoint block-strip doesn't trip on
                                      # any shared parent container)
+    body = _strip_beehiiv_links(body)   # after polls, which match on beehiiv URLs
     body = _lazy_load_images(body)
     # The 'line-height:1.6' rule is hoisted into the shared stylesheet — drop it.
     body = re.sub(
