@@ -12,7 +12,7 @@ Folder per page. A page served at `/scorchpot/` is committed as `scorchpot/index
 - `scorchpot/`, `abelina/`, `slots-slaughter/`, each with a `presskit/`. Game pages and press kits have bespoke chrome on purpose and do not use `site-chrome.js`.
 - `notes/` is generated. Do not hand-edit it.
 - `fonts/` holds self-hosted woff2 (Sora, Caveat, plus display faces). No Google Fonts in production.
-- `data/` holds generated figures the pages read client-side. Pages serves this repo as is, so put only what a page shows in here.
+- `data/` holds generated figures the pages read client-side. It is served publicly.
 - `.github/` holds everything that is not part of the site (this file, scripts, the notes manifest). It is the one folder Pages does not serve.
 
 ## The daily build
@@ -21,7 +21,7 @@ Folder per page. A page served at `/scorchpot/` is committed as `scorchpot/index
 
 1. `.github/scripts/build_notes.py` pulls published posts from the beehiiv API and writes a page per post plus the three tabbed indexes (`/notes/`, `/notes/frontline/`, `/notes/archive/`). Caches against `.github/notes-manifest.json`. Bump `TEMPLATE_VERSION` to force a full rebuild.
 2. `.github/scripts/build_post.py` is the page template and the beehiiv sanitiser. Library only, no API calls.
-3. `.github/scripts/fetch_steam_data.py` writes `data/scorchpot.json`: gross units sold. Incremental, resumes from the stored `unitsThrough` date.
+3. `.github/scripts/fetch_steam_data.py` writes `data/<game>.json`: current players, outstanding wishlists, and gross units sold. Incremental, resumes from the stored `*Through` dates.
 
 Then it commits whatever changed as `indieformer-bot`.
 

@@ -2,7 +2,7 @@ name: Refresh site data
 
 # Daily job that does two things:
 #   1. Rebuild per-post pages + 3 tabbed notes indexes from the Beehiiv API.
-#   2. Fetch copies sold for Feed the Scorchpot → data/scorchpot.json.
+#   2. Fetch live Steam data for each game → data/<game>.json.
 # Commits and pushes whichever changed.
 # Also exposed as a "Run workflow" button under Actions for on-demand refresh.
 
@@ -39,7 +39,7 @@ jobs:
           BEEHIIV_API_KEY: ${{ secrets.BEEHIIV_API_KEY }}
         run: python3 .github/scripts/build_notes.py
 
-      - name: Fetch Steam copies sold
+      - name: Fetch Steam data (players, wishlists, units)
         env:
           STEAM_FINANCIAL_KEY: ${{ secrets.STEAM_FINANCIAL_KEY }}
         run: python3 .github/scripts/fetch_steam_data.py
