@@ -10,7 +10,7 @@ name: Abelina trailer go-live
 # exactly. Late is the safe direction for an embargo, but if it has to be sharp,
 # use "Run workflow" on the Actions tab instead and fire it by hand.
 #
-# After it has run, delete this file and scripts/swap_abelina_trailer.py.
+# After it has run, delete this file and .github/scripts/swap_abelina_trailer.py.
 
 on:
   schedule:
@@ -51,7 +51,7 @@ jobs:
           python-version: '3.11'
 
       - name: Swap the trailer in
-        run: python3 scripts/swap_abelina_trailer.py
+        run: python3 .github/scripts/swap_abelina_trailer.py
 
       - name: Commit and push
         run: |

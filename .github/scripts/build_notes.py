@@ -19,7 +19,7 @@ individual posts between tabs without code changes elsewhere.
 
 Caching
 -------
-A small manifest at notes/.posts.json records each post's updated_at and the
+A small manifest at .github/notes-manifest.json records each post's updated_at and the
 TEMPLATE_VERSION it was built against. Pages are regenerated when the
 post's updated_at differs OR the template version has been bumped.
 
@@ -29,7 +29,7 @@ Environment variable BEEHIIV_API_KEY (also exposed via GitHub Actions
 secret of the same name). Run with NO arguments — the script is the entry
 point both locally and in CI:
 
-    BEEHIIV_API_KEY=... python3 scripts/build_notes.py
+    BEEHIIV_API_KEY=... python3 .github/scripts/build_notes.py
 """
 import os
 import re
@@ -53,7 +53,7 @@ from build_post import build_post_page, sanitize_body  # noqa: F401
 
 PUB_ID = "pub_46dc4e51-4f9d-4b04-80e5-a5714a53bc93"
 API_BASE = "https://api.beehiiv.com/v2"
-MANIFEST_PATH = "notes/.posts.json"
+MANIFEST_PATH = ".github/notes-manifest.json"
 TEMPLATE_VERSION = 8  # bump when the post or index template changes materially
 
 TAG_TO_CATEGORY = {

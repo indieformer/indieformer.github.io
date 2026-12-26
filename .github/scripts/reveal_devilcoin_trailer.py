@@ -23,7 +23,7 @@ KIT = "devilcoin/presskit/index.html"
 # ── game page: the placeholder becomes the trailer section, under the 4 cards ──
 PAGE_MARK = (
     "<!-- DEVILCOIN-TRAILER: held until reveal; "
-    "scripts/reveal_devilcoin_trailer.py swaps this in on 2026-10-26 -->"
+    ".github/scripts/reveal_devilcoin_trailer.py swaps this in on 2026-10-26 -->"
 )
 PAGE_TRAILER = (
     '<!-- ═══════════════ TRAILER ═══════════════ -->\n'

@@ -4,7 +4,7 @@ Build a single Indieformer post page from Beehiiv post metadata + HTML content.
 
 Pure library — no API calls. Consumed by build_notes.py which fetches data
 from the Beehiiv API and feeds it in. Also runnable standalone for testing:
-    python3 scripts/build_post.py POST_CONTENT_FILE.html
+    python3 .github/scripts/build_post.py POST_CONTENT_FILE.html
 
 The page chrome (nav, footer, color tokens, fonts) is kept in lock-step with
 notes/index.html so editorial styling decisions only happen in one place.

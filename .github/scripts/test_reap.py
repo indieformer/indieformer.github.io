@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Self-check for build_notes.reap_orphan_posts. It deletes directories on the
-live site, so it gets a test. Run with: python3 scripts/test_reap.py"""
+live site, so it gets a test. Run with: python3 .github/scripts/test_reap.py"""
 import os
 import sys
 import tempfile

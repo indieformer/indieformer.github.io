@@ -1,18 +1,4 @@
 {
-  "players": 29,
-  "playersAsOf": "2026-12-25T22:42:38+00:00",
-  "appId": 3966510,
-  "_apiStatus": "ok",
-  "wishlists": 47007,
-  "wishlistsThrough": "2026-12-24",
-  "wishlistsAsOf": "2026-12-24",
-  "_status": {
-    "players": "ok",
-    "wishlists": "ok",
-    "units": "ok"
-  },
-  "updatedAt": "2026-12-25T22:42:38+00:00",
   "units": 28705,
-  "unitsThrough": "2026-12-24",
-  "unitsAsOf": "2026-12-24"
+  "unitsThrough": "2026-12-24"
 }
