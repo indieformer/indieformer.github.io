@@ -137,7 +137,7 @@
     .pk-wrap { max-width: 1340px; margin: 0 auto; padding: 0 24px 80px; display: grid; grid-template-columns: 260px minmax(0,1fr); gap: 48px; align-items: start; }
 
     /* FACTSHEET */
-    .pk-fact { position: sticky; top: 64px; padding-top: 48px; }
+    .pk-fact { position: sticky; top: 64px; padding-top: 48px; max-height: calc(100vh - 64px); overflow-y: auto; }
     .pk-fact-card { background: var(--void-mid); border: 1px solid var(--border); border-radius: 14px; padding: 24px 26px; position: relative; overflow: hidden; }
     .pk-fact-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--gold), var(--blood), var(--steel)); }
     .pk-fact-eyebrow { font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700; color: var(--blood-bright); transform: rotate(-1.5deg); display: inline-block; margin-bottom: 16px; }
@@ -219,7 +219,7 @@
     #lb img { display: block; max-width: 96vw; max-height: 92vh; border-radius: 8px; box-shadow: 0 20px 80px rgba(0,0,0,.6); cursor: zoom-out; }
     @media (max-width: 860px) {
       .pk-wrap { grid-template-columns: minmax(0,1fr); gap: 0; }
-      .pk-fact { position: static; padding-top: 36px; }
+      .pk-fact { position: static; padding-top: 36px; max-height: none; overflow-y: visible; }
       .pk-main { padding-top: 28px; }
       .pk-features, .pk-team, .pk-dl { grid-template-columns: minmax(0,1fr); }
       .pk-hero-logo { max-width: 210px; }

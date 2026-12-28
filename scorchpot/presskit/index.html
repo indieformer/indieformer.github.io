@@ -149,7 +149,7 @@
     }
 
     /* ── FACTSHEET ── */
-    .pk-fact { position: sticky; top: 64px; padding-top: 48px; }
+    .pk-fact { position: sticky; top: 64px; padding-top: 48px; max-height: calc(100vh - 64px); overflow-y: auto; }
     .pk-fact-card {
       background: var(--ash-mid); border: 1px solid var(--border);
       border-radius: 14px; padding: 24px 26px; position: relative; overflow: hidden;
@@ -164,6 +164,7 @@
     }
     .pk-fact-row { padding: 10px 0; border-top: 1px solid var(--border); }
     .pk-fact-row:first-of-type { border-top: none; }
+    .pk-stores { display: flex; flex-wrap: wrap; gap: 2px 16px; }
     .pk-fact-label {
       font-size: 13px; font-weight: 600;
       color: var(--text-tertiary); display: block; margin-bottom: 3px;
@@ -279,7 +280,7 @@
     #lb img { display: block; max-width: 96vw; max-height: 92vh; border-radius: 8px; box-shadow: 0 20px 80px rgba(0,0,0,.6); cursor: zoom-out; }
     @media (max-width: 860px) {
       .pk-wrap { grid-template-columns: minmax(0,1fr); gap: 0; }
-      .pk-fact { position: static; padding-top: 36px; }
+      .pk-fact { position: static; padding-top: 36px; max-height: none; overflow-y: visible; }
       .pk-main { padding-top: 28px; }
       .pk-features, .pk-team, .pk-dl { grid-template-columns: 1fr; }
       .pk-gallery { grid-template-columns: minmax(0,1fr); }
@@ -347,7 +348,7 @@ html{overflow-x:clip}
       <svg class="pk-ul" viewBox="0 0 320 20" preserveAspectRatio="none" aria-hidden="true"><path d="M6 12 Q 30 4 54 12 T 102 12 T 150 13 T 198 11 T 246 13 T 294 11 T 314 12" fill="none" stroke="#D4AC0D" stroke-width="3.4" stroke-linecap="round"/></svg>
       <p class="pk-hero-tag">A tabletop roguelike about feeding a very opinionated dragon for twenty years. You manage a medieval farm and roll the dice to keep it fed without going bankrupt. One bad dish can undo a run.</p>
       <div class="pk-hero-actions">
-        <a class="btn btn-primary" href="https://store.steampowered.com/app/3966510/Feed_the_Scorchpot/" target="_blank" rel="noopener">✦ Wishlist on Steam</a>
+        <a class="btn btn-primary" href="https://store.steampowered.com/app/3966510/Feed_the_Scorchpot/" target="_blank" rel="noopener">✦ Buy on Steam</a>
         <a class="btn btn-ghost" href="https://drive.google.com/drive/folders/13hfH1I9sGzxhJgHxj5E1AXK_-O7eQ3Wv?usp=sharing" target="_blank" rel="noopener">⤓ Full asset pack</a>
         <a class="btn btn-ghost" href="#trailer">▶ Trailer</a>
       </div>
@@ -385,7 +386,8 @@ html{overflow-x:clip}
         <div class="pk-fact-row"><span class="pk-fact-label">Players</span><span class="pk-fact-val">Single-player</span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Price</span><span class="pk-fact-val">$15 USD</span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Demo</span><span class="pk-fact-val"><a href="https://store.steampowered.com/app/4338170/Feed_the_Scorchpot_Demo/" target="_blank" rel="noopener">Free demo on Steam</a></span></div>
-        <div class="pk-fact-row"><span class="pk-fact-label">Steam</span><span class="pk-fact-val"><a href="https://store.steampowered.com/app/3966510/Feed_the_Scorchpot/" target="_blank" rel="noopener">Store page →</a></span></div>
+        <div class="pk-fact-row"><span class="pk-fact-label">Available on</span><span class="pk-fact-val pk-stores"><a href="https://store.steampowered.com/app/3966510/Feed_the_Scorchpot/" target="_blank" rel="noopener">Steam</a><a href="https://indieformer.itch.io/feed-the-scorchpot" target="_blank" rel="noopener">itch.io</a><a href="https://www.gog.com/en/game/feed_the_scorchpot" target="_blank" rel="noopener">GOG</a><a href="https://store.reboxy.net/p/feed-the-scorchpot" target="_blank" rel="noopener">Reboxy (Big Box edition)</a></span></div>
+        <div class="pk-fact-row"><span class="pk-fact-label">Pre-order</span><span class="pk-fact-val pk-stores"><a href="https://apps.apple.com/app/id6811795902" target="_blank" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=com.shortcircuitstudio.feedthescorchpot" target="_blank" rel="noopener">Google Play</a></span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Discord</span><span class="pk-fact-val"><a href="https://discord.gg/KZgxrn3Kpv" target="_blank" rel="noopener">discord.gg/KZgxrn3Kpv</a></span></div>
         <div class="pk-fact-row"><span class="pk-fact-label">Press contact</span><span class="pk-fact-val"><a href="mailto:scorchpot@indieformer.com">scorchpot@indieformer.com</a></span></div>
       </div>
